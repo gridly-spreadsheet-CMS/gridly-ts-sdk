@@ -13,13 +13,15 @@
  */
 
 
-import { Configuration } from './configuration';
-import globalAxios, { AxiosPromise, AxiosInstance, AxiosRequestConfig } from 'axios';
+import type { Configuration } from './configuration';
+import type { AxiosPromise, AxiosInstance, RawAxiosRequestConfig } from 'axios';
+import globalAxios from 'axios';
 // Some imports not used depending on template conditions
 // @ts-ignore
 import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObject, setBearerAuthToObject, setOAuthToObject, setSearchParams, serializeDataIfNeeded, toPathString, createRequestFunction } from './common';
+import type { RequestArgs } from './base';
 // @ts-ignore
-import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from './base';
+import { BASE_PATH, COLLECTION_FORMATS, BaseAPI, RequiredError, operationServerMap } from './base';
 
 /**
  * 
@@ -1708,22 +1710,22 @@ export interface CreateGrid {
     'templateGridId'?: string;
     /**
      * 
+     * @type {{ [key: string]: string; }}
+     * @memberof CreateGrid
+     */
+    'metadata'?: { [key: string]: string; };
+    /**
+     * 
      * @type {string}
      * @memberof CreateGrid
      */
-    'recordIdentifierType'?: CreateGridRecordIdentifierTypeEnum;
+    'recordIdentifierType': CreateGridRecordIdentifierTypeEnum;
     /**
      * 
      * @type {Array<CreateColumn>}
      * @memberof CreateGrid
      */
     'columns'?: Array<CreateColumn>;
-    /**
-     * 
-     * @type {{ [key: string]: string; }}
-     * @memberof CreateGrid
-     */
-    'metadata'?: { [key: string]: string; };
 }
 
 export const CreateGridRecordIdentifierTypeEnum = {
@@ -1866,6 +1868,8 @@ export interface CreateTransMem {
      */
     'allowAlternative'?: boolean;
 }
+
+
 /**
  * 
  * @export
@@ -2143,78 +2147,6 @@ export const ExportGlossaryFormat = {
 } as const;
 
 export type ExportGlossaryFormat = typeof ExportGlossaryFormat[keyof typeof ExportGlossaryFormat];
-
-
-/**
- * 
- * @export
- * @interface ExportGridHistory
- */
-export interface ExportGridHistory {
-    /**
-     * 
-     * @type {string}
-     * @memberof ExportGridHistory
-     */
-    'dbId': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExportGridHistory
-     */
-    'gridId': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExportGridHistory
-     */
-    'fromDateTime'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ExportGridHistory
-     */
-    'toDateTime'?: string;
-    /**
-     * 
-     * @type {Set<number>}
-     * @memberof ExportGridHistory
-     */
-    'apiKeyIds'?: Set<number>;
-    /**
-     * 
-     * @type {Set<string>}
-     * @memberof ExportGridHistory
-     */
-    'emails'?: Set<string>;
-    /**
-     * 
-     * @type {Set<ExportGridHistoryCategory>}
-     * @memberof ExportGridHistory
-     */
-    'objectTypes'?: Set<ExportGridHistoryCategory>;
-}
-/**
- * 
- * @export
- * @enum {string}
- */
-
-export const ExportGridHistoryCategory = {
-    Na: 'NA',
-    Grid: 'GRID',
-    Column: 'COLUMN',
-    Dependency: 'DEPENDENCY',
-    Record: 'RECORD',
-    Tag: 'TAG',
-    View: 'VIEW',
-    ViewColumn: 'VIEW_COLUMN',
-    ViewFilter: 'VIEW_FILTER',
-    ViewSort: 'VIEW_SORT',
-    ViewAggregate: 'VIEW_AGGREGATE'
-} as const;
-
-export type ExportGridHistoryCategory = typeof ExportGridHistoryCategory[keyof typeof ExportGridHistoryCategory];
 
 
 /**
@@ -3001,6 +2933,8 @@ export interface LQAModelResponse {
      */
     'projects'?: Array<LQAModelProjectResponse>;
 }
+
+
 /**
  * 
  * @export
@@ -3023,7 +2957,7 @@ export interface LQAModelSeverityResponse {
 /**
  * 
  * @export
- * @enum {string}
+ * @enum {number}
  */
 
 export const LQAModelStatus = {
@@ -3856,125 +3790,6 @@ export type TaskStatusEnum = typeof TaskStatusEnum[keyof typeof TaskStatusEnum];
 /**
  * 
  * @export
- * @enum {string}
- */
-
-export const TicketPriority = {
-    Low: 'low',
-    Medium: 'medium',
-    High: 'high',
-    Critical: 'critical'
-} as const;
-
-export type TicketPriority = typeof TicketPriority[keyof typeof TicketPriority];
-
-
-/**
- * 
- * @export
- * @interface TicketResponse
- */
-export interface TicketResponse {
-    /**
-     * 
-     * @type {number}
-     * @memberof TicketResponse
-     */
-    'id'?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof TicketResponse
-     */
-    'summary'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TicketResponse
-     */
-    'description'?: string;
-    /**
-     * 
-     * @type {TicketType}
-     * @memberof TicketResponse
-     */
-    'type'?: TicketType;
-    /**
-     * 
-     * @type {TicketStatus}
-     * @memberof TicketResponse
-     */
-    'status'?: TicketStatus;
-    /**
-     * 
-     * @type {TicketPriority}
-     * @memberof TicketResponse
-     */
-    'priority'?: TicketPriority;
-    /**
-     * 
-     * @type {string}
-     * @memberof TicketResponse
-     */
-    'gridId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TicketResponse
-     */
-    'viewId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TicketResponse
-     */
-    'columnId'?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TicketResponse
-     */
-    'recordId'?: string;
-    /**
-     * 
-     * @type {Array<FileInfoResponse>}
-     * @memberof TicketResponse
-     */
-    'attachments'?: Array<FileInfoResponse>;
-}
-/**
- * 
- * @export
- * @enum {string}
- */
-
-export const TicketStatus = {
-    Open: 'open',
-    Resolved: 'resolved',
-    Reopened: 'reopened',
-    Duplicated: 'duplicated'
-} as const;
-
-export type TicketStatus = typeof TicketStatus[keyof typeof TicketStatus];
-
-
-/**
- * 
- * @export
- * @enum {string}
- */
-
-export const TicketType = {
-    Basic: 'basic',
-    Lqa: 'lqa'
-} as const;
-
-export type TicketType = typeof TicketType[keyof typeof TicketType];
-
-
-/**
- * 
- * @export
  * @interface TransMem
  */
 export interface TransMem {
@@ -4045,6 +3860,8 @@ export interface TransMem {
      */
     'allowAlternativeHasSameRecordId'?: boolean;
 }
+
+
 /**
  * 
  * @export
@@ -4734,6 +4551,8 @@ export interface UpdateTransMem {
      */
     'allowAlternativeHasSameRecordId'?: boolean;
 }
+
+
 /**
  * 
  * @export
@@ -5024,7 +4843,7 @@ export const AutomationApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        bulkTrigger: async (bulkExecutionTriggerRequest: BulkExecutionTriggerRequest, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        bulkTrigger: async (bulkExecutionTriggerRequest: BulkExecutionTriggerRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'bulkExecutionTriggerRequest' is not null or undefined
             assertParamExists('bulkTrigger', 'bulkExecutionTriggerRequest', bulkExecutionTriggerRequest)
             const localVarPath = `/v1/automations/trigger`;
@@ -5062,7 +4881,7 @@ export const AutomationApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (automationId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (automationId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'automationId' is not null or undefined
             assertParamExists('get', 'automationId', automationId)
             const localVarPath = `/v1/automations/{automationId}`
@@ -5099,7 +4918,7 @@ export const AutomationApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getExecution: async (automationId: string, executionId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getExecution: async (automationId: string, executionId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'automationId' is not null or undefined
             assertParamExists('getExecution', 'automationId', automationId)
             // verify required parameter 'executionId' is not null or undefined
@@ -5140,7 +4959,7 @@ export const AutomationApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getExecutions: async (automationId: string, page?: number, size?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getExecutions: async (automationId: string, page?: number, size?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'automationId' is not null or undefined
             assertParamExists('getExecutions', 'automationId', automationId)
             const localVarPath = `/v1/automations/{automationId}/executions`
@@ -5184,7 +5003,7 @@ export const AutomationApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list: async (viewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        list: async (viewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('list', 'viewId', viewId)
             const localVarPath = `/v1/automations`;
@@ -5224,7 +5043,7 @@ export const AutomationApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        trigger: async (automationId: string, executionTriggerRequest: ExecutionTriggerRequest, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        trigger: async (automationId: string, executionTriggerRequest: ExecutionTriggerRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'automationId' is not null or undefined
             assertParamExists('trigger', 'automationId', automationId)
             // verify required parameter 'executionTriggerRequest' is not null or undefined
@@ -5275,9 +5094,11 @@ export const AutomationApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async bulkTrigger(bulkExecutionTriggerRequest: BulkExecutionTriggerRequest, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ExecutionResponse>>> {
+        async bulkTrigger(bulkExecutionTriggerRequest: BulkExecutionTriggerRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ExecutionResponse>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.bulkTrigger(bulkExecutionTriggerRequest, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutomationApi.bulkTrigger']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -5285,9 +5106,11 @@ export const AutomationApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(automationId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Automation>> {
+        async get(automationId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Automation>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(automationId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutomationApi.get']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -5296,9 +5119,11 @@ export const AutomationApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getExecution(automationId: string, executionId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExecutionResponse>> {
+        async getExecution(automationId: string, executionId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExecutionResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getExecution(automationId, executionId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutomationApi.getExecution']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -5308,9 +5133,11 @@ export const AutomationApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getExecutions(automationId: string, page?: number, size?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ExecutionResponse>>> {
+        async getExecutions(automationId: string, page?: number, size?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ExecutionResponse>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getExecutions(automationId, page, size, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutomationApi.getExecutions']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -5318,9 +5145,11 @@ export const AutomationApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async list(viewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Automation>>> {
+        async list(viewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Automation>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.list(viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutomationApi.list']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -5329,9 +5158,11 @@ export const AutomationApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async trigger(automationId: string, executionTriggerRequest: ExecutionTriggerRequest, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExecutionResponse>> {
+        async trigger(automationId: string, executionTriggerRequest: ExecutionTriggerRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ExecutionResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.trigger(automationId, executionTriggerRequest, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AutomationApi.trigger']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -5349,7 +5180,7 @@ export const AutomationApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        bulkTrigger(bulkExecutionTriggerRequest: BulkExecutionTriggerRequest, options?: any): AxiosPromise<Array<ExecutionResponse>> {
+        bulkTrigger(bulkExecutionTriggerRequest: BulkExecutionTriggerRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<ExecutionResponse>> {
             return localVarFp.bulkTrigger(bulkExecutionTriggerRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5358,7 +5189,7 @@ export const AutomationApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(automationId: string, options?: any): AxiosPromise<Automation> {
+        get(automationId: string, options?: RawAxiosRequestConfig): AxiosPromise<Automation> {
             return localVarFp.get(automationId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5368,7 +5199,7 @@ export const AutomationApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getExecution(automationId: string, executionId: string, options?: any): AxiosPromise<ExecutionResponse> {
+        getExecution(automationId: string, executionId: string, options?: RawAxiosRequestConfig): AxiosPromise<ExecutionResponse> {
             return localVarFp.getExecution(automationId, executionId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5379,7 +5210,7 @@ export const AutomationApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getExecutions(automationId: string, page?: number, size?: number, options?: any): AxiosPromise<Array<ExecutionResponse>> {
+        getExecutions(automationId: string, page?: number, size?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<ExecutionResponse>> {
             return localVarFp.getExecutions(automationId, page, size, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5388,7 +5219,7 @@ export const AutomationApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list(viewId: string, options?: any): AxiosPromise<Array<Automation>> {
+        list(viewId: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<Automation>> {
             return localVarFp.list(viewId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5398,7 +5229,7 @@ export const AutomationApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        trigger(automationId: string, executionTriggerRequest: ExecutionTriggerRequest, options?: any): AxiosPromise<ExecutionResponse> {
+        trigger(automationId: string, executionTriggerRequest: ExecutionTriggerRequest, options?: RawAxiosRequestConfig): AxiosPromise<ExecutionResponse> {
             return localVarFp.trigger(automationId, executionTriggerRequest, options).then((request) => request(axios, basePath));
         },
     };
@@ -5418,7 +5249,7 @@ export class AutomationApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof AutomationApi
      */
-    public bulkTrigger(bulkExecutionTriggerRequest: BulkExecutionTriggerRequest, options?: AxiosRequestConfig) {
+    public bulkTrigger(bulkExecutionTriggerRequest: BulkExecutionTriggerRequest, options?: RawAxiosRequestConfig) {
         return AutomationApiFp(this.configuration).bulkTrigger(bulkExecutionTriggerRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -5429,7 +5260,7 @@ export class AutomationApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof AutomationApi
      */
-    public get(automationId: string, options?: AxiosRequestConfig) {
+    public get(automationId: string, options?: RawAxiosRequestConfig) {
         return AutomationApiFp(this.configuration).get(automationId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -5441,7 +5272,7 @@ export class AutomationApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof AutomationApi
      */
-    public getExecution(automationId: string, executionId: string, options?: AxiosRequestConfig) {
+    public getExecution(automationId: string, executionId: string, options?: RawAxiosRequestConfig) {
         return AutomationApiFp(this.configuration).getExecution(automationId, executionId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -5454,7 +5285,7 @@ export class AutomationApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof AutomationApi
      */
-    public getExecutions(automationId: string, page?: number, size?: number, options?: AxiosRequestConfig) {
+    public getExecutions(automationId: string, page?: number, size?: number, options?: RawAxiosRequestConfig) {
         return AutomationApiFp(this.configuration).getExecutions(automationId, page, size, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -5465,7 +5296,7 @@ export class AutomationApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof AutomationApi
      */
-    public list(viewId: string, options?: AxiosRequestConfig) {
+    public list(viewId: string, options?: RawAxiosRequestConfig) {
         return AutomationApiFp(this.configuration).list(viewId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -5477,10 +5308,11 @@ export class AutomationApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof AutomationApi
      */
-    public trigger(automationId: string, executionTriggerRequest: ExecutionTriggerRequest, options?: AxiosRequestConfig) {
+    public trigger(automationId: string, executionTriggerRequest: ExecutionTriggerRequest, options?: RawAxiosRequestConfig) {
         return AutomationApiFp(this.configuration).trigger(automationId, executionTriggerRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -5496,7 +5328,7 @@ export const BranchApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (branchId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (branchId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'branchId' is not null or undefined
             assertParamExists('_delete', 'branchId', branchId)
             const localVarPath = `/v1/branches/{branchId}`
@@ -5535,7 +5367,7 @@ export const BranchApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (createBranch: CreateBranch, gridId?: string, branchId?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (createBranch: CreateBranch, gridId?: string, branchId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'createBranch' is not null or undefined
             assertParamExists('create', 'createBranch', createBranch)
             const localVarPath = `/v1/branches`;
@@ -5583,7 +5415,7 @@ export const BranchApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createDiffCheck: async (sourceViewId: string, destinationViewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        createDiffCheck: async (sourceViewId: string, destinationViewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'sourceViewId' is not null or undefined
             assertParamExists('createDiffCheck', 'sourceViewId', sourceViewId)
             // verify required parameter 'destinationViewId' is not null or undefined
@@ -5629,7 +5461,7 @@ export const BranchApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (branchId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (branchId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'branchId' is not null or undefined
             assertParamExists('get', 'branchId', branchId)
             const localVarPath = `/v1/branches/{branchId}`
@@ -5663,13 +5495,13 @@ export const BranchApiAxiosParamCreator = function (configuration?: Configuratio
          * getDiffCheck
          * @summary getDiffCheck
          * @param {string} taskId taskId
-         * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
-         * @param {string} [query] query
-         * @param {string} [page] page
+         * @param {Array<GetDiffCheckMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {string | null} [query] query
+         * @param {string | null} [page] page
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getDiffCheck: async (taskId: string, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, query?: string, page?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getDiffCheck: async (taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptionsEnum>, query?: string | null, page?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'taskId' is not null or undefined
             assertParamExists('getDiffCheck', 'taskId', taskId)
             const localVarPath = `/v1/branches/diffcheck/{taskId}`
@@ -5718,7 +5550,7 @@ export const BranchApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list: async (gridId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        list: async (gridId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('list', 'gridId', gridId)
             const localVarPath = `/v1/branches`;
@@ -5757,11 +5589,11 @@ export const BranchApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} branchId branchId
          * @param {string} destinationBranchId destinationBranchId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge: async (branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        merge: async (branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'branchId' is not null or undefined
             assertParamExists('merge', 'branchId', branchId)
             // verify required parameter 'destinationBranchId' is not null or undefined
@@ -5823,9 +5655,11 @@ export const BranchApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(branchId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(branchId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(branchId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BranchApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * create
@@ -5836,9 +5670,11 @@ export const BranchApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(createBranch: CreateBranch, gridId?: string, branchId?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Branch>> {
+        async create(createBranch: CreateBranch, gridId?: string, branchId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Branch>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(createBranch, gridId, branchId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BranchApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * createDiffCheck
@@ -5848,9 +5684,11 @@ export const BranchApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createDiffCheck(sourceViewId: string, destinationViewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
+        async createDiffCheck(sourceViewId: string, destinationViewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createDiffCheck(sourceViewId, destinationViewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BranchApi.createDiffCheck']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * get
@@ -5859,23 +5697,27 @@ export const BranchApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(branchId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Branch>> {
+        async get(branchId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Branch>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(branchId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BranchApi.get']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * getDiffCheck
          * @summary getDiffCheck
          * @param {string} taskId taskId
-         * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
-         * @param {string} [query] query
-         * @param {string} [page] page
+         * @param {Array<GetDiffCheckMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {string | null} [query] query
+         * @param {string | null} [page] page
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getDiffCheck(taskId: string, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, query?: string, page?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<BranchDiffRecord>>> {
+        async getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptionsEnum>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<BranchDiffRecord>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getDiffCheck(taskId, mergeRecordOptions, query, page, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BranchApi.getDiffCheck']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * list
@@ -5884,9 +5726,11 @@ export const BranchApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async list(gridId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Branch>>> {
+        async list(gridId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Branch>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.list(gridId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BranchApi.list']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * merge
@@ -5894,13 +5738,15 @@ export const BranchApiFp = function(configuration?: Configuration) {
          * @param {string} branchId branchId
          * @param {string} destinationBranchId destinationBranchId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
+        async merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.merge(branchId, destinationBranchId, mergeBranchRequest, mergeRecordOptions, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['BranchApi.merge']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -5919,7 +5765,7 @@ export const BranchApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(branchId: string, options?: any): AxiosPromise<void> {
+        _delete(branchId: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(branchId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5931,7 +5777,7 @@ export const BranchApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(createBranch: CreateBranch, gridId?: string, branchId?: string, options?: any): AxiosPromise<Branch> {
+        create(createBranch: CreateBranch, gridId?: string, branchId?: string, options?: RawAxiosRequestConfig): AxiosPromise<Branch> {
             return localVarFp.create(createBranch, gridId, branchId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5942,7 +5788,7 @@ export const BranchApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createDiffCheck(sourceViewId: string, destinationViewId: string, options?: any): AxiosPromise<Task> {
+        createDiffCheck(sourceViewId: string, destinationViewId: string, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
             return localVarFp.createDiffCheck(sourceViewId, destinationViewId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5952,20 +5798,20 @@ export const BranchApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(branchId: string, options?: any): AxiosPromise<Branch> {
+        get(branchId: string, options?: RawAxiosRequestConfig): AxiosPromise<Branch> {
             return localVarFp.get(branchId, options).then((request) => request(axios, basePath));
         },
         /**
          * getDiffCheck
          * @summary getDiffCheck
          * @param {string} taskId taskId
-         * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
-         * @param {string} [query] query
-         * @param {string} [page] page
+         * @param {Array<GetDiffCheckMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {string | null} [query] query
+         * @param {string | null} [page] page
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getDiffCheck(taskId: string, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, query?: string, page?: string, options?: any): AxiosPromise<Array<BranchDiffRecord>> {
+        getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptionsEnum>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<Array<BranchDiffRecord>> {
             return localVarFp.getDiffCheck(taskId, mergeRecordOptions, query, page, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5975,7 +5821,7 @@ export const BranchApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list(gridId: string, options?: any): AxiosPromise<Array<Branch>> {
+        list(gridId: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<Branch>> {
             return localVarFp.list(gridId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5984,11 +5830,11 @@ export const BranchApiFactory = function (configuration?: Configuration, basePat
          * @param {string} branchId branchId
          * @param {string} destinationBranchId destinationBranchId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, options?: any): AxiosPromise<Task> {
+        merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
             return localVarFp.merge(branchId, destinationBranchId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(axios, basePath));
         },
     };
@@ -6009,7 +5855,7 @@ export class BranchApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof BranchApi
      */
-    public _delete(branchId: string, options?: AxiosRequestConfig) {
+    public _delete(branchId: string, options?: RawAxiosRequestConfig) {
         return BranchApiFp(this.configuration)._delete(branchId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6023,7 +5869,7 @@ export class BranchApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof BranchApi
      */
-    public create(createBranch: CreateBranch, gridId?: string, branchId?: string, options?: AxiosRequestConfig) {
+    public create(createBranch: CreateBranch, gridId?: string, branchId?: string, options?: RawAxiosRequestConfig) {
         return BranchApiFp(this.configuration).create(createBranch, gridId, branchId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6036,7 +5882,7 @@ export class BranchApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof BranchApi
      */
-    public createDiffCheck(sourceViewId: string, destinationViewId: string, options?: AxiosRequestConfig) {
+    public createDiffCheck(sourceViewId: string, destinationViewId: string, options?: RawAxiosRequestConfig) {
         return BranchApiFp(this.configuration).createDiffCheck(sourceViewId, destinationViewId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6048,7 +5894,7 @@ export class BranchApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof BranchApi
      */
-    public get(branchId: string, options?: AxiosRequestConfig) {
+    public get(branchId: string, options?: RawAxiosRequestConfig) {
         return BranchApiFp(this.configuration).get(branchId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6056,14 +5902,14 @@ export class BranchApi extends BaseAPI {
      * getDiffCheck
      * @summary getDiffCheck
      * @param {string} taskId taskId
-     * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
-     * @param {string} [query] query
-     * @param {string} [page] page
+     * @param {Array<GetDiffCheckMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+     * @param {string | null} [query] query
+     * @param {string | null} [page] page
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof BranchApi
      */
-    public getDiffCheck(taskId: string, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, query?: string, page?: string, options?: AxiosRequestConfig) {
+    public getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptionsEnum>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig) {
         return BranchApiFp(this.configuration).getDiffCheck(taskId, mergeRecordOptions, query, page, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6075,7 +5921,7 @@ export class BranchApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof BranchApi
      */
-    public list(gridId: string, options?: AxiosRequestConfig) {
+    public list(gridId: string, options?: RawAxiosRequestConfig) {
         return BranchApiFp(this.configuration).list(gridId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6085,15 +5931,36 @@ export class BranchApi extends BaseAPI {
      * @param {string} branchId branchId
      * @param {string} destinationBranchId destinationBranchId
      * @param {MergeBranchRequest} mergeBranchRequest 
-     * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
+     * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof BranchApi
      */
-    public merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, options?: AxiosRequestConfig) {
+    public merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig) {
         return BranchApiFp(this.configuration).merge(branchId, destinationBranchId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
+/**
+ * @export
+ */
+export const GetDiffCheckMergeRecordOptionsEnum = {
+    Add: 'add',
+    Update: 'update',
+    Delete: 'delete',
+    Override: 'override'
+} as const;
+export type GetDiffCheckMergeRecordOptionsEnum = typeof GetDiffCheckMergeRecordOptionsEnum[keyof typeof GetDiffCheckMergeRecordOptionsEnum];
+/**
+ * @export
+ */
+export const MergeMergeRecordOptionsEnum = {
+    Add: 'add',
+    Update: 'update',
+    Delete: 'delete',
+    Override: 'override'
+} as const;
+export type MergeMergeRecordOptionsEnum = typeof MergeMergeRecordOptionsEnum[keyof typeof MergeMergeRecordOptionsEnum];
 
 
 /**
@@ -6106,14 +5973,14 @@ export const CdnApiAxiosParamCreator = function (configuration?: Configuration) 
          * list
          * @summary list
          * @param {string} gridId gridId
-         * @param {number} [offset] offset
-         * @param {number} [limit] limit
+         * @param {number | null} [offset] offset
+         * @param {number | null} [limit] limit
          * @param {Array<string>} [ids] ids
          * @param {boolean} [published] published
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list: async (gridId: string, offset?: number, limit?: number, ids?: Array<string>, published?: boolean, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        list: async (gridId: string, offset?: number | null, limit?: number | null, ids?: Array<string>, published?: boolean, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('list', 'gridId', gridId)
             const localVarPath = `/v1/cdns`;
@@ -6169,7 +6036,7 @@ export const CdnApiAxiosParamCreator = function (configuration?: Configuration) 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        publish: async (cdnId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        publish: async (cdnId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'cdnId' is not null or undefined
             assertParamExists('publish', 'cdnId', cdnId)
             const localVarPath = `/v1/cdns/{cdnId}/publish`
@@ -6206,7 +6073,7 @@ export const CdnApiAxiosParamCreator = function (configuration?: Configuration) 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        unPublish: async (cdnId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        unPublish: async (cdnId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'cdnId' is not null or undefined
             assertParamExists('unPublish', 'cdnId', cdnId)
             const localVarPath = `/v1/cdns/{cdnId}/unpublish`
@@ -6250,16 +6117,18 @@ export const CdnApiFp = function(configuration?: Configuration) {
          * list
          * @summary list
          * @param {string} gridId gridId
-         * @param {number} [offset] offset
-         * @param {number} [limit] limit
+         * @param {number | null} [offset] offset
+         * @param {number | null} [limit] limit
          * @param {Array<string>} [ids] ids
          * @param {boolean} [published] published
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async list(gridId: string, offset?: number, limit?: number, ids?: Array<string>, published?: boolean, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<CDN>>> {
+        async list(gridId: string, offset?: number | null, limit?: number | null, ids?: Array<string>, published?: boolean, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<CDN>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.list(gridId, offset, limit, ids, published, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CdnApi.list']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * publish
@@ -6268,9 +6137,11 @@ export const CdnApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async publish(cdnId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CDN>> {
+        async publish(cdnId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CDN>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.publish(cdnId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CdnApi.publish']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * unPublish
@@ -6279,9 +6150,11 @@ export const CdnApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async unPublish(cdnId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CDN>> {
+        async unPublish(cdnId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CDN>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.unPublish(cdnId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CdnApi.unPublish']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -6297,14 +6170,14 @@ export const CdnApiFactory = function (configuration?: Configuration, basePath?:
          * list
          * @summary list
          * @param {string} gridId gridId
-         * @param {number} [offset] offset
-         * @param {number} [limit] limit
+         * @param {number | null} [offset] offset
+         * @param {number | null} [limit] limit
          * @param {Array<string>} [ids] ids
          * @param {boolean} [published] published
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list(gridId: string, offset?: number, limit?: number, ids?: Array<string>, published?: boolean, options?: any): AxiosPromise<Array<CDN>> {
+        list(gridId: string, offset?: number | null, limit?: number | null, ids?: Array<string>, published?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<Array<CDN>> {
             return localVarFp.list(gridId, offset, limit, ids, published, options).then((request) => request(axios, basePath));
         },
         /**
@@ -6314,7 +6187,7 @@ export const CdnApiFactory = function (configuration?: Configuration, basePath?:
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        publish(cdnId: string, options?: any): AxiosPromise<CDN> {
+        publish(cdnId: string, options?: RawAxiosRequestConfig): AxiosPromise<CDN> {
             return localVarFp.publish(cdnId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -6324,7 +6197,7 @@ export const CdnApiFactory = function (configuration?: Configuration, basePath?:
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        unPublish(cdnId: string, options?: any): AxiosPromise<CDN> {
+        unPublish(cdnId: string, options?: RawAxiosRequestConfig): AxiosPromise<CDN> {
             return localVarFp.unPublish(cdnId, options).then((request) => request(axios, basePath));
         },
     };
@@ -6341,15 +6214,15 @@ export class CdnApi extends BaseAPI {
      * list
      * @summary list
      * @param {string} gridId gridId
-     * @param {number} [offset] offset
-     * @param {number} [limit] limit
+     * @param {number | null} [offset] offset
+     * @param {number | null} [limit] limit
      * @param {Array<string>} [ids] ids
      * @param {boolean} [published] published
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof CdnApi
      */
-    public list(gridId: string, offset?: number, limit?: number, ids?: Array<string>, published?: boolean, options?: AxiosRequestConfig) {
+    public list(gridId: string, offset?: number | null, limit?: number | null, ids?: Array<string>, published?: boolean, options?: RawAxiosRequestConfig) {
         return CdnApiFp(this.configuration).list(gridId, offset, limit, ids, published, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6361,7 +6234,7 @@ export class CdnApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof CdnApi
      */
-    public publish(cdnId: string, options?: AxiosRequestConfig) {
+    public publish(cdnId: string, options?: RawAxiosRequestConfig) {
         return CdnApiFp(this.configuration).publish(cdnId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6373,10 +6246,11 @@ export class CdnApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof CdnApi
      */
-    public unPublish(cdnId: string, options?: AxiosRequestConfig) {
+    public unPublish(cdnId: string, options?: RawAxiosRequestConfig) {
         return CdnApiFp(this.configuration).unPublish(cdnId, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -6392,7 +6266,7 @@ export const DatabaseApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (dbId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (dbId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'dbId' is not null or undefined
             assertParamExists('_delete', 'dbId', dbId)
             const localVarPath = `/v1/databases/{dbId}`
@@ -6430,7 +6304,7 @@ export const DatabaseApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (projectId: number, body: CreateDatabase, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (projectId: number, body: CreateDatabase, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'projectId' is not null or undefined
             assertParamExists('create', 'projectId', projectId)
             // verify required parameter 'body' is not null or undefined
@@ -6477,7 +6351,7 @@ export const DatabaseApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        duplicate: async (dbId: string, projectId: number, body: CreateDatabase, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        duplicate: async (dbId: string, projectId: number, body: CreateDatabase, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'dbId' is not null or undefined
             assertParamExists('duplicate', 'dbId', dbId)
             // verify required parameter 'projectId' is not null or undefined
@@ -6525,7 +6399,7 @@ export const DatabaseApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (dbId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (dbId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'dbId' is not null or undefined
             assertParamExists('get', 'dbId', dbId)
             const localVarPath = `/v1/databases/{dbId}`
@@ -6558,7 +6432,7 @@ export const DatabaseApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * 
          * @summary list
-         * @param {Array<'grid' | 'view'>} [expand] expand
+         * @param {Array<ListExpandEnum>} [expand] expand
          * @param {string} [page] page
          * @param {number} [projectId] projectId
          * @param {string} [search] search
@@ -6566,7 +6440,7 @@ export const DatabaseApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list: async (expand?: Array<'grid' | 'view'>, page?: string, projectId?: number, search?: string, sort?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        list: async (expand?: Array<ListExpandEnum>, page?: string, projectId?: number, search?: string, sort?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/databases`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -6621,7 +6495,7 @@ export const DatabaseApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update: async (dbId: string, body: UpdateDatabase, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        update: async (dbId: string, body: UpdateDatabase, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'dbId' is not null or undefined
             assertParamExists('update', 'dbId', dbId)
             // verify required parameter 'body' is not null or undefined
@@ -6673,9 +6547,11 @@ export const DatabaseApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(dbId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(dbId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(dbId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DatabaseApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -6685,9 +6561,11 @@ export const DatabaseApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(projectId: number, body: CreateDatabase, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Database>> {
+        async create(projectId: number, body: CreateDatabase, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Database>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(projectId, body, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DatabaseApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -6698,9 +6576,11 @@ export const DatabaseApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async duplicate(dbId: string, projectId: number, body: CreateDatabase, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Database>> {
+        async duplicate(dbId: string, projectId: number, body: CreateDatabase, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Database>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.duplicate(dbId, projectId, body, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DatabaseApi.duplicate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -6709,14 +6589,16 @@ export const DatabaseApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(dbId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Database>> {
+        async get(dbId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Database>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(dbId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DatabaseApi.get']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
          * @summary list
-         * @param {Array<'grid' | 'view'>} [expand] expand
+         * @param {Array<ListExpandEnum>} [expand] expand
          * @param {string} [page] page
          * @param {number} [projectId] projectId
          * @param {string} [search] search
@@ -6724,9 +6606,11 @@ export const DatabaseApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async list(expand?: Array<'grid' | 'view'>, page?: string, projectId?: number, search?: string, sort?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Database>>> {
+        async list(expand?: Array<ListExpandEnum>, page?: string, projectId?: number, search?: string, sort?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Database>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.list(expand, page, projectId, search, sort, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DatabaseApi.list']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -6736,9 +6620,11 @@ export const DatabaseApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async update(dbId: string, body: UpdateDatabase, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Database>> {
+        async update(dbId: string, body: UpdateDatabase, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Database>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.update(dbId, body, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['DatabaseApi.update']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -6757,7 +6643,7 @@ export const DatabaseApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(dbId: string, options?: any): AxiosPromise<void> {
+        _delete(dbId: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(dbId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -6768,7 +6654,7 @@ export const DatabaseApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(projectId: number, body: CreateDatabase, options?: any): AxiosPromise<Database> {
+        create(projectId: number, body: CreateDatabase, options?: RawAxiosRequestConfig): AxiosPromise<Database> {
             return localVarFp.create(projectId, body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -6780,7 +6666,7 @@ export const DatabaseApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        duplicate(dbId: string, projectId: number, body: CreateDatabase, options?: any): AxiosPromise<Database> {
+        duplicate(dbId: string, projectId: number, body: CreateDatabase, options?: RawAxiosRequestConfig): AxiosPromise<Database> {
             return localVarFp.duplicate(dbId, projectId, body, options).then((request) => request(axios, basePath));
         },
         /**
@@ -6790,13 +6676,13 @@ export const DatabaseApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(dbId: string, options?: any): AxiosPromise<Database> {
+        get(dbId: string, options?: RawAxiosRequestConfig): AxiosPromise<Database> {
             return localVarFp.get(dbId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary list
-         * @param {Array<'grid' | 'view'>} [expand] expand
+         * @param {Array<ListExpandEnum>} [expand] expand
          * @param {string} [page] page
          * @param {number} [projectId] projectId
          * @param {string} [search] search
@@ -6804,7 +6690,7 @@ export const DatabaseApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list(expand?: Array<'grid' | 'view'>, page?: string, projectId?: number, search?: string, sort?: string, options?: any): AxiosPromise<Array<Database>> {
+        list(expand?: Array<ListExpandEnum>, page?: string, projectId?: number, search?: string, sort?: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<Database>> {
             return localVarFp.list(expand, page, projectId, search, sort, options).then((request) => request(axios, basePath));
         },
         /**
@@ -6815,7 +6701,7 @@ export const DatabaseApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update(dbId: string, body: UpdateDatabase, options?: any): AxiosPromise<Database> {
+        update(dbId: string, body: UpdateDatabase, options?: RawAxiosRequestConfig): AxiosPromise<Database> {
             return localVarFp.update(dbId, body, options).then((request) => request(axios, basePath));
         },
     };
@@ -6836,7 +6722,7 @@ export class DatabaseApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof DatabaseApi
      */
-    public _delete(dbId: string, options?: AxiosRequestConfig) {
+    public _delete(dbId: string, options?: RawAxiosRequestConfig) {
         return DatabaseApiFp(this.configuration)._delete(dbId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6849,7 +6735,7 @@ export class DatabaseApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof DatabaseApi
      */
-    public create(projectId: number, body: CreateDatabase, options?: AxiosRequestConfig) {
+    public create(projectId: number, body: CreateDatabase, options?: RawAxiosRequestConfig) {
         return DatabaseApiFp(this.configuration).create(projectId, body, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6863,7 +6749,7 @@ export class DatabaseApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof DatabaseApi
      */
-    public duplicate(dbId: string, projectId: number, body: CreateDatabase, options?: AxiosRequestConfig) {
+    public duplicate(dbId: string, projectId: number, body: CreateDatabase, options?: RawAxiosRequestConfig) {
         return DatabaseApiFp(this.configuration).duplicate(dbId, projectId, body, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6875,14 +6761,14 @@ export class DatabaseApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof DatabaseApi
      */
-    public get(dbId: string, options?: AxiosRequestConfig) {
+    public get(dbId: string, options?: RawAxiosRequestConfig) {
         return DatabaseApiFp(this.configuration).get(dbId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
      * @summary list
-     * @param {Array<'grid' | 'view'>} [expand] expand
+     * @param {Array<ListExpandEnum>} [expand] expand
      * @param {string} [page] page
      * @param {number} [projectId] projectId
      * @param {string} [search] search
@@ -6891,7 +6777,7 @@ export class DatabaseApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof DatabaseApi
      */
-    public list(expand?: Array<'grid' | 'view'>, page?: string, projectId?: number, search?: string, sort?: string, options?: AxiosRequestConfig) {
+    public list(expand?: Array<ListExpandEnum>, page?: string, projectId?: number, search?: string, sort?: string, options?: RawAxiosRequestConfig) {
         return DatabaseApiFp(this.configuration).list(expand, page, projectId, search, sort, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6904,10 +6790,19 @@ export class DatabaseApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof DatabaseApi
      */
-    public update(dbId: string, body: UpdateDatabase, options?: AxiosRequestConfig) {
+    public update(dbId: string, body: UpdateDatabase, options?: RawAxiosRequestConfig) {
         return DatabaseApiFp(this.configuration).update(dbId, body, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
+/**
+ * @export
+ */
+export const ListExpandEnum = {
+    Grid: 'grid',
+    View: 'view'
+} as const;
+export type ListExpandEnum = typeof ListExpandEnum[keyof typeof ListExpandEnum];
 
 
 /**
@@ -6919,11 +6814,11 @@ export const GlossaryApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * 
          * @summary Delete a glossary
-         * @param {number} id 
+         * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('_delete', 'id', id)
             const localVarPath = `/v1/glossaries/{id}`
@@ -6960,7 +6855,7 @@ export const GlossaryApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (createGlossary: CreateGlossary, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (createGlossary: CreateGlossary, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'createGlossary' is not null or undefined
             assertParamExists('create', 'createGlossary', createGlossary)
             const localVarPath = `/v1/glossaries`;
@@ -6995,14 +6890,14 @@ export const GlossaryApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * 
          * @summary Export a glossary
-         * @param {number} id 
+         * @param {string} id 
          * @param {Array<string>} [fields] 
          * @param {ExportGlossaryFormat} [format] 
          * @param {Array<string>} [langs] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        exportFile: async (id: number, fields?: Array<string>, format?: ExportGlossaryFormat, langs?: Array<string>, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        exportFile: async (id: string, fields?: Array<string>, format?: ExportGlossaryFormat, langs?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('exportFile', 'id', id)
             const localVarPath = `/v1/glossaries/{id}/export`
@@ -7047,11 +6942,11 @@ export const GlossaryApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * 
          * @summary Get glossary info
-         * @param {number} id 
+         * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('get', 'id', id)
             const localVarPath = `/v1/glossaries/{id}`
@@ -7087,7 +6982,7 @@ export const GlossaryApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAll: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getAll: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/glossaries`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7117,13 +7012,13 @@ export const GlossaryApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * 
          * @summary Import a glossary from file
-         * @param {number} id 
+         * @param {string} id 
          * @param {ImportGlossaryOption} [importOption] 
          * @param {File} [file] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        importFile: async (id: number, importOption?: ImportGlossaryOption, file?: File, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        importFile: async (id: string, importOption?: ImportGlossaryOption, file?: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('importFile', 'id', id)
             const localVarPath = `/v1/glossaries/{id}/import`
@@ -7168,12 +7063,12 @@ export const GlossaryApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * 
          * @summary Update glossary info
-         * @param {number} id 
+         * @param {string} id 
          * @param {UpdateGlossary} updateGlossary 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update: async (id: number, updateGlossary: UpdateGlossary, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        update: async (id: string, updateGlossary: UpdateGlossary, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('update', 'id', id)
             // verify required parameter 'updateGlossary' is not null or undefined
@@ -7221,13 +7116,15 @@ export const GlossaryApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary Delete a glossary
-         * @param {number} id 
+         * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(id, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GlossaryApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -7236,34 +7133,40 @@ export const GlossaryApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(createGlossary: CreateGlossary, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Glossary>> {
+        async create(createGlossary: CreateGlossary, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Glossary>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(createGlossary, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GlossaryApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
          * @summary Export a glossary
-         * @param {number} id 
+         * @param {string} id 
          * @param {Array<string>} [fields] 
          * @param {ExportGlossaryFormat} [format] 
          * @param {Array<string>} [langs] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async exportFile(id: number, fields?: Array<string>, format?: ExportGlossaryFormat, langs?: Array<string>, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async exportFile(id: string, fields?: Array<string>, format?: ExportGlossaryFormat, langs?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.exportFile(id, fields, format, langs, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GlossaryApi.exportFile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
          * @summary Get glossary info
-         * @param {number} id 
+         * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Glossary>> {
+        async get(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Glossary>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(id, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GlossaryApi.get']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -7271,34 +7174,40 @@ export const GlossaryApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getAll(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async getAll(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Glossary>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAll(options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GlossaryApi.getAll']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
          * @summary Import a glossary from file
-         * @param {number} id 
+         * @param {string} id 
          * @param {ImportGlossaryOption} [importOption] 
          * @param {File} [file] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async importFile(id: number, importOption?: ImportGlossaryOption, file?: File, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async importFile(id: string, importOption?: ImportGlossaryOption, file?: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.importFile(id, importOption, file, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GlossaryApi.importFile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
          * @summary Update glossary info
-         * @param {number} id 
+         * @param {string} id 
          * @param {UpdateGlossary} updateGlossary 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async update(id: number, updateGlossary: UpdateGlossary, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Glossary>> {
+        async update(id: string, updateGlossary: UpdateGlossary, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Glossary>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.update(id, updateGlossary, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GlossaryApi.update']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -7313,11 +7222,11 @@ export const GlossaryApiFactory = function (configuration?: Configuration, baseP
         /**
          * 
          * @summary Delete a glossary
-         * @param {number} id 
+         * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(id: number, options?: any): AxiosPromise<void> {
+        _delete(id: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -7327,30 +7236,30 @@ export const GlossaryApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(createGlossary: CreateGlossary, options?: any): AxiosPromise<Glossary> {
+        create(createGlossary: CreateGlossary, options?: RawAxiosRequestConfig): AxiosPromise<Glossary> {
             return localVarFp.create(createGlossary, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary Export a glossary
-         * @param {number} id 
+         * @param {string} id 
          * @param {Array<string>} [fields] 
          * @param {ExportGlossaryFormat} [format] 
          * @param {Array<string>} [langs] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        exportFile(id: number, fields?: Array<string>, format?: ExportGlossaryFormat, langs?: Array<string>, options?: any): AxiosPromise<File> {
+        exportFile(id: string, fields?: Array<string>, format?: ExportGlossaryFormat, langs?: Array<string>, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.exportFile(id, fields, format, langs, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary Get glossary info
-         * @param {number} id 
+         * @param {string} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(id: number, options?: any): AxiosPromise<Glossary> {
+        get(id: string, options?: RawAxiosRequestConfig): AxiosPromise<Glossary> {
             return localVarFp.get(id, options).then((request) => request(axios, basePath));
         },
         /**
@@ -7359,30 +7268,30 @@ export const GlossaryApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAll(options?: any): AxiosPromise<void> {
+        getAll(options?: RawAxiosRequestConfig): AxiosPromise<Array<Glossary>> {
             return localVarFp.getAll(options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary Import a glossary from file
-         * @param {number} id 
+         * @param {string} id 
          * @param {ImportGlossaryOption} [importOption] 
          * @param {File} [file] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        importFile(id: number, importOption?: ImportGlossaryOption, file?: File, options?: any): AxiosPromise<void> {
+        importFile(id: string, importOption?: ImportGlossaryOption, file?: File, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.importFile(id, importOption, file, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @summary Update glossary info
-         * @param {number} id 
+         * @param {string} id 
          * @param {UpdateGlossary} updateGlossary 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update(id: number, updateGlossary: UpdateGlossary, options?: any): AxiosPromise<Glossary> {
+        update(id: string, updateGlossary: UpdateGlossary, options?: RawAxiosRequestConfig): AxiosPromise<Glossary> {
             return localVarFp.update(id, updateGlossary, options).then((request) => request(axios, basePath));
         },
     };
@@ -7398,12 +7307,12 @@ export class GlossaryApi extends BaseAPI {
     /**
      * 
      * @summary Delete a glossary
-     * @param {number} id 
+     * @param {string} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof GlossaryApi
      */
-    public _delete(id: number, options?: AxiosRequestConfig) {
+    public _delete(id: string, options?: RawAxiosRequestConfig) {
         return GlossaryApiFp(this.configuration)._delete(id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -7415,14 +7324,14 @@ export class GlossaryApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GlossaryApi
      */
-    public create(createGlossary: CreateGlossary, options?: AxiosRequestConfig) {
+    public create(createGlossary: CreateGlossary, options?: RawAxiosRequestConfig) {
         return GlossaryApiFp(this.configuration).create(createGlossary, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
      * @summary Export a glossary
-     * @param {number} id 
+     * @param {string} id 
      * @param {Array<string>} [fields] 
      * @param {ExportGlossaryFormat} [format] 
      * @param {Array<string>} [langs] 
@@ -7430,19 +7339,19 @@ export class GlossaryApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GlossaryApi
      */
-    public exportFile(id: number, fields?: Array<string>, format?: ExportGlossaryFormat, langs?: Array<string>, options?: AxiosRequestConfig) {
+    public exportFile(id: string, fields?: Array<string>, format?: ExportGlossaryFormat, langs?: Array<string>, options?: RawAxiosRequestConfig) {
         return GlossaryApiFp(this.configuration).exportFile(id, fields, format, langs, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
      * @summary Get glossary info
-     * @param {number} id 
+     * @param {string} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof GlossaryApi
      */
-    public get(id: number, options?: AxiosRequestConfig) {
+    public get(id: string, options?: RawAxiosRequestConfig) {
         return GlossaryApiFp(this.configuration).get(id, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -7453,37 +7362,38 @@ export class GlossaryApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GlossaryApi
      */
-    public getAll(options?: AxiosRequestConfig) {
+    public getAll(options?: RawAxiosRequestConfig) {
         return GlossaryApiFp(this.configuration).getAll(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
      * @summary Import a glossary from file
-     * @param {number} id 
+     * @param {string} id 
      * @param {ImportGlossaryOption} [importOption] 
      * @param {File} [file] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof GlossaryApi
      */
-    public importFile(id: number, importOption?: ImportGlossaryOption, file?: File, options?: AxiosRequestConfig) {
+    public importFile(id: string, importOption?: ImportGlossaryOption, file?: File, options?: RawAxiosRequestConfig) {
         return GlossaryApiFp(this.configuration).importFile(id, importOption, file, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
      * @summary Update glossary info
-     * @param {number} id 
+     * @param {string} id 
      * @param {UpdateGlossary} updateGlossary 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof GlossaryApi
      */
-    public update(id: number, updateGlossary: UpdateGlossary, options?: AxiosRequestConfig) {
+    public update(id: string, updateGlossary: UpdateGlossary, options?: RawAxiosRequestConfig) {
         return GlossaryApiFp(this.configuration).update(id, updateGlossary, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -7499,7 +7409,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (gridId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (gridId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('_delete', 'gridId', gridId)
             const localVarPath = `/v1/grids/{gridId}`
@@ -7537,7 +7447,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (dbId: string, createGrid: CreateGrid, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (dbId: string, createGrid: CreateGrid, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'dbId' is not null or undefined
             assertParamExists('create', 'dbId', dbId)
             // verify required parameter 'createGrid' is not null or undefined
@@ -7583,7 +7493,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createCategory: async (gridId: string, createFileCategory: CreateFileCategory, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        createCategory: async (gridId: string, createFileCategory: CreateFileCategory, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('createCategory', 'gridId', gridId)
             // verify required parameter 'createFileCategory' is not null or undefined
@@ -7626,7 +7536,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteCategory: async (gridId: string, categoryId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        deleteCategory: async (gridId: string, categoryId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('deleteCategory', 'gridId', gridId)
             // verify required parameter 'categoryId' is not null or undefined
@@ -7668,7 +7578,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteFile: async (gridId: string, categoryId: string, fileId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        deleteFile: async (gridId: string, categoryId: string, fileId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('deleteFile', 'gridId', gridId)
             // verify required parameter 'categoryId' is not null or undefined
@@ -7711,7 +7621,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (gridId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (gridId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('get', 'gridId', gridId)
             const localVarPath = `/v1/grids/{gridId}`
@@ -7748,7 +7658,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSetting: async (gridId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getSetting: async (gridId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('getSetting', 'gridId', gridId)
             const localVarPath = `/v1/grids/{gridId}/settings`
@@ -7782,11 +7692,11 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * Get a Grid
          * @summary list
          * @param {string} dbId dbId
-         * @param {string} [query] query
+         * @param {string | null} [query] query
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list: async (dbId: string, query?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        list: async (dbId: string, query?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'dbId' is not null or undefined
             assertParamExists('list', 'dbId', dbId)
             const localVarPath = `/v1/grids`;
@@ -7831,7 +7741,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        listFiles: async (gridId: string, categoryId?: Array<string>, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        listFiles: async (gridId: string, categoryId?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('listFiles', 'gridId', gridId)
             const localVarPath = `/v1/grids/{gridId}/settings/files`
@@ -7871,7 +7781,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        listTemplateGrids: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        listTemplateGrids: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/template-grids`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -7906,7 +7816,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update: async (gridId: string, updateGrid: UpdateGrid, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        update: async (gridId: string, updateGrid: UpdateGrid, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('update', 'gridId', gridId)
             // verify required parameter 'updateGrid' is not null or undefined
@@ -7950,7 +7860,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateCategory: async (gridId: string, categoryId: string, updateCategory: UpdateCategory, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateCategory: async (gridId: string, categoryId: string, updateCategory: UpdateCategory, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('updateCategory', 'gridId', gridId)
             // verify required parameter 'categoryId' is not null or undefined
@@ -7996,7 +7906,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateSetting: async (gridId: string, updateGridSetting: UpdateGridSetting, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateSetting: async (gridId: string, updateGridSetting: UpdateGridSetting, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('updateSetting', 'gridId', gridId)
             // verify required parameter 'updateGridSetting' is not null or undefined
@@ -8040,7 +7950,7 @@ export const GridApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        uploadSettingFile: async (gridId: string, categoryId: string, uploadSettingFileRequest: UploadSettingFileRequest, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        uploadSettingFile: async (gridId: string, categoryId: string, uploadSettingFileRequest: UploadSettingFileRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'gridId' is not null or undefined
             assertParamExists('uploadSettingFile', 'gridId', gridId)
             // verify required parameter 'categoryId' is not null or undefined
@@ -8095,9 +8005,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(gridId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(gridId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(gridId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Create a Grid
@@ -8107,9 +8019,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(dbId: string, createGrid: CreateGrid, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Grid>> {
+        async create(dbId: string, createGrid: CreateGrid, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Grid>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(dbId, createGrid, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * createCategory
@@ -8119,9 +8033,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createCategory(gridId: string, createFileCategory: CreateFileCategory, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FileCategory>> {
+        async createCategory(gridId: string, createFileCategory: CreateFileCategory, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FileCategory>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createCategory(gridId, createFileCategory, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.createCategory']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * deleteCategory
@@ -8131,9 +8047,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deleteCategory(gridId: string, categoryId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async deleteCategory(gridId: string, categoryId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteCategory(gridId, categoryId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.deleteCategory']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * deleteFile
@@ -8144,9 +8062,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deleteFile(gridId: string, categoryId: string, fileId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async deleteFile(gridId: string, categoryId: string, fileId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteFile(gridId, categoryId, fileId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.deleteFile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Get a Grid
@@ -8155,9 +8075,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(gridId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Grid>> {
+        async get(gridId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Grid>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(gridId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.get']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * getSetting
@@ -8166,21 +8088,25 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSetting(gridId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GridSetting>> {
+        async getSetting(gridId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GridSetting>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSetting(gridId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.getSetting']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Get a Grid
          * @summary list
          * @param {string} dbId dbId
-         * @param {string} [query] query
+         * @param {string | null} [query] query
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async list(dbId: string, query?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Grid>>> {
+        async list(dbId: string, query?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Grid>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.list(dbId, query, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.list']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * listFiles
@@ -8190,9 +8116,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async listFiles(gridId: string, categoryId?: Array<string>, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SettingFile>>> {
+        async listFiles(gridId: string, categoryId?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SettingFile>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.listFiles(gridId, categoryId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.listFiles']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * listTemplateGrids
@@ -8200,9 +8128,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async listTemplateGrids(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Grid>>> {
+        async listTemplateGrids(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Grid>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.listTemplateGrids(options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.listTemplateGrids']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Update a Grid
@@ -8212,9 +8142,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async update(gridId: string, updateGrid: UpdateGrid, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Grid>> {
+        async update(gridId: string, updateGrid: UpdateGrid, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Grid>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.update(gridId, updateGrid, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.update']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * updateCategory
@@ -8225,9 +8157,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateCategory(gridId: string, categoryId: string, updateCategory: UpdateCategory, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FileCategory>> {
+        async updateCategory(gridId: string, categoryId: string, updateCategory: UpdateCategory, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FileCategory>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateCategory(gridId, categoryId, updateCategory, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.updateCategory']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * updateSetting
@@ -8237,9 +8171,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateSetting(gridId: string, updateGridSetting: UpdateGridSetting, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GridSetting>> {
+        async updateSetting(gridId: string, updateGridSetting: UpdateGridSetting, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GridSetting>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateSetting(gridId, updateGridSetting, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.updateSetting']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * uploadSettingFile
@@ -8250,9 +8186,11 @@ export const GridApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async uploadSettingFile(gridId: string, categoryId: string, uploadSettingFileRequest: UploadSettingFileRequest, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UploadedFile>> {
+        async uploadSettingFile(gridId: string, categoryId: string, uploadSettingFileRequest: UploadSettingFileRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UploadedFile>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.uploadSettingFile(gridId, categoryId, uploadSettingFileRequest, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['GridApi.uploadSettingFile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -8271,7 +8209,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(gridId: string, options?: any): AxiosPromise<void> {
+        _delete(gridId: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(gridId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -8282,7 +8220,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(dbId: string, createGrid: CreateGrid, options?: any): AxiosPromise<Grid> {
+        create(dbId: string, createGrid: CreateGrid, options?: RawAxiosRequestConfig): AxiosPromise<Grid> {
             return localVarFp.create(dbId, createGrid, options).then((request) => request(axios, basePath));
         },
         /**
@@ -8293,7 +8231,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createCategory(gridId: string, createFileCategory: CreateFileCategory, options?: any): AxiosPromise<FileCategory> {
+        createCategory(gridId: string, createFileCategory: CreateFileCategory, options?: RawAxiosRequestConfig): AxiosPromise<FileCategory> {
             return localVarFp.createCategory(gridId, createFileCategory, options).then((request) => request(axios, basePath));
         },
         /**
@@ -8304,7 +8242,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteCategory(gridId: string, categoryId: string, options?: any): AxiosPromise<void> {
+        deleteCategory(gridId: string, categoryId: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.deleteCategory(gridId, categoryId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -8316,7 +8254,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteFile(gridId: string, categoryId: string, fileId: string, options?: any): AxiosPromise<void> {
+        deleteFile(gridId: string, categoryId: string, fileId: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.deleteFile(gridId, categoryId, fileId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -8326,7 +8264,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(gridId: string, options?: any): AxiosPromise<Grid> {
+        get(gridId: string, options?: RawAxiosRequestConfig): AxiosPromise<Grid> {
             return localVarFp.get(gridId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -8336,18 +8274,18 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSetting(gridId: string, options?: any): AxiosPromise<GridSetting> {
+        getSetting(gridId: string, options?: RawAxiosRequestConfig): AxiosPromise<GridSetting> {
             return localVarFp.getSetting(gridId, options).then((request) => request(axios, basePath));
         },
         /**
          * Get a Grid
          * @summary list
          * @param {string} dbId dbId
-         * @param {string} [query] query
+         * @param {string | null} [query] query
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list(dbId: string, query?: string, options?: any): AxiosPromise<Array<Grid>> {
+        list(dbId: string, query?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<Array<Grid>> {
             return localVarFp.list(dbId, query, options).then((request) => request(axios, basePath));
         },
         /**
@@ -8358,7 +8296,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        listFiles(gridId: string, categoryId?: Array<string>, options?: any): AxiosPromise<Array<SettingFile>> {
+        listFiles(gridId: string, categoryId?: Array<string>, options?: RawAxiosRequestConfig): AxiosPromise<Array<SettingFile>> {
             return localVarFp.listFiles(gridId, categoryId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -8367,7 +8305,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        listTemplateGrids(options?: any): AxiosPromise<Array<Grid>> {
+        listTemplateGrids(options?: RawAxiosRequestConfig): AxiosPromise<Array<Grid>> {
             return localVarFp.listTemplateGrids(options).then((request) => request(axios, basePath));
         },
         /**
@@ -8378,7 +8316,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update(gridId: string, updateGrid: UpdateGrid, options?: any): AxiosPromise<Grid> {
+        update(gridId: string, updateGrid: UpdateGrid, options?: RawAxiosRequestConfig): AxiosPromise<Grid> {
             return localVarFp.update(gridId, updateGrid, options).then((request) => request(axios, basePath));
         },
         /**
@@ -8390,7 +8328,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateCategory(gridId: string, categoryId: string, updateCategory: UpdateCategory, options?: any): AxiosPromise<FileCategory> {
+        updateCategory(gridId: string, categoryId: string, updateCategory: UpdateCategory, options?: RawAxiosRequestConfig): AxiosPromise<FileCategory> {
             return localVarFp.updateCategory(gridId, categoryId, updateCategory, options).then((request) => request(axios, basePath));
         },
         /**
@@ -8401,7 +8339,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateSetting(gridId: string, updateGridSetting: UpdateGridSetting, options?: any): AxiosPromise<GridSetting> {
+        updateSetting(gridId: string, updateGridSetting: UpdateGridSetting, options?: RawAxiosRequestConfig): AxiosPromise<GridSetting> {
             return localVarFp.updateSetting(gridId, updateGridSetting, options).then((request) => request(axios, basePath));
         },
         /**
@@ -8413,7 +8351,7 @@ export const GridApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        uploadSettingFile(gridId: string, categoryId: string, uploadSettingFileRequest: UploadSettingFileRequest, options?: any): AxiosPromise<UploadedFile> {
+        uploadSettingFile(gridId: string, categoryId: string, uploadSettingFileRequest: UploadSettingFileRequest, options?: RawAxiosRequestConfig): AxiosPromise<UploadedFile> {
             return localVarFp.uploadSettingFile(gridId, categoryId, uploadSettingFileRequest, options).then((request) => request(axios, basePath));
         },
     };
@@ -8434,7 +8372,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public _delete(gridId: string, options?: AxiosRequestConfig) {
+    public _delete(gridId: string, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration)._delete(gridId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8447,7 +8385,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public create(dbId: string, createGrid: CreateGrid, options?: AxiosRequestConfig) {
+    public create(dbId: string, createGrid: CreateGrid, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).create(dbId, createGrid, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8460,7 +8398,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public createCategory(gridId: string, createFileCategory: CreateFileCategory, options?: AxiosRequestConfig) {
+    public createCategory(gridId: string, createFileCategory: CreateFileCategory, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).createCategory(gridId, createFileCategory, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8473,7 +8411,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public deleteCategory(gridId: string, categoryId: string, options?: AxiosRequestConfig) {
+    public deleteCategory(gridId: string, categoryId: string, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).deleteCategory(gridId, categoryId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8487,7 +8425,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public deleteFile(gridId: string, categoryId: string, fileId: string, options?: AxiosRequestConfig) {
+    public deleteFile(gridId: string, categoryId: string, fileId: string, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).deleteFile(gridId, categoryId, fileId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8499,7 +8437,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public get(gridId: string, options?: AxiosRequestConfig) {
+    public get(gridId: string, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).get(gridId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8511,7 +8449,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public getSetting(gridId: string, options?: AxiosRequestConfig) {
+    public getSetting(gridId: string, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).getSetting(gridId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8519,12 +8457,12 @@ export class GridApi extends BaseAPI {
      * Get a Grid
      * @summary list
      * @param {string} dbId dbId
-     * @param {string} [query] query
+     * @param {string | null} [query] query
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public list(dbId: string, query?: string, options?: AxiosRequestConfig) {
+    public list(dbId: string, query?: string | null, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).list(dbId, query, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8537,7 +8475,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public listFiles(gridId: string, categoryId?: Array<string>, options?: AxiosRequestConfig) {
+    public listFiles(gridId: string, categoryId?: Array<string>, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).listFiles(gridId, categoryId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8548,7 +8486,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public listTemplateGrids(options?: AxiosRequestConfig) {
+    public listTemplateGrids(options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).listTemplateGrids(options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8561,7 +8499,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public update(gridId: string, updateGrid: UpdateGrid, options?: AxiosRequestConfig) {
+    public update(gridId: string, updateGrid: UpdateGrid, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).update(gridId, updateGrid, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8575,7 +8513,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public updateCategory(gridId: string, categoryId: string, updateCategory: UpdateCategory, options?: AxiosRequestConfig) {
+    public updateCategory(gridId: string, categoryId: string, updateCategory: UpdateCategory, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).updateCategory(gridId, categoryId, updateCategory, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8588,7 +8526,7 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public updateSetting(gridId: string, updateGridSetting: UpdateGridSetting, options?: AxiosRequestConfig) {
+    public updateSetting(gridId: string, updateGridSetting: UpdateGridSetting, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).updateSetting(gridId, updateGridSetting, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -8602,120 +8540,11 @@ export class GridApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof GridApi
      */
-    public uploadSettingFile(gridId: string, categoryId: string, uploadSettingFileRequest: UploadSettingFileRequest, options?: AxiosRequestConfig) {
+    public uploadSettingFile(gridId: string, categoryId: string, uploadSettingFileRequest: UploadSettingFileRequest, options?: RawAxiosRequestConfig) {
         return GridApiFp(this.configuration).uploadSettingFile(gridId, categoryId, uploadSettingFileRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
-
-/**
- * HistoryApi - axios parameter creator
- * @export
- */
-export const HistoryApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * 
-         * @summary Export grid history
-         * @param {ExportGridHistory} exportGridHistory 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        exportGrid: async (exportGridHistory: ExportGridHistory, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'exportGridHistory' is not null or undefined
-            assertParamExists('exportGrid', 'exportGridHistory', exportGridHistory)
-            const localVarPath = `/v1/grid-histories/export`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication ApiKey required
-            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(exportGridHistory, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * HistoryApi - functional programming interface
- * @export
- */
-export const HistoryApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = HistoryApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * 
-         * @summary Export grid history
-         * @param {ExportGridHistory} exportGridHistory 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async exportGrid(exportGridHistory: ExportGridHistory, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.exportGrid(exportGridHistory, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
-    }
-};
-
-/**
- * HistoryApi - factory interface
- * @export
- */
-export const HistoryApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = HistoryApiFp(configuration)
-    return {
-        /**
-         * 
-         * @summary Export grid history
-         * @param {ExportGridHistory} exportGridHistory 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        exportGrid(exportGridHistory: ExportGridHistory, options?: any): AxiosPromise<File> {
-            return localVarFp.exportGrid(exportGridHistory, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * HistoryApi - object-oriented interface
- * @export
- * @class HistoryApi
- * @extends {BaseAPI}
- */
-export class HistoryApi extends BaseAPI {
-    /**
-     * 
-     * @summary Export grid history
-     * @param {ExportGridHistory} exportGridHistory 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof HistoryApi
-     */
-    public exportGrid(exportGridHistory: ExportGridHistory, options?: AxiosRequestConfig) {
-        return HistoryApiFp(this.configuration).exportGrid(exportGridHistory, options).then((request) => request(this.axios, this.basePath));
-    }
-}
 
 
 /**
@@ -8730,7 +8559,7 @@ export const LocaleApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/locales/all`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -8773,9 +8602,11 @@ export const LocaleApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: string; }>> {
+        async create(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: string; }>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LocaleApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -8793,7 +8624,7 @@ export const LocaleApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(options?: any): AxiosPromise<{ [key: string]: string; }> {
+        create(options?: RawAxiosRequestConfig): AxiosPromise<{ [key: string]: string; }> {
             return localVarFp.create(options).then((request) => request(axios, basePath));
         },
     };
@@ -8813,10 +8644,11 @@ export class LocaleApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof LocaleApi
      */
-    public create(options?: AxiosRequestConfig) {
+    public create(options?: RawAxiosRequestConfig) {
         return LocaleApiFp(this.configuration).create(options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -8832,7 +8664,7 @@ export const LqaModelApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLQAModel: async (projectId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getLQAModel: async (projectId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/lqa-models`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -8880,9 +8712,11 @@ export const LqaModelApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getLQAModel(projectId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LQAModelResponse>> {
+        async getLQAModel(projectId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LQAModelResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getLQAModel(projectId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['LqaModelApi.getLQAModel']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -8901,7 +8735,7 @@ export const LqaModelApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getLQAModel(projectId?: number, options?: any): AxiosPromise<LQAModelResponse> {
+        getLQAModel(projectId?: number, options?: RawAxiosRequestConfig): AxiosPromise<LQAModelResponse> {
             return localVarFp.getLQAModel(projectId, options).then((request) => request(axios, basePath));
         },
     };
@@ -8922,10 +8756,11 @@ export class LqaModelApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof LqaModelApi
      */
-    public getLQAModel(projectId?: number, options?: AxiosRequestConfig) {
+    public getLQAModel(projectId?: number, options?: RawAxiosRequestConfig) {
         return LqaModelApiFp(this.configuration).getLQAModel(projectId, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -8942,7 +8777,7 @@ export const PathApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (viewId: string, deletePath: DeletePath, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (viewId: string, deletePath: DeletePath, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('_delete', 'viewId', viewId)
             // verify required parameter 'deletePath' is not null or undefined
@@ -8985,7 +8820,7 @@ export const PathApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (viewId: string, createPath: CreatePath, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (viewId: string, createPath: CreatePath, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('create', 'viewId', viewId)
             // verify required parameter 'createPath' is not null or undefined
@@ -9028,7 +8863,7 @@ export const PathApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list: async (viewId: string, rootPath?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        list: async (viewId: string, rootPath?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('list', 'viewId', viewId)
             const localVarPath = `/v1/views/{viewId}/paths/tree`
@@ -9070,7 +8905,7 @@ export const PathApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        move: async (viewId: string, movePath: MovePath, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        move: async (viewId: string, movePath: MovePath, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('move', 'viewId', viewId)
             // verify required parameter 'movePath' is not null or undefined
@@ -9115,7 +8950,7 @@ export const PathApiAxiosParamCreator = function (configuration?: Configuration)
          * @deprecated
          * @throws {RequiredError}
          */
-        update: async (viewId: string, path: string, updatePath: UpdatePath, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        update: async (viewId: string, path: string, updatePath: UpdatePath, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('update', 'viewId', viewId)
             // verify required parameter 'path' is not null or undefined
@@ -9161,7 +8996,7 @@ export const PathApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updatePathNode: async (viewId: string, updatePath: UpdatePath, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updatePathNode: async (viewId: string, updatePath: UpdatePath, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('updatePathNode', 'viewId', viewId)
             // verify required parameter 'updatePath' is not null or undefined
@@ -9214,9 +9049,11 @@ export const PathApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(viewId: string, deletePath: DeletePath, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(viewId: string, deletePath: DeletePath, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(viewId, deletePath, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PathApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * create
@@ -9226,9 +9063,11 @@ export const PathApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(viewId: string, createPath: CreatePath, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PathList>> {
+        async create(viewId: string, createPath: CreatePath, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PathList>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(viewId, createPath, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PathApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * list
@@ -9238,9 +9077,11 @@ export const PathApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async list(viewId: string, rootPath?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<PathNode>>> {
+        async list(viewId: string, rootPath?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<PathNode>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.list(viewId, rootPath, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PathApi.list']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * move
@@ -9250,9 +9091,11 @@ export const PathApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async move(viewId: string, movePath: MovePath, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PathList>> {
+        async move(viewId: string, movePath: MovePath, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PathList>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.move(viewId, movePath, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PathApi.move']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * update
@@ -9264,9 +9107,11 @@ export const PathApiFp = function(configuration?: Configuration) {
          * @deprecated
          * @throws {RequiredError}
          */
-        async update(viewId: string, path: string, updatePath: UpdatePath, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PathSingle>> {
+        async update(viewId: string, path: string, updatePath: UpdatePath, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PathSingle>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.update(viewId, path, updatePath, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PathApi.update']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * updatePathNode
@@ -9276,9 +9121,11 @@ export const PathApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updatePathNode(viewId: string, updatePath: UpdatePath, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PathSingle>> {
+        async updatePathNode(viewId: string, updatePath: UpdatePath, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PathSingle>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updatePathNode(viewId, updatePath, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PathApi.updatePathNode']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -9298,7 +9145,7 @@ export const PathApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(viewId: string, deletePath: DeletePath, options?: any): AxiosPromise<void> {
+        _delete(viewId: string, deletePath: DeletePath, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(viewId, deletePath, options).then((request) => request(axios, basePath));
         },
         /**
@@ -9309,7 +9156,7 @@ export const PathApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(viewId: string, createPath: CreatePath, options?: any): AxiosPromise<PathList> {
+        create(viewId: string, createPath: CreatePath, options?: RawAxiosRequestConfig): AxiosPromise<PathList> {
             return localVarFp.create(viewId, createPath, options).then((request) => request(axios, basePath));
         },
         /**
@@ -9320,7 +9167,7 @@ export const PathApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list(viewId: string, rootPath?: string, options?: any): AxiosPromise<Array<PathNode>> {
+        list(viewId: string, rootPath?: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<PathNode>> {
             return localVarFp.list(viewId, rootPath, options).then((request) => request(axios, basePath));
         },
         /**
@@ -9331,7 +9178,7 @@ export const PathApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        move(viewId: string, movePath: MovePath, options?: any): AxiosPromise<PathList> {
+        move(viewId: string, movePath: MovePath, options?: RawAxiosRequestConfig): AxiosPromise<PathList> {
             return localVarFp.move(viewId, movePath, options).then((request) => request(axios, basePath));
         },
         /**
@@ -9344,7 +9191,7 @@ export const PathApiFactory = function (configuration?: Configuration, basePath?
          * @deprecated
          * @throws {RequiredError}
          */
-        update(viewId: string, path: string, updatePath: UpdatePath, options?: any): AxiosPromise<PathSingle> {
+        update(viewId: string, path: string, updatePath: UpdatePath, options?: RawAxiosRequestConfig): AxiosPromise<PathSingle> {
             return localVarFp.update(viewId, path, updatePath, options).then((request) => request(axios, basePath));
         },
         /**
@@ -9355,7 +9202,7 @@ export const PathApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updatePathNode(viewId: string, updatePath: UpdatePath, options?: any): AxiosPromise<PathSingle> {
+        updatePathNode(viewId: string, updatePath: UpdatePath, options?: RawAxiosRequestConfig): AxiosPromise<PathSingle> {
             return localVarFp.updatePathNode(viewId, updatePath, options).then((request) => request(axios, basePath));
         },
     };
@@ -9377,7 +9224,7 @@ export class PathApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof PathApi
      */
-    public _delete(viewId: string, deletePath: DeletePath, options?: AxiosRequestConfig) {
+    public _delete(viewId: string, deletePath: DeletePath, options?: RawAxiosRequestConfig) {
         return PathApiFp(this.configuration)._delete(viewId, deletePath, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -9390,7 +9237,7 @@ export class PathApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof PathApi
      */
-    public create(viewId: string, createPath: CreatePath, options?: AxiosRequestConfig) {
+    public create(viewId: string, createPath: CreatePath, options?: RawAxiosRequestConfig) {
         return PathApiFp(this.configuration).create(viewId, createPath, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -9403,7 +9250,7 @@ export class PathApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof PathApi
      */
-    public list(viewId: string, rootPath?: string, options?: AxiosRequestConfig) {
+    public list(viewId: string, rootPath?: string, options?: RawAxiosRequestConfig) {
         return PathApiFp(this.configuration).list(viewId, rootPath, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -9416,7 +9263,7 @@ export class PathApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof PathApi
      */
-    public move(viewId: string, movePath: MovePath, options?: AxiosRequestConfig) {
+    public move(viewId: string, movePath: MovePath, options?: RawAxiosRequestConfig) {
         return PathApiFp(this.configuration).move(viewId, movePath, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -9431,7 +9278,7 @@ export class PathApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof PathApi
      */
-    public update(viewId: string, path: string, updatePath: UpdatePath, options?: AxiosRequestConfig) {
+    public update(viewId: string, path: string, updatePath: UpdatePath, options?: RawAxiosRequestConfig) {
         return PathApiFp(this.configuration).update(viewId, path, updatePath, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -9444,10 +9291,11 @@ export class PathApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof PathApi
      */
-    public updatePathNode(viewId: string, updatePath: UpdatePath, options?: AxiosRequestConfig) {
+    public updatePathNode(viewId: string, updatePath: UpdatePath, options?: RawAxiosRequestConfig) {
         return PathApiFp(this.configuration).updatePathNode(viewId, updatePath, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -9463,7 +9311,7 @@ export const ProjectApiAxiosParamCreator = function (configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (projectId: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (projectId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'projectId' is not null or undefined
             assertParamExists('_delete', 'projectId', projectId)
             const localVarPath = `/v1/projects/{projectId}`
@@ -9500,7 +9348,7 @@ export const ProjectApiAxiosParamCreator = function (configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (createProject: CreateProject, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (createProject: CreateProject, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'createProject' is not null or undefined
             assertParamExists('create', 'createProject', createProject)
             const localVarPath = `/v1/projects`;
@@ -9539,7 +9387,7 @@ export const ProjectApiAxiosParamCreator = function (configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        findOne: async (projectId: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        findOne: async (projectId: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'projectId' is not null or undefined
             assertParamExists('findOne', 'projectId', projectId)
             const localVarPath = `/v1/projects/{projectId}`
@@ -9575,7 +9423,7 @@ export const ProjectApiAxiosParamCreator = function (configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        list: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/projects`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -9610,7 +9458,7 @@ export const ProjectApiAxiosParamCreator = function (configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update: async (projectId: number, updateProject: UpdateProject, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        update: async (projectId: number, updateProject: UpdateProject, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'projectId' is not null or undefined
             assertParamExists('update', 'projectId', projectId)
             // verify required parameter 'updateProject' is not null or undefined
@@ -9662,9 +9510,11 @@ export const ProjectApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(projectId: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(projectId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(projectId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -9673,9 +9523,11 @@ export const ProjectApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(createProject: CreateProject, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Project>> {
+        async create(createProject: CreateProject, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Project>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(createProject, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -9684,9 +9536,11 @@ export const ProjectApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async findOne(projectId: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectDetail>> {
+        async findOne(projectId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectDetail>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.findOne(projectId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectApi.findOne']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -9694,9 +9548,11 @@ export const ProjectApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async list(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Project>>> {
+        async list(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Project>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.list(options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectApi.list']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -9706,9 +9562,11 @@ export const ProjectApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async update(projectId: number, updateProject: UpdateProject, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Project>> {
+        async update(projectId: number, updateProject: UpdateProject, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Project>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.update(projectId, updateProject, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectApi.update']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -9727,7 +9585,7 @@ export const ProjectApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(projectId: number, options?: any): AxiosPromise<void> {
+        _delete(projectId: number, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(projectId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -9737,7 +9595,7 @@ export const ProjectApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(createProject: CreateProject, options?: any): AxiosPromise<Project> {
+        create(createProject: CreateProject, options?: RawAxiosRequestConfig): AxiosPromise<Project> {
             return localVarFp.create(createProject, options).then((request) => request(axios, basePath));
         },
         /**
@@ -9747,7 +9605,7 @@ export const ProjectApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        findOne(projectId: number, options?: any): AxiosPromise<ProjectDetail> {
+        findOne(projectId: number, options?: RawAxiosRequestConfig): AxiosPromise<ProjectDetail> {
             return localVarFp.findOne(projectId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -9756,7 +9614,7 @@ export const ProjectApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list(options?: any): AxiosPromise<Array<Project>> {
+        list(options?: RawAxiosRequestConfig): AxiosPromise<Array<Project>> {
             return localVarFp.list(options).then((request) => request(axios, basePath));
         },
         /**
@@ -9767,7 +9625,7 @@ export const ProjectApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update(projectId: number, updateProject: UpdateProject, options?: any): AxiosPromise<Project> {
+        update(projectId: number, updateProject: UpdateProject, options?: RawAxiosRequestConfig): AxiosPromise<Project> {
             return localVarFp.update(projectId, updateProject, options).then((request) => request(axios, basePath));
         },
     };
@@ -9788,7 +9646,7 @@ export class ProjectApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ProjectApi
      */
-    public _delete(projectId: number, options?: AxiosRequestConfig) {
+    public _delete(projectId: number, options?: RawAxiosRequestConfig) {
         return ProjectApiFp(this.configuration)._delete(projectId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -9800,7 +9658,7 @@ export class ProjectApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ProjectApi
      */
-    public create(createProject: CreateProject, options?: AxiosRequestConfig) {
+    public create(createProject: CreateProject, options?: RawAxiosRequestConfig) {
         return ProjectApiFp(this.configuration).create(createProject, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -9812,7 +9670,7 @@ export class ProjectApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ProjectApi
      */
-    public findOne(projectId: number, options?: AxiosRequestConfig) {
+    public findOne(projectId: number, options?: RawAxiosRequestConfig) {
         return ProjectApiFp(this.configuration).findOne(projectId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -9823,7 +9681,7 @@ export class ProjectApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ProjectApi
      */
-    public list(options?: AxiosRequestConfig) {
+    public list(options?: RawAxiosRequestConfig) {
         return ProjectApiFp(this.configuration).list(options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -9836,10 +9694,11 @@ export class ProjectApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ProjectApi
      */
-    public update(projectId: number, updateProject: UpdateProject, options?: AxiosRequestConfig) {
+    public update(projectId: number, updateProject: UpdateProject, options?: RawAxiosRequestConfig) {
         return ProjectApiFp(this.configuration).update(projectId, updateProject, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -9856,7 +9715,7 @@ export const RecordApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (viewId: string, deleteRecord: DeleteRecord, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (viewId: string, deleteRecord: DeleteRecord, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('_delete', 'viewId', viewId)
             // verify required parameter 'deleteRecord' is not null or undefined
@@ -9899,7 +9758,7 @@ export const RecordApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (viewId: string, createRecords: Array<SetRecord>, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (viewId: string, createRecords: Array<SetRecord>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('create', 'viewId', viewId)
             // verify required parameter 'createRecords' is not null or undefined
@@ -9942,7 +9801,7 @@ export const RecordApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        downloadRecordHistories: async (viewId: string, taskId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        downloadRecordHistories: async (viewId: string, taskId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('downloadRecordHistories', 'viewId', viewId)
             // verify required parameter 'taskId' is not null or undefined
@@ -9983,7 +9842,7 @@ export const RecordApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        exportRecordHistories: async (viewId: string, exportRecordHistory: ExportRecordHistory, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        exportRecordHistories: async (viewId: string, exportRecordHistory: ExportRecordHistory, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('exportRecordHistories', 'viewId', viewId)
             // verify required parameter 'exportRecordHistory' is not null or undefined
@@ -10022,17 +9881,17 @@ export const RecordApiAxiosParamCreator = function (configuration?: Configuratio
          * fetch
          * @summary fetch
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
-         * @param {string} [page] page
-         * @param {string} [query] query
-         * @param {string} [sort] sort
+         * @param {Array<string> | null} [columnIds] columnIds
+         * @param {string | null} [page] page
+         * @param {string | null} [query] query
+         * @param {string | null} [sort] sort
          * @param {FetchFileOption} [fetchFileOption] fetchFileOption
          * @param {string} [afterRecordId] afterRecordId
          * @param {string} [beforeRecordId] beforeRecordId
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fetch: async (viewId: string, columnIds?: Array<string>, page?: string, query?: string, sort?: string, fetchFileOption?: FetchFileOption, afterRecordId?: string, beforeRecordId?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        fetch: async (viewId: string, columnIds?: Array<string> | null, page?: string | null, query?: string | null, sort?: string | null, fetchFileOption?: FetchFileOption, afterRecordId?: string, beforeRecordId?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('fetch', 'viewId', viewId)
             const localVarPath = `/v1/views/{viewId}/records`
@@ -10099,7 +9958,7 @@ export const RecordApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fetchHistories: async (viewId: string, recordId: string, fetchRequest: FetchRecordHistoryRequest, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        fetchHistories: async (viewId: string, recordId: string, fetchRequest: FetchRecordHistoryRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('fetchHistories', 'viewId', viewId)
             // verify required parameter 'recordId' is not null or undefined
@@ -10124,7 +9983,9 @@ export const RecordApiAxiosParamCreator = function (configuration?: Configuratio
             await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
 
             if (fetchRequest !== undefined) {
-                localVarQueryParameter['fetchRequest'] = fetchRequest;
+                for (const [key, value] of Object.entries(fetchRequest)) {
+                    localVarQueryParameter[key] = value;
+                }
             }
 
 
@@ -10146,7 +10007,7 @@ export const RecordApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update: async (viewId: string, setRecord: Array<SetRecord>, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        update: async (viewId: string, setRecord: Array<SetRecord>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('update', 'viewId', viewId)
             // verify required parameter 'setRecord' is not null or undefined
@@ -10191,7 +10052,7 @@ export const RecordApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateRecord: async (id: string, viewId: string, setRecord: SetRecord, path?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        updateRecord: async (id: string, viewId: string, setRecord: SetRecord, path?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('updateRecord', 'id', id)
             // verify required parameter 'viewId' is not null or undefined
@@ -10251,9 +10112,11 @@ export const RecordApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(viewId: string, deleteRecord: DeleteRecord, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(viewId: string, deleteRecord: DeleteRecord, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(viewId, deleteRecord, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * create
@@ -10263,9 +10126,11 @@ export const RecordApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(viewId: string, createRecords: Array<SetRecord>, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Record>>> {
+        async create(viewId: string, createRecords: Array<SetRecord>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Record>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(viewId, createRecords, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * downloadRecordHistories
@@ -10275,9 +10140,11 @@ export const RecordApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async downloadRecordHistories(viewId: string, taskId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async downloadRecordHistories(viewId: string, taskId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.downloadRecordHistories(viewId, taskId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordApi.downloadRecordHistories']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * exportRecordHistories
@@ -10287,27 +10154,31 @@ export const RecordApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async exportRecordHistories(viewId: string, exportRecordHistory: ExportRecordHistory, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
+        async exportRecordHistories(viewId: string, exportRecordHistory: ExportRecordHistory, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.exportRecordHistories(viewId, exportRecordHistory, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordApi.exportRecordHistories']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * fetch
          * @summary fetch
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
-         * @param {string} [page] page
-         * @param {string} [query] query
-         * @param {string} [sort] sort
+         * @param {Array<string> | null} [columnIds] columnIds
+         * @param {string | null} [page] page
+         * @param {string | null} [query] query
+         * @param {string | null} [sort] sort
          * @param {FetchFileOption} [fetchFileOption] fetchFileOption
          * @param {string} [afterRecordId] afterRecordId
          * @param {string} [beforeRecordId] beforeRecordId
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fetch(viewId: string, columnIds?: Array<string>, page?: string, query?: string, sort?: string, fetchFileOption?: FetchFileOption, afterRecordId?: string, beforeRecordId?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Record>>> {
+        async fetch(viewId: string, columnIds?: Array<string> | null, page?: string | null, query?: string | null, sort?: string | null, fetchFileOption?: FetchFileOption, afterRecordId?: string, beforeRecordId?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Record>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fetch(viewId, columnIds, page, query, sort, fetchFileOption, afterRecordId, beforeRecordId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordApi.fetch']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * fetchHistories
@@ -10318,9 +10189,11 @@ export const RecordApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async fetchHistories(viewId: string, recordId: string, fetchRequest: FetchRecordHistoryRequest, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<RecordHistory>>> {
+        async fetchHistories(viewId: string, recordId: string, fetchRequest: FetchRecordHistoryRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<RecordHistory>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.fetchHistories(viewId, recordId, fetchRequest, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordApi.fetchHistories']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * update
@@ -10330,9 +10203,11 @@ export const RecordApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async update(viewId: string, setRecord: Array<SetRecord>, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Record>>> {
+        async update(viewId: string, setRecord: Array<SetRecord>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Record>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.update(viewId, setRecord, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordApi.update']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * updateRecord
@@ -10344,9 +10219,11 @@ export const RecordApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateRecord(id: string, viewId: string, setRecord: SetRecord, path?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Record>> {
+        async updateRecord(id: string, viewId: string, setRecord: SetRecord, path?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Record>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateRecord(id, viewId, setRecord, path, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RecordApi.updateRecord']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -10366,7 +10243,7 @@ export const RecordApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(viewId: string, deleteRecord: DeleteRecord, options?: any): AxiosPromise<void> {
+        _delete(viewId: string, deleteRecord: DeleteRecord, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(viewId, deleteRecord, options).then((request) => request(axios, basePath));
         },
         /**
@@ -10377,7 +10254,7 @@ export const RecordApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(viewId: string, createRecords: Array<SetRecord>, options?: any): AxiosPromise<Array<Record>> {
+        create(viewId: string, createRecords: Array<SetRecord>, options?: RawAxiosRequestConfig): AxiosPromise<Array<Record>> {
             return localVarFp.create(viewId, createRecords, options).then((request) => request(axios, basePath));
         },
         /**
@@ -10388,7 +10265,7 @@ export const RecordApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        downloadRecordHistories(viewId: string, taskId: string, options?: any): AxiosPromise<File> {
+        downloadRecordHistories(viewId: string, taskId: string, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.downloadRecordHistories(viewId, taskId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -10399,24 +10276,24 @@ export const RecordApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        exportRecordHistories(viewId: string, exportRecordHistory: ExportRecordHistory, options?: any): AxiosPromise<Task> {
+        exportRecordHistories(viewId: string, exportRecordHistory: ExportRecordHistory, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
             return localVarFp.exportRecordHistories(viewId, exportRecordHistory, options).then((request) => request(axios, basePath));
         },
         /**
          * fetch
          * @summary fetch
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
-         * @param {string} [page] page
-         * @param {string} [query] query
-         * @param {string} [sort] sort
+         * @param {Array<string> | null} [columnIds] columnIds
+         * @param {string | null} [page] page
+         * @param {string | null} [query] query
+         * @param {string | null} [sort] sort
          * @param {FetchFileOption} [fetchFileOption] fetchFileOption
          * @param {string} [afterRecordId] afterRecordId
          * @param {string} [beforeRecordId] beforeRecordId
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fetch(viewId: string, columnIds?: Array<string>, page?: string, query?: string, sort?: string, fetchFileOption?: FetchFileOption, afterRecordId?: string, beforeRecordId?: string, options?: any): AxiosPromise<Array<Record>> {
+        fetch(viewId: string, columnIds?: Array<string> | null, page?: string | null, query?: string | null, sort?: string | null, fetchFileOption?: FetchFileOption, afterRecordId?: string, beforeRecordId?: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<Record>> {
             return localVarFp.fetch(viewId, columnIds, page, query, sort, fetchFileOption, afterRecordId, beforeRecordId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -10428,7 +10305,7 @@ export const RecordApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        fetchHistories(viewId: string, recordId: string, fetchRequest: FetchRecordHistoryRequest, options?: any): AxiosPromise<Array<RecordHistory>> {
+        fetchHistories(viewId: string, recordId: string, fetchRequest: FetchRecordHistoryRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<RecordHistory>> {
             return localVarFp.fetchHistories(viewId, recordId, fetchRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -10439,7 +10316,7 @@ export const RecordApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update(viewId: string, setRecord: Array<SetRecord>, options?: any): AxiosPromise<Array<Record>> {
+        update(viewId: string, setRecord: Array<SetRecord>, options?: RawAxiosRequestConfig): AxiosPromise<Array<Record>> {
             return localVarFp.update(viewId, setRecord, options).then((request) => request(axios, basePath));
         },
         /**
@@ -10452,7 +10329,7 @@ export const RecordApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateRecord(id: string, viewId: string, setRecord: SetRecord, path?: string, options?: any): AxiosPromise<Record> {
+        updateRecord(id: string, viewId: string, setRecord: SetRecord, path?: string, options?: RawAxiosRequestConfig): AxiosPromise<Record> {
             return localVarFp.updateRecord(id, viewId, setRecord, path, options).then((request) => request(axios, basePath));
         },
     };
@@ -10474,7 +10351,7 @@ export class RecordApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof RecordApi
      */
-    public _delete(viewId: string, deleteRecord: DeleteRecord, options?: AxiosRequestConfig) {
+    public _delete(viewId: string, deleteRecord: DeleteRecord, options?: RawAxiosRequestConfig) {
         return RecordApiFp(this.configuration)._delete(viewId, deleteRecord, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -10487,7 +10364,7 @@ export class RecordApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof RecordApi
      */
-    public create(viewId: string, createRecords: Array<SetRecord>, options?: AxiosRequestConfig) {
+    public create(viewId: string, createRecords: Array<SetRecord>, options?: RawAxiosRequestConfig) {
         return RecordApiFp(this.configuration).create(viewId, createRecords, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -10500,7 +10377,7 @@ export class RecordApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof RecordApi
      */
-    public downloadRecordHistories(viewId: string, taskId: string, options?: AxiosRequestConfig) {
+    public downloadRecordHistories(viewId: string, taskId: string, options?: RawAxiosRequestConfig) {
         return RecordApiFp(this.configuration).downloadRecordHistories(viewId, taskId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -10513,7 +10390,7 @@ export class RecordApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof RecordApi
      */
-    public exportRecordHistories(viewId: string, exportRecordHistory: ExportRecordHistory, options?: AxiosRequestConfig) {
+    public exportRecordHistories(viewId: string, exportRecordHistory: ExportRecordHistory, options?: RawAxiosRequestConfig) {
         return RecordApiFp(this.configuration).exportRecordHistories(viewId, exportRecordHistory, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -10521,10 +10398,10 @@ export class RecordApi extends BaseAPI {
      * fetch
      * @summary fetch
      * @param {string} viewId viewId
-     * @param {Array<string>} [columnIds] columnIds
-     * @param {string} [page] page
-     * @param {string} [query] query
-     * @param {string} [sort] sort
+     * @param {Array<string> | null} [columnIds] columnIds
+     * @param {string | null} [page] page
+     * @param {string | null} [query] query
+     * @param {string | null} [sort] sort
      * @param {FetchFileOption} [fetchFileOption] fetchFileOption
      * @param {string} [afterRecordId] afterRecordId
      * @param {string} [beforeRecordId] beforeRecordId
@@ -10532,7 +10409,7 @@ export class RecordApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof RecordApi
      */
-    public fetch(viewId: string, columnIds?: Array<string>, page?: string, query?: string, sort?: string, fetchFileOption?: FetchFileOption, afterRecordId?: string, beforeRecordId?: string, options?: AxiosRequestConfig) {
+    public fetch(viewId: string, columnIds?: Array<string> | null, page?: string | null, query?: string | null, sort?: string | null, fetchFileOption?: FetchFileOption, afterRecordId?: string, beforeRecordId?: string, options?: RawAxiosRequestConfig) {
         return RecordApiFp(this.configuration).fetch(viewId, columnIds, page, query, sort, fetchFileOption, afterRecordId, beforeRecordId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -10546,7 +10423,7 @@ export class RecordApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof RecordApi
      */
-    public fetchHistories(viewId: string, recordId: string, fetchRequest: FetchRecordHistoryRequest, options?: AxiosRequestConfig) {
+    public fetchHistories(viewId: string, recordId: string, fetchRequest: FetchRecordHistoryRequest, options?: RawAxiosRequestConfig) {
         return RecordApiFp(this.configuration).fetchHistories(viewId, recordId, fetchRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -10559,7 +10436,7 @@ export class RecordApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof RecordApi
      */
-    public update(viewId: string, setRecord: Array<SetRecord>, options?: AxiosRequestConfig) {
+    public update(viewId: string, setRecord: Array<SetRecord>, options?: RawAxiosRequestConfig) {
         return RecordApiFp(this.configuration).update(viewId, setRecord, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -10574,10 +10451,11 @@ export class RecordApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof RecordApi
      */
-    public updateRecord(id: string, viewId: string, setRecord: SetRecord, path?: string, options?: AxiosRequestConfig) {
+    public updateRecord(id: string, viewId: string, setRecord: SetRecord, path?: string, options?: RawAxiosRequestConfig) {
         return RecordApiFp(this.configuration).updateRecord(id, viewId, setRecord, path, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -10593,7 +10471,7 @@ export const ShareViewApiAxiosParamCreator = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (viewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (viewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('_delete', 'viewId', viewId)
             const localVarPath = `/v1/views/{viewId}/shares`
@@ -10631,7 +10509,7 @@ export const ShareViewApiAxiosParamCreator = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (viewId: string, createShareView: CreateShareView, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (viewId: string, createShareView: CreateShareView, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('create', 'viewId', viewId)
             // verify required parameter 'createShareView' is not null or undefined
@@ -10673,7 +10551,7 @@ export const ShareViewApiAxiosParamCreator = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (viewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (viewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('get', 'viewId', viewId)
             const localVarPath = `/v1/views/{viewId}/shares`
@@ -10720,9 +10598,11 @@ export const ShareViewApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(viewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(viewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ShareViewApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * create
@@ -10732,9 +10612,11 @@ export const ShareViewApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(viewId: string, createShareView: CreateShareView, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShareView>> {
+        async create(viewId: string, createShareView: CreateShareView, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShareView>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(viewId, createShareView, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ShareViewApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * get
@@ -10743,9 +10625,11 @@ export const ShareViewApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(viewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShareView>> {
+        async get(viewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ShareView>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ShareViewApi.get']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -10764,7 +10648,7 @@ export const ShareViewApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(viewId: string, options?: any): AxiosPromise<void> {
+        _delete(viewId: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(viewId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -10775,7 +10659,7 @@ export const ShareViewApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(viewId: string, createShareView: CreateShareView, options?: any): AxiosPromise<ShareView> {
+        create(viewId: string, createShareView: CreateShareView, options?: RawAxiosRequestConfig): AxiosPromise<ShareView> {
             return localVarFp.create(viewId, createShareView, options).then((request) => request(axios, basePath));
         },
         /**
@@ -10785,7 +10669,7 @@ export const ShareViewApiFactory = function (configuration?: Configuration, base
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(viewId: string, options?: any): AxiosPromise<ShareView> {
+        get(viewId: string, options?: RawAxiosRequestConfig): AxiosPromise<ShareView> {
             return localVarFp.get(viewId, options).then((request) => request(axios, basePath));
         },
     };
@@ -10806,7 +10690,7 @@ export class ShareViewApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ShareViewApi
      */
-    public _delete(viewId: string, options?: AxiosRequestConfig) {
+    public _delete(viewId: string, options?: RawAxiosRequestConfig) {
         return ShareViewApiFp(this.configuration)._delete(viewId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -10819,7 +10703,7 @@ export class ShareViewApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ShareViewApi
      */
-    public create(viewId: string, createShareView: CreateShareView, options?: AxiosRequestConfig) {
+    public create(viewId: string, createShareView: CreateShareView, options?: RawAxiosRequestConfig) {
         return ShareViewApiFp(this.configuration).create(viewId, createShareView, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -10831,10 +10715,11 @@ export class ShareViewApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ShareViewApi
      */
-    public get(viewId: string, options?: AxiosRequestConfig) {
+    public get(viewId: string, options?: RawAxiosRequestConfig) {
         return ShareViewApiFp(this.configuration).get(viewId, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -10850,7 +10735,7 @@ export const TaskApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (taskId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (taskId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'taskId' is not null or undefined
             assertParamExists('get', 'taskId', taskId)
             const localVarPath = `/v1/tasks/{taskId}`
@@ -10897,9 +10782,11 @@ export const TaskApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(taskId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
+        async get(taskId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(taskId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TaskApi.get']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -10918,7 +10805,7 @@ export const TaskApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(taskId: string, options?: any): AxiosPromise<Task> {
+        get(taskId: string, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
             return localVarFp.get(taskId, options).then((request) => request(axios, basePath));
         },
     };
@@ -10939,213 +10826,11 @@ export class TaskApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof TaskApi
      */
-    public get(taskId: string, options?: AxiosRequestConfig) {
+    public get(taskId: string, options?: RawAxiosRequestConfig) {
         return TaskApiFp(this.configuration).get(taskId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
-
-/**
- * TicketApi - axios parameter creator
- * @export
- */
-export const TicketApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
-        /**
-         * 
-         * @summary Create a new ticket
-         * @param {Array<File>} [] 
-         * @param {string} [summary] 
-         * @param {string} [type] 
-         * @param {string} [description] 
-         * @param {string} [priority] 
-         * @param {number} [lqaModelCategoryId] 
-         * @param {number} [lqaModelSubCategoryId] 
-         * @param {number} [lqaModelSeverityId] 
-         * @param {string} [columnId] 
-         * @param {string} [recordId] 
-         * @param {string} [assigneeId] 
-         * @param {string} [viewId] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        create: async (?: Array<File>, summary?: string, type?: string, description?: string, priority?: string, lqaModelCategoryId?: number, lqaModelSubCategoryId?: number, lqaModelSeverityId?: number, columnId?: string, recordId?: string, assigneeId?: string, viewId?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/v1/tickets`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-            const localVarFormParams = new ((configuration && configuration.formDataCtor) || FormData)();
-
-            // authentication ApiKey required
-            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
-
-            if () {
-                .forEach((element) => {
-                    localVarFormParams.append('*', element as any);
-                })
-            }
-
-    
-            if (summary !== undefined) { 
-                localVarFormParams.append('summary', summary as any);
-            }
-    
-            if (type !== undefined) { 
-                localVarFormParams.append('type', type as any);
-            }
-    
-            if (description !== undefined) { 
-                localVarFormParams.append('description', description as any);
-            }
-    
-            if (priority !== undefined) { 
-                localVarFormParams.append('priority', priority as any);
-            }
-    
-            if (lqaModelCategoryId !== undefined) { 
-                localVarFormParams.append('lqaModelCategoryId', lqaModelCategoryId as any);
-            }
-    
-            if (lqaModelSubCategoryId !== undefined) { 
-                localVarFormParams.append('lqaModelSubCategoryId', lqaModelSubCategoryId as any);
-            }
-    
-            if (lqaModelSeverityId !== undefined) { 
-                localVarFormParams.append('lqaModelSeverityId', lqaModelSeverityId as any);
-            }
-    
-            if (columnId !== undefined) { 
-                localVarFormParams.append('columnId', columnId as any);
-            }
-    
-            if (recordId !== undefined) { 
-                localVarFormParams.append('recordId', recordId as any);
-            }
-    
-            if (assigneeId !== undefined) { 
-                localVarFormParams.append('assigneeId', assigneeId as any);
-            }
-    
-            if (viewId !== undefined) { 
-                localVarFormParams.append('viewId', viewId as any);
-            }
-    
-    
-            localVarHeaderParameter['Content-Type'] = 'multipart/form-data';
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = localVarFormParams;
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-    }
-};
-
-/**
- * TicketApi - functional programming interface
- * @export
- */
-export const TicketApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = TicketApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * 
-         * @summary Create a new ticket
-         * @param {Array<File>} [] 
-         * @param {string} [summary] 
-         * @param {string} [type] 
-         * @param {string} [description] 
-         * @param {string} [priority] 
-         * @param {number} [lqaModelCategoryId] 
-         * @param {number} [lqaModelSubCategoryId] 
-         * @param {number} [lqaModelSeverityId] 
-         * @param {string} [columnId] 
-         * @param {string} [recordId] 
-         * @param {string} [assigneeId] 
-         * @param {string} [viewId] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async create(?: Array<File>, summary?: string, type?: string, description?: string, priority?: string, lqaModelCategoryId?: number, lqaModelSubCategoryId?: number, lqaModelSeverityId?: number, columnId?: string, recordId?: string, assigneeId?: string, viewId?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TicketResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.create(, summary, type, description, priority, lqaModelCategoryId, lqaModelSubCategoryId, lqaModelSeverityId, columnId, recordId, assigneeId, viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
-    }
-};
-
-/**
- * TicketApi - factory interface
- * @export
- */
-export const TicketApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = TicketApiFp(configuration)
-    return {
-        /**
-         * 
-         * @summary Create a new ticket
-         * @param {Array<File>} [] 
-         * @param {string} [summary] 
-         * @param {string} [type] 
-         * @param {string} [description] 
-         * @param {string} [priority] 
-         * @param {number} [lqaModelCategoryId] 
-         * @param {number} [lqaModelSubCategoryId] 
-         * @param {number} [lqaModelSeverityId] 
-         * @param {string} [columnId] 
-         * @param {string} [recordId] 
-         * @param {string} [assigneeId] 
-         * @param {string} [viewId] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        create(?: Array<File>, summary?: string, type?: string, description?: string, priority?: string, lqaModelCategoryId?: number, lqaModelSubCategoryId?: number, lqaModelSeverityId?: number, columnId?: string, recordId?: string, assigneeId?: string, viewId?: string, options?: any): AxiosPromise<TicketResponse> {
-            return localVarFp.create(, summary, type, description, priority, lqaModelCategoryId, lqaModelSubCategoryId, lqaModelSeverityId, columnId, recordId, assigneeId, viewId, options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * TicketApi - object-oriented interface
- * @export
- * @class TicketApi
- * @extends {BaseAPI}
- */
-export class TicketApi extends BaseAPI {
-    /**
-     * 
-     * @summary Create a new ticket
-     * @param {Array<File>} [] 
-     * @param {string} [summary] 
-     * @param {string} [type] 
-     * @param {string} [description] 
-     * @param {string} [priority] 
-     * @param {number} [lqaModelCategoryId] 
-     * @param {number} [lqaModelSubCategoryId] 
-     * @param {number} [lqaModelSeverityId] 
-     * @param {string} [columnId] 
-     * @param {string} [recordId] 
-     * @param {string} [assigneeId] 
-     * @param {string} [viewId] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof TicketApi
-     */
-    public create(?: Array<File>, summary?: string, type?: string, description?: string, priority?: string, lqaModelCategoryId?: number, lqaModelSubCategoryId?: number, lqaModelSeverityId?: number, columnId?: string, recordId?: string, assigneeId?: string, viewId?: string, options?: AxiosRequestConfig) {
-        return TicketApiFp(this.configuration).create(, summary, type, description, priority, lqaModelCategoryId, lqaModelSubCategoryId, lqaModelSeverityId, columnId, recordId, assigneeId, viewId, options).then((request) => request(this.axios, this.basePath));
-    }
-}
 
 
 /**
@@ -11161,7 +10846,7 @@ export const TransmemApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (tmId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (tmId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'tmId' is not null or undefined
             assertParamExists('_delete', 'tmId', tmId)
             const localVarPath = `/v1/transmems/{tmId}`
@@ -11201,7 +10886,7 @@ export const TransmemApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _export: async (tmId: string, format?: ExportTransMemFormat, sourceLang?: string, targetLangs?: Array<string>, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _export: async (tmId: string, format?: ExportTransMemFormat, sourceLang?: string, targetLangs?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'tmId' is not null or undefined
             assertParamExists('_export', 'tmId', tmId)
             const localVarPath = `/v1/transmems/{tmId}/export`
@@ -11250,7 +10935,7 @@ export const TransmemApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        cleanup: async (tmId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        cleanup: async (tmId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'tmId' is not null or undefined
             assertParamExists('cleanup', 'tmId', tmId)
             const localVarPath = `/v1/transmems/{tmId}/cleanup`
@@ -11287,7 +10972,7 @@ export const TransmemApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (createTransMem: CreateTransMem, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (createTransMem: CreateTransMem, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'createTransMem' is not null or undefined
             assertParamExists('create', 'createTransMem', createTransMem)
             const localVarPath = `/v1/transmems`;
@@ -11326,7 +11011,7 @@ export const TransmemApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createWithFile: async (file: File, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        createWithFile: async (file: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'file' is not null or undefined
             assertParamExists('createWithFile', 'file', file)
             const localVarPath = `/v1/transmems/upload`;
@@ -11370,7 +11055,7 @@ export const TransmemApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (tmId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (tmId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'tmId' is not null or undefined
             assertParamExists('get', 'tmId', tmId)
             const localVarPath = `/v1/transmems/{tmId}`
@@ -11408,7 +11093,7 @@ export const TransmemApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        importTmx: async (tmId: string, file: File, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        importTmx: async (tmId: string, file: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'tmId' is not null or undefined
             assertParamExists('importTmx', 'tmId', tmId)
             // verify required parameter 'file' is not null or undefined
@@ -11455,7 +11140,7 @@ export const TransmemApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        listTM: async (projectId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        listTM: async (projectId?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/transmems`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -11494,7 +11179,7 @@ export const TransmemApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update: async (tmId: string, updateTransMem: UpdateTransMem, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        update: async (tmId: string, updateTransMem: UpdateTransMem, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'tmId' is not null or undefined
             assertParamExists('update', 'tmId', tmId)
             // verify required parameter 'updateTransMem' is not null or undefined
@@ -11546,9 +11231,11 @@ export const TransmemApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(tmId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(tmId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TransMem>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(tmId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransmemApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -11560,9 +11247,11 @@ export const TransmemApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _export(tmId: string, format?: ExportTransMemFormat, sourceLang?: string, targetLangs?: Array<string>, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async _export(tmId: string, format?: ExportTransMemFormat, sourceLang?: string, targetLangs?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._export(tmId, format, sourceLang, targetLangs, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransmemApi._export']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -11571,9 +11260,11 @@ export const TransmemApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async cleanup(tmId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async cleanup(tmId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.cleanup(tmId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransmemApi.cleanup']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -11582,9 +11273,11 @@ export const TransmemApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(createTransMem: CreateTransMem, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TransMem>> {
+        async create(createTransMem: CreateTransMem, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TransMem>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(createTransMem, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransmemApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -11593,9 +11286,11 @@ export const TransmemApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createWithFile(file: File, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TransMem>> {
+        async createWithFile(file: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TransMem>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createWithFile(file, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransmemApi.createWithFile']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -11604,9 +11299,11 @@ export const TransmemApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(tmId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async get(tmId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TransMem>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(tmId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransmemApi.get']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -11616,9 +11313,11 @@ export const TransmemApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async importTmx(tmId: string, file: File, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async importTmx(tmId: string, file: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.importTmx(tmId, file, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransmemApi.importTmx']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -11627,9 +11326,11 @@ export const TransmemApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async listTM(projectId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async listTM(projectId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<TransMem>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.listTM(projectId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransmemApi.listTM']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * 
@@ -11639,9 +11340,11 @@ export const TransmemApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async update(tmId: string, updateTransMem: UpdateTransMem, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async update(tmId: string, updateTransMem: UpdateTransMem, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TransMem>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.update(tmId, updateTransMem, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['TransmemApi.update']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -11660,7 +11363,7 @@ export const TransmemApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(tmId: string, options?: any): AxiosPromise<void> {
+        _delete(tmId: string, options?: RawAxiosRequestConfig): AxiosPromise<TransMem> {
             return localVarFp._delete(tmId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -11673,7 +11376,7 @@ export const TransmemApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _export(tmId: string, format?: ExportTransMemFormat, sourceLang?: string, targetLangs?: Array<string>, options?: any): AxiosPromise<File> {
+        _export(tmId: string, format?: ExportTransMemFormat, sourceLang?: string, targetLangs?: Array<string>, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp._export(tmId, format, sourceLang, targetLangs, options).then((request) => request(axios, basePath));
         },
         /**
@@ -11683,7 +11386,7 @@ export const TransmemApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        cleanup(tmId: string, options?: any): AxiosPromise<void> {
+        cleanup(tmId: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.cleanup(tmId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -11693,7 +11396,7 @@ export const TransmemApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(createTransMem: CreateTransMem, options?: any): AxiosPromise<TransMem> {
+        create(createTransMem: CreateTransMem, options?: RawAxiosRequestConfig): AxiosPromise<TransMem> {
             return localVarFp.create(createTransMem, options).then((request) => request(axios, basePath));
         },
         /**
@@ -11703,7 +11406,7 @@ export const TransmemApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createWithFile(file: File, options?: any): AxiosPromise<TransMem> {
+        createWithFile(file: File, options?: RawAxiosRequestConfig): AxiosPromise<TransMem> {
             return localVarFp.createWithFile(file, options).then((request) => request(axios, basePath));
         },
         /**
@@ -11713,7 +11416,7 @@ export const TransmemApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(tmId: string, options?: any): AxiosPromise<void> {
+        get(tmId: string, options?: RawAxiosRequestConfig): AxiosPromise<TransMem> {
             return localVarFp.get(tmId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -11724,7 +11427,7 @@ export const TransmemApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        importTmx(tmId: string, file: File, options?: any): AxiosPromise<void> {
+        importTmx(tmId: string, file: File, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.importTmx(tmId, file, options).then((request) => request(axios, basePath));
         },
         /**
@@ -11734,7 +11437,7 @@ export const TransmemApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        listTM(projectId?: number, options?: any): AxiosPromise<void> {
+        listTM(projectId?: number, options?: RawAxiosRequestConfig): AxiosPromise<Array<TransMem>> {
             return localVarFp.listTM(projectId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -11745,7 +11448,7 @@ export const TransmemApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update(tmId: string, updateTransMem: UpdateTransMem, options?: any): AxiosPromise<void> {
+        update(tmId: string, updateTransMem: UpdateTransMem, options?: RawAxiosRequestConfig): AxiosPromise<TransMem> {
             return localVarFp.update(tmId, updateTransMem, options).then((request) => request(axios, basePath));
         },
     };
@@ -11766,7 +11469,7 @@ export class TransmemApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof TransmemApi
      */
-    public _delete(tmId: string, options?: AxiosRequestConfig) {
+    public _delete(tmId: string, options?: RawAxiosRequestConfig) {
         return TransmemApiFp(this.configuration)._delete(tmId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -11781,7 +11484,7 @@ export class TransmemApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof TransmemApi
      */
-    public _export(tmId: string, format?: ExportTransMemFormat, sourceLang?: string, targetLangs?: Array<string>, options?: AxiosRequestConfig) {
+    public _export(tmId: string, format?: ExportTransMemFormat, sourceLang?: string, targetLangs?: Array<string>, options?: RawAxiosRequestConfig) {
         return TransmemApiFp(this.configuration)._export(tmId, format, sourceLang, targetLangs, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -11793,7 +11496,7 @@ export class TransmemApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof TransmemApi
      */
-    public cleanup(tmId: string, options?: AxiosRequestConfig) {
+    public cleanup(tmId: string, options?: RawAxiosRequestConfig) {
         return TransmemApiFp(this.configuration).cleanup(tmId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -11805,7 +11508,7 @@ export class TransmemApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof TransmemApi
      */
-    public create(createTransMem: CreateTransMem, options?: AxiosRequestConfig) {
+    public create(createTransMem: CreateTransMem, options?: RawAxiosRequestConfig) {
         return TransmemApiFp(this.configuration).create(createTransMem, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -11817,7 +11520,7 @@ export class TransmemApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof TransmemApi
      */
-    public createWithFile(file: File, options?: AxiosRequestConfig) {
+    public createWithFile(file: File, options?: RawAxiosRequestConfig) {
         return TransmemApiFp(this.configuration).createWithFile(file, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -11829,7 +11532,7 @@ export class TransmemApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof TransmemApi
      */
-    public get(tmId: string, options?: AxiosRequestConfig) {
+    public get(tmId: string, options?: RawAxiosRequestConfig) {
         return TransmemApiFp(this.configuration).get(tmId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -11842,7 +11545,7 @@ export class TransmemApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof TransmemApi
      */
-    public importTmx(tmId: string, file: File, options?: AxiosRequestConfig) {
+    public importTmx(tmId: string, file: File, options?: RawAxiosRequestConfig) {
         return TransmemApiFp(this.configuration).importTmx(tmId, file, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -11854,7 +11557,7 @@ export class TransmemApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof TransmemApi
      */
-    public listTM(projectId?: number, options?: AxiosRequestConfig) {
+    public listTM(projectId?: number, options?: RawAxiosRequestConfig) {
         return TransmemApiFp(this.configuration).listTM(projectId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -11867,10 +11570,11 @@ export class TransmemApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof TransmemApi
      */
-    public update(tmId: string, updateTransMem: UpdateTransMem, options?: AxiosRequestConfig) {
+    public update(tmId: string, updateTransMem: UpdateTransMem, options?: RawAxiosRequestConfig) {
         return TransmemApiFp(this.configuration).update(tmId, updateTransMem, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -11886,7 +11590,7 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (viewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (viewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('_delete', 'viewId', viewId)
             const localVarPath = `/v1/views/{viewId}`
@@ -11920,15 +11624,15 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * export
          * @summary export
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
+         * @param {Array<string> | null} [columnIds] columnIds
          * @param {ExportFileHeader} [fileHeader] fileHeader
-         * @param {string} [query] query
-         * @param {string} [sort] sort
+         * @param {string | null} [query] query
+         * @param {string | null} [sort] sort
          * @param {FileType} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _export: async (viewId: string, columnIds?: Array<string>, fileHeader?: ExportFileHeader, query?: string, sort?: string, type?: FileType, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _export: async (viewId: string, columnIds?: Array<string> | null, fileHeader?: ExportFileHeader, query?: string | null, sort?: string | null, type?: FileType, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('_export', 'viewId', viewId)
             const localVarPath = `/v1/views/{viewId}/export`
@@ -11985,7 +11689,7 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (createView: CreateView, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (createView: CreateView, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'createView' is not null or undefined
             assertParamExists('create', 'createView', createView)
             const localVarPath = `/v1/views`;
@@ -12021,15 +11725,15 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * get
          * @summary get
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
-         * @param {Array<'records'>} [include] include
-         * @param {string} [page] page
-         * @param {string} [query] query
-         * @param {string} [sort] sort
+         * @param {Array<string> | null} [columnIds] columnIds
+         * @param {Array<GetIncludeEnum>} [include] include
+         * @param {string | null} [page] page
+         * @param {string | null} [query] query
+         * @param {string | null} [sort] sort
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (viewId: string, columnIds?: Array<string>, include?: Array<'records'>, page?: string, query?: string, sort?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (viewId: string, columnIds?: Array<string> | null, include?: Array<GetIncludeEnum>, page?: string | null, query?: string | null, sort?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('get', 'viewId', viewId)
             const localVarPath = `/v1/views/{viewId}`
@@ -12083,11 +11787,11 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * getStatistic
          * @summary getStatistic
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
+         * @param {Array<string> | null} [columnIds] columnIds
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getStatistic: async (viewId: string, columnIds?: Array<string>, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getStatistic: async (viewId: string, columnIds?: Array<string> | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('getStatistic', 'viewId', viewId)
             const localVarPath = `/v1/views/{viewId}/statistic`
@@ -12126,12 +11830,12 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * @summary importView
          * @param {string} viewId viewId
          * @param {File} file The following file types are supported: csv, tsv, xls, xlsx and json
-         * @param {string} [importRequest] importRequest
+         * @param {string | null} [importRequest] importRequest
          * @param {FileType} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        importView: async (viewId: string, file: File, importRequest?: string, type?: FileType, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        importView: async (viewId: string, file: File, importRequest?: string | null, type?: FileType, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('importView', 'viewId', viewId)
             // verify required parameter 'file' is not null or undefined
@@ -12184,11 +11888,11 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * @summary list
          * @param {string} [branchId] branchId
          * @param {string} [gridId] gridId
-         * @param {'defaultView' | 'accessView' | 'userView' | 'workflowView' | 'widgetView'} [type] type
+         * @param {ListTypeEnum} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list: async (branchId?: string, gridId?: string, type?: 'defaultView' | 'accessView' | 'userView' | 'workflowView' | 'widgetView', options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        list: async (branchId?: string, gridId?: string, type?: ListTypeEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/views`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -12233,11 +11937,11 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {string} destinationViewId destinationViewId
          * @param {string} viewId viewId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge: async (destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        merge: async (destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'destinationViewId' is not null or undefined
             assertParamExists('merge', 'destinationViewId', destinationViewId)
             // verify required parameter 'viewId' is not null or undefined
@@ -12299,25 +12003,29 @@ export const ViewApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(viewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(viewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * export
          * @summary export
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
+         * @param {Array<string> | null} [columnIds] columnIds
          * @param {ExportFileHeader} [fileHeader] fileHeader
-         * @param {string} [query] query
-         * @param {string} [sort] sort
+         * @param {string | null} [query] query
+         * @param {string | null} [sort] sort
          * @param {FileType} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _export(viewId: string, columnIds?: Array<string>, fileHeader?: ExportFileHeader, query?: string, sort?: string, type?: FileType, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async _export(viewId: string, columnIds?: Array<string> | null, fileHeader?: ExportFileHeader, query?: string | null, sort?: string | null, type?: FileType, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._export(viewId, columnIds, fileHeader, query, sort, type, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewApi._export']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * create
@@ -12326,64 +12034,74 @@ export const ViewApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(createView: CreateView, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<View>> {
+        async create(createView: CreateView, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<View>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(createView, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * get
          * @summary get
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
-         * @param {Array<'records'>} [include] include
-         * @param {string} [page] page
-         * @param {string} [query] query
-         * @param {string} [sort] sort
+         * @param {Array<string> | null} [columnIds] columnIds
+         * @param {Array<GetIncludeEnum>} [include] include
+         * @param {string | null} [page] page
+         * @param {string | null} [query] query
+         * @param {string | null} [sort] sort
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(viewId: string, columnIds?: Array<string>, include?: Array<'records'>, page?: string, query?: string, sort?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<View>> {
+        async get(viewId: string, columnIds?: Array<string> | null, include?: Array<GetIncludeEnum>, page?: string | null, query?: string | null, sort?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<View>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(viewId, columnIds, include, page, query, sort, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewApi.get']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * getStatistic
          * @summary getStatistic
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
+         * @param {Array<string> | null} [columnIds] columnIds
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getStatistic(viewId: string, columnIds?: Array<string>, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ViewStatistic>> {
+        async getStatistic(viewId: string, columnIds?: Array<string> | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ViewStatistic>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getStatistic(viewId, columnIds, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewApi.getStatistic']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * importView
          * @summary importView
          * @param {string} viewId viewId
          * @param {File} file The following file types are supported: csv, tsv, xls, xlsx and json
-         * @param {string} [importRequest] importRequest
+         * @param {string | null} [importRequest] importRequest
          * @param {FileType} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async importView(viewId: string, file: File, importRequest?: string, type?: FileType, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async importView(viewId: string, file: File, importRequest?: string | null, type?: FileType, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.importView(viewId, file, importRequest, type, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewApi.importView']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * list
          * @summary list
          * @param {string} [branchId] branchId
          * @param {string} [gridId] gridId
-         * @param {'defaultView' | 'accessView' | 'userView' | 'workflowView' | 'widgetView'} [type] type
+         * @param {ListTypeEnum} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async list(branchId?: string, gridId?: string, type?: 'defaultView' | 'accessView' | 'userView' | 'workflowView' | 'widgetView', options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<View>>> {
+        async list(branchId?: string, gridId?: string, type?: ListTypeEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<View>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.list(branchId, gridId, type, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewApi.list']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * merge
@@ -12391,13 +12109,15 @@ export const ViewApiFp = function(configuration?: Configuration) {
          * @param {string} destinationViewId destinationViewId
          * @param {string} viewId viewId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
+        async merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.merge(destinationViewId, viewId, mergeBranchRequest, mergeRecordOptions, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewApi.merge']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -12416,22 +12136,22 @@ export const ViewApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(viewId: string, options?: any): AxiosPromise<void> {
+        _delete(viewId: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(viewId, options).then((request) => request(axios, basePath));
         },
         /**
          * export
          * @summary export
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
+         * @param {Array<string> | null} [columnIds] columnIds
          * @param {ExportFileHeader} [fileHeader] fileHeader
-         * @param {string} [query] query
-         * @param {string} [sort] sort
+         * @param {string | null} [query] query
+         * @param {string | null} [sort] sort
          * @param {FileType} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _export(viewId: string, columnIds?: Array<string>, fileHeader?: ExportFileHeader, query?: string, sort?: string, type?: FileType, options?: any): AxiosPromise<File> {
+        _export(viewId: string, columnIds?: Array<string> | null, fileHeader?: ExportFileHeader, query?: string | null, sort?: string | null, type?: FileType, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp._export(viewId, columnIds, fileHeader, query, sort, type, options).then((request) => request(axios, basePath));
         },
         /**
@@ -12441,33 +12161,33 @@ export const ViewApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(createView: CreateView, options?: any): AxiosPromise<View> {
+        create(createView: CreateView, options?: RawAxiosRequestConfig): AxiosPromise<View> {
             return localVarFp.create(createView, options).then((request) => request(axios, basePath));
         },
         /**
          * get
          * @summary get
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
-         * @param {Array<'records'>} [include] include
-         * @param {string} [page] page
-         * @param {string} [query] query
-         * @param {string} [sort] sort
+         * @param {Array<string> | null} [columnIds] columnIds
+         * @param {Array<GetIncludeEnum>} [include] include
+         * @param {string | null} [page] page
+         * @param {string | null} [query] query
+         * @param {string | null} [sort] sort
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(viewId: string, columnIds?: Array<string>, include?: Array<'records'>, page?: string, query?: string, sort?: string, options?: any): AxiosPromise<View> {
+        get(viewId: string, columnIds?: Array<string> | null, include?: Array<GetIncludeEnum>, page?: string | null, query?: string | null, sort?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<View> {
             return localVarFp.get(viewId, columnIds, include, page, query, sort, options).then((request) => request(axios, basePath));
         },
         /**
          * getStatistic
          * @summary getStatistic
          * @param {string} viewId viewId
-         * @param {Array<string>} [columnIds] columnIds
+         * @param {Array<string> | null} [columnIds] columnIds
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getStatistic(viewId: string, columnIds?: Array<string>, options?: any): AxiosPromise<ViewStatistic> {
+        getStatistic(viewId: string, columnIds?: Array<string> | null, options?: RawAxiosRequestConfig): AxiosPromise<ViewStatistic> {
             return localVarFp.getStatistic(viewId, columnIds, options).then((request) => request(axios, basePath));
         },
         /**
@@ -12475,12 +12195,12 @@ export const ViewApiFactory = function (configuration?: Configuration, basePath?
          * @summary importView
          * @param {string} viewId viewId
          * @param {File} file The following file types are supported: csv, tsv, xls, xlsx and json
-         * @param {string} [importRequest] importRequest
+         * @param {string | null} [importRequest] importRequest
          * @param {FileType} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        importView(viewId: string, file: File, importRequest?: string, type?: FileType, options?: any): AxiosPromise<void> {
+        importView(viewId: string, file: File, importRequest?: string | null, type?: FileType, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.importView(viewId, file, importRequest, type, options).then((request) => request(axios, basePath));
         },
         /**
@@ -12488,11 +12208,11 @@ export const ViewApiFactory = function (configuration?: Configuration, basePath?
          * @summary list
          * @param {string} [branchId] branchId
          * @param {string} [gridId] gridId
-         * @param {'defaultView' | 'accessView' | 'userView' | 'workflowView' | 'widgetView'} [type] type
+         * @param {ListTypeEnum} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list(branchId?: string, gridId?: string, type?: 'defaultView' | 'accessView' | 'userView' | 'workflowView' | 'widgetView', options?: any): AxiosPromise<Array<View>> {
+        list(branchId?: string, gridId?: string, type?: ListTypeEnum, options?: RawAxiosRequestConfig): AxiosPromise<Array<View>> {
             return localVarFp.list(branchId, gridId, type, options).then((request) => request(axios, basePath));
         },
         /**
@@ -12501,11 +12221,11 @@ export const ViewApiFactory = function (configuration?: Configuration, basePath?
          * @param {string} destinationViewId destinationViewId
          * @param {string} viewId viewId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, options?: any): AxiosPromise<Task> {
+        merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
             return localVarFp.merge(destinationViewId, viewId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(axios, basePath));
         },
     };
@@ -12526,7 +12246,7 @@ export class ViewApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public _delete(viewId: string, options?: AxiosRequestConfig) {
+    public _delete(viewId: string, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration)._delete(viewId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -12534,16 +12254,16 @@ export class ViewApi extends BaseAPI {
      * export
      * @summary export
      * @param {string} viewId viewId
-     * @param {Array<string>} [columnIds] columnIds
+     * @param {Array<string> | null} [columnIds] columnIds
      * @param {ExportFileHeader} [fileHeader] fileHeader
-     * @param {string} [query] query
-     * @param {string} [sort] sort
+     * @param {string | null} [query] query
+     * @param {string | null} [sort] sort
      * @param {FileType} [type] type
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public _export(viewId: string, columnIds?: Array<string>, fileHeader?: ExportFileHeader, query?: string, sort?: string, type?: FileType, options?: AxiosRequestConfig) {
+    public _export(viewId: string, columnIds?: Array<string> | null, fileHeader?: ExportFileHeader, query?: string | null, sort?: string | null, type?: FileType, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration)._export(viewId, columnIds, fileHeader, query, sort, type, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -12555,7 +12275,7 @@ export class ViewApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public create(createView: CreateView, options?: AxiosRequestConfig) {
+    public create(createView: CreateView, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration).create(createView, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -12563,16 +12283,16 @@ export class ViewApi extends BaseAPI {
      * get
      * @summary get
      * @param {string} viewId viewId
-     * @param {Array<string>} [columnIds] columnIds
-     * @param {Array<'records'>} [include] include
-     * @param {string} [page] page
-     * @param {string} [query] query
-     * @param {string} [sort] sort
+     * @param {Array<string> | null} [columnIds] columnIds
+     * @param {Array<GetIncludeEnum>} [include] include
+     * @param {string | null} [page] page
+     * @param {string | null} [query] query
+     * @param {string | null} [sort] sort
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public get(viewId: string, columnIds?: Array<string>, include?: Array<'records'>, page?: string, query?: string, sort?: string, options?: AxiosRequestConfig) {
+    public get(viewId: string, columnIds?: Array<string> | null, include?: Array<GetIncludeEnum>, page?: string | null, query?: string | null, sort?: string | null, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration).get(viewId, columnIds, include, page, query, sort, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -12580,12 +12300,12 @@ export class ViewApi extends BaseAPI {
      * getStatistic
      * @summary getStatistic
      * @param {string} viewId viewId
-     * @param {Array<string>} [columnIds] columnIds
+     * @param {Array<string> | null} [columnIds] columnIds
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public getStatistic(viewId: string, columnIds?: Array<string>, options?: AxiosRequestConfig) {
+    public getStatistic(viewId: string, columnIds?: Array<string> | null, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration).getStatistic(viewId, columnIds, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -12594,13 +12314,13 @@ export class ViewApi extends BaseAPI {
      * @summary importView
      * @param {string} viewId viewId
      * @param {File} file The following file types are supported: csv, tsv, xls, xlsx and json
-     * @param {string} [importRequest] importRequest
+     * @param {string | null} [importRequest] importRequest
      * @param {FileType} [type] type
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public importView(viewId: string, file: File, importRequest?: string, type?: FileType, options?: AxiosRequestConfig) {
+    public importView(viewId: string, file: File, importRequest?: string | null, type?: FileType, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration).importView(viewId, file, importRequest, type, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -12609,12 +12329,12 @@ export class ViewApi extends BaseAPI {
      * @summary list
      * @param {string} [branchId] branchId
      * @param {string} [gridId] gridId
-     * @param {'defaultView' | 'accessView' | 'userView' | 'workflowView' | 'widgetView'} [type] type
+     * @param {ListTypeEnum} [type] type
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public list(branchId?: string, gridId?: string, type?: 'defaultView' | 'accessView' | 'userView' | 'workflowView' | 'widgetView', options?: AxiosRequestConfig) {
+    public list(branchId?: string, gridId?: string, type?: ListTypeEnum, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration).list(branchId, gridId, type, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -12624,15 +12344,44 @@ export class ViewApi extends BaseAPI {
      * @param {string} destinationViewId destinationViewId
      * @param {string} viewId viewId
      * @param {MergeBranchRequest} mergeBranchRequest 
-     * @param {Array<'add' | 'update' | 'delete' | 'override'>} [mergeRecordOptions] mergeRecordOptions
+     * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<'add' | 'update' | 'delete' | 'override'>, options?: AxiosRequestConfig) {
+    public merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration).merge(destinationViewId, viewId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
+/**
+ * @export
+ */
+export const GetIncludeEnum = {
+    Records: 'records'
+} as const;
+export type GetIncludeEnum = typeof GetIncludeEnum[keyof typeof GetIncludeEnum];
+/**
+ * @export
+ */
+export const ListTypeEnum = {
+    DefaultView: 'defaultView',
+    AccessView: 'accessView',
+    UserView: 'userView',
+    WorkflowView: 'workflowView',
+    WidgetView: 'widgetView'
+} as const;
+export type ListTypeEnum = typeof ListTypeEnum[keyof typeof ListTypeEnum];
+/**
+ * @export
+ */
+export const MergeMergeRecordOptionsEnum = {
+    Add: 'add',
+    Update: 'update',
+    Delete: 'delete',
+    Override: 'override'
+} as const;
+export type MergeMergeRecordOptionsEnum = typeof MergeMergeRecordOptionsEnum[keyof typeof MergeMergeRecordOptionsEnum];
 
 
 /**
@@ -12649,7 +12398,7 @@ export const ViewColumnApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (columnId: string, viewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (columnId: string, viewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'columnId' is not null or undefined
             assertParamExists('_delete', 'columnId', columnId)
             // verify required parameter 'viewId' is not null or undefined
@@ -12690,7 +12439,7 @@ export const ViewColumnApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        add: async (columnId: string, viewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        add: async (columnId: string, viewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'columnId' is not null or undefined
             assertParamExists('add', 'columnId', columnId)
             // verify required parameter 'viewId' is not null or undefined
@@ -12731,7 +12480,7 @@ export const ViewColumnApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        bulkCreate: async (viewId: string, createColumn: Array<CreateColumn>, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        bulkCreate: async (viewId: string, createColumn: Array<CreateColumn>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('bulkCreate', 'viewId', viewId)
             // verify required parameter 'createColumn' is not null or undefined
@@ -12774,7 +12523,7 @@ export const ViewColumnApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (viewId: string, createColumn: CreateColumn, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (viewId: string, createColumn: CreateColumn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('create', 'viewId', viewId)
             // verify required parameter 'createColumn' is not null or undefined
@@ -12817,7 +12566,7 @@ export const ViewColumnApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (columnId: string, viewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (columnId: string, viewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'columnId' is not null or undefined
             assertParamExists('get', 'columnId', columnId)
             // verify required parameter 'viewId' is not null or undefined
@@ -12858,7 +12607,7 @@ export const ViewColumnApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        remove: async (columnId: string, viewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        remove: async (columnId: string, viewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'columnId' is not null or undefined
             assertParamExists('remove', 'columnId', columnId)
             // verify required parameter 'viewId' is not null or undefined
@@ -12900,7 +12649,7 @@ export const ViewColumnApiAxiosParamCreator = function (configuration?: Configur
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update: async (columnId: string, viewId: string, updateColumn: UpdateColumn, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        update: async (columnId: string, viewId: string, updateColumn: UpdateColumn, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'columnId' is not null or undefined
             assertParamExists('update', 'columnId', columnId)
             // verify required parameter 'viewId' is not null or undefined
@@ -12956,9 +12705,11 @@ export const ViewColumnApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(columnId: string, viewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(columnId: string, viewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(columnId, viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewColumnApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * add
@@ -12968,9 +12719,11 @@ export const ViewColumnApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async add(columnId: string, viewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ViewColumn>> {
+        async add(columnId: string, viewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ViewColumn>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.add(columnId, viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewColumnApi.add']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * bulkCreate
@@ -12980,9 +12733,11 @@ export const ViewColumnApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async bulkCreate(viewId: string, createColumn: Array<CreateColumn>, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ViewColumn>>> {
+        async bulkCreate(viewId: string, createColumn: Array<CreateColumn>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ViewColumn>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.bulkCreate(viewId, createColumn, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewColumnApi.bulkCreate']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * Create a Column
@@ -12992,9 +12747,11 @@ export const ViewColumnApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(viewId: string, createColumn: CreateColumn, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ViewColumn>> {
+        async create(viewId: string, createColumn: CreateColumn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ViewColumn>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(viewId, createColumn, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewColumnApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * get
@@ -13004,9 +12761,11 @@ export const ViewColumnApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(columnId: string, viewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ViewColumn>> {
+        async get(columnId: string, viewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ViewColumn>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(columnId, viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewColumnApi.get']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * remove
@@ -13016,9 +12775,11 @@ export const ViewColumnApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async remove(columnId: string, viewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async remove(columnId: string, viewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.remove(columnId, viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewColumnApi.remove']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * update
@@ -13029,9 +12790,11 @@ export const ViewColumnApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async update(columnId: string, viewId: string, updateColumn: UpdateColumn, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ViewColumn>> {
+        async update(columnId: string, viewId: string, updateColumn: UpdateColumn, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ViewColumn>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.update(columnId, viewId, updateColumn, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewColumnApi.update']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -13051,7 +12814,7 @@ export const ViewColumnApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(columnId: string, viewId: string, options?: any): AxiosPromise<void> {
+        _delete(columnId: string, viewId: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(columnId, viewId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -13062,7 +12825,7 @@ export const ViewColumnApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        add(columnId: string, viewId: string, options?: any): AxiosPromise<ViewColumn> {
+        add(columnId: string, viewId: string, options?: RawAxiosRequestConfig): AxiosPromise<ViewColumn> {
             return localVarFp.add(columnId, viewId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -13073,7 +12836,7 @@ export const ViewColumnApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        bulkCreate(viewId: string, createColumn: Array<CreateColumn>, options?: any): AxiosPromise<Array<ViewColumn>> {
+        bulkCreate(viewId: string, createColumn: Array<CreateColumn>, options?: RawAxiosRequestConfig): AxiosPromise<Array<ViewColumn>> {
             return localVarFp.bulkCreate(viewId, createColumn, options).then((request) => request(axios, basePath));
         },
         /**
@@ -13084,7 +12847,7 @@ export const ViewColumnApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(viewId: string, createColumn: CreateColumn, options?: any): AxiosPromise<ViewColumn> {
+        create(viewId: string, createColumn: CreateColumn, options?: RawAxiosRequestConfig): AxiosPromise<ViewColumn> {
             return localVarFp.create(viewId, createColumn, options).then((request) => request(axios, basePath));
         },
         /**
@@ -13095,7 +12858,7 @@ export const ViewColumnApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(columnId: string, viewId: string, options?: any): AxiosPromise<ViewColumn> {
+        get(columnId: string, viewId: string, options?: RawAxiosRequestConfig): AxiosPromise<ViewColumn> {
             return localVarFp.get(columnId, viewId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -13106,7 +12869,7 @@ export const ViewColumnApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        remove(columnId: string, viewId: string, options?: any): AxiosPromise<void> {
+        remove(columnId: string, viewId: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.remove(columnId, viewId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -13118,7 +12881,7 @@ export const ViewColumnApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update(columnId: string, viewId: string, updateColumn: UpdateColumn, options?: any): AxiosPromise<ViewColumn> {
+        update(columnId: string, viewId: string, updateColumn: UpdateColumn, options?: RawAxiosRequestConfig): AxiosPromise<ViewColumn> {
             return localVarFp.update(columnId, viewId, updateColumn, options).then((request) => request(axios, basePath));
         },
     };
@@ -13140,7 +12903,7 @@ export class ViewColumnApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewColumnApi
      */
-    public _delete(columnId: string, viewId: string, options?: AxiosRequestConfig) {
+    public _delete(columnId: string, viewId: string, options?: RawAxiosRequestConfig) {
         return ViewColumnApiFp(this.configuration)._delete(columnId, viewId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -13153,7 +12916,7 @@ export class ViewColumnApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewColumnApi
      */
-    public add(columnId: string, viewId: string, options?: AxiosRequestConfig) {
+    public add(columnId: string, viewId: string, options?: RawAxiosRequestConfig) {
         return ViewColumnApiFp(this.configuration).add(columnId, viewId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -13166,7 +12929,7 @@ export class ViewColumnApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewColumnApi
      */
-    public bulkCreate(viewId: string, createColumn: Array<CreateColumn>, options?: AxiosRequestConfig) {
+    public bulkCreate(viewId: string, createColumn: Array<CreateColumn>, options?: RawAxiosRequestConfig) {
         return ViewColumnApiFp(this.configuration).bulkCreate(viewId, createColumn, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -13179,7 +12942,7 @@ export class ViewColumnApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewColumnApi
      */
-    public create(viewId: string, createColumn: CreateColumn, options?: AxiosRequestConfig) {
+    public create(viewId: string, createColumn: CreateColumn, options?: RawAxiosRequestConfig) {
         return ViewColumnApiFp(this.configuration).create(viewId, createColumn, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -13192,7 +12955,7 @@ export class ViewColumnApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewColumnApi
      */
-    public get(columnId: string, viewId: string, options?: AxiosRequestConfig) {
+    public get(columnId: string, viewId: string, options?: RawAxiosRequestConfig) {
         return ViewColumnApiFp(this.configuration).get(columnId, viewId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -13205,7 +12968,7 @@ export class ViewColumnApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewColumnApi
      */
-    public remove(columnId: string, viewId: string, options?: AxiosRequestConfig) {
+    public remove(columnId: string, viewId: string, options?: RawAxiosRequestConfig) {
         return ViewColumnApiFp(this.configuration).remove(columnId, viewId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -13219,10 +12982,11 @@ export class ViewColumnApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewColumnApi
      */
-    public update(columnId: string, viewId: string, updateColumn: UpdateColumn, options?: AxiosRequestConfig) {
+    public update(columnId: string, viewId: string, updateColumn: UpdateColumn, options?: RawAxiosRequestConfig) {
         return ViewColumnApiFp(this.configuration).update(columnId, viewId, updateColumn, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -13239,7 +13003,7 @@ export const ViewDependencyApiAxiosParamCreator = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (viewId: string, deleteDependency: DeleteDependency, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (viewId: string, deleteDependency: DeleteDependency, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('_delete', 'viewId', viewId)
             // verify required parameter 'deleteDependency' is not null or undefined
@@ -13282,7 +13046,7 @@ export const ViewDependencyApiAxiosParamCreator = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create: async (viewId: string, createDependency: CreateDependency, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        create: async (viewId: string, createDependency: CreateDependency, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('create', 'viewId', viewId)
             // verify required parameter 'createDependency' is not null or undefined
@@ -13325,7 +13089,7 @@ export const ViewDependencyApiAxiosParamCreator = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteById: async (viewId: string, dependencyId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        deleteById: async (viewId: string, dependencyId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('deleteById', 'viewId', viewId)
             // verify required parameter 'dependencyId' is not null or undefined
@@ -13366,7 +13130,7 @@ export const ViewDependencyApiAxiosParamCreator = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (dependencyId: string, viewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (dependencyId: string, viewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'dependencyId' is not null or undefined
             assertParamExists('get', 'dependencyId', dependencyId)
             // verify required parameter 'viewId' is not null or undefined
@@ -13406,7 +13170,7 @@ export const ViewDependencyApiAxiosParamCreator = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list: async (viewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        list: async (viewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('list', 'viewId', viewId)
             const localVarPath = `/v1/views/{viewId}/dependencies`
@@ -13445,7 +13209,7 @@ export const ViewDependencyApiAxiosParamCreator = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update: async (dependencyId: string, viewId: string, updateDependency: UpdateDependency, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        update: async (dependencyId: string, viewId: string, updateDependency: UpdateDependency, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'dependencyId' is not null or undefined
             assertParamExists('update', 'dependencyId', dependencyId)
             // verify required parameter 'viewId' is not null or undefined
@@ -13501,9 +13265,11 @@ export const ViewDependencyApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(viewId: string, deleteDependency: DeleteDependency, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(viewId: string, deleteDependency: DeleteDependency, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(viewId, deleteDependency, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewDependencyApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * create
@@ -13513,9 +13279,11 @@ export const ViewDependencyApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async create(viewId: string, createDependency: CreateDependency, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Dependency>> {
+        async create(viewId: string, createDependency: CreateDependency, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Dependency>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.create(viewId, createDependency, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewDependencyApi.create']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * deleteById
@@ -13525,9 +13293,11 @@ export const ViewDependencyApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deleteById(viewId: string, dependencyId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async deleteById(viewId: string, dependencyId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.deleteById(viewId, dependencyId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewDependencyApi.deleteById']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * get
@@ -13537,9 +13307,11 @@ export const ViewDependencyApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(dependencyId: string, viewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Dependency>> {
+        async get(dependencyId: string, viewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Dependency>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(dependencyId, viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewDependencyApi.get']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * list
@@ -13548,9 +13320,11 @@ export const ViewDependencyApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async list(viewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Dependency>>> {
+        async list(viewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Dependency>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.list(viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewDependencyApi.list']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * update
@@ -13561,9 +13335,11 @@ export const ViewDependencyApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async update(dependencyId: string, viewId: string, updateDependency: UpdateDependency, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Dependency>> {
+        async update(dependencyId: string, viewId: string, updateDependency: UpdateDependency, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Dependency>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.update(dependencyId, viewId, updateDependency, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewDependencyApi.update']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -13583,7 +13359,7 @@ export const ViewDependencyApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(viewId: string, deleteDependency: DeleteDependency, options?: any): AxiosPromise<void> {
+        _delete(viewId: string, deleteDependency: DeleteDependency, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(viewId, deleteDependency, options).then((request) => request(axios, basePath));
         },
         /**
@@ -13594,7 +13370,7 @@ export const ViewDependencyApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        create(viewId: string, createDependency: CreateDependency, options?: any): AxiosPromise<Dependency> {
+        create(viewId: string, createDependency: CreateDependency, options?: RawAxiosRequestConfig): AxiosPromise<Dependency> {
             return localVarFp.create(viewId, createDependency, options).then((request) => request(axios, basePath));
         },
         /**
@@ -13605,7 +13381,7 @@ export const ViewDependencyApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteById(viewId: string, dependencyId: string, options?: any): AxiosPromise<void> {
+        deleteById(viewId: string, dependencyId: string, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp.deleteById(viewId, dependencyId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -13616,7 +13392,7 @@ export const ViewDependencyApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(dependencyId: string, viewId: string, options?: any): AxiosPromise<Dependency> {
+        get(dependencyId: string, viewId: string, options?: RawAxiosRequestConfig): AxiosPromise<Dependency> {
             return localVarFp.get(dependencyId, viewId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -13626,7 +13402,7 @@ export const ViewDependencyApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list(viewId: string, options?: any): AxiosPromise<Array<Dependency>> {
+        list(viewId: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<Dependency>> {
             return localVarFp.list(viewId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -13638,7 +13414,7 @@ export const ViewDependencyApiFactory = function (configuration?: Configuration,
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update(dependencyId: string, viewId: string, updateDependency: UpdateDependency, options?: any): AxiosPromise<Dependency> {
+        update(dependencyId: string, viewId: string, updateDependency: UpdateDependency, options?: RawAxiosRequestConfig): AxiosPromise<Dependency> {
             return localVarFp.update(dependencyId, viewId, updateDependency, options).then((request) => request(axios, basePath));
         },
     };
@@ -13660,7 +13436,7 @@ export class ViewDependencyApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewDependencyApi
      */
-    public _delete(viewId: string, deleteDependency: DeleteDependency, options?: AxiosRequestConfig) {
+    public _delete(viewId: string, deleteDependency: DeleteDependency, options?: RawAxiosRequestConfig) {
         return ViewDependencyApiFp(this.configuration)._delete(viewId, deleteDependency, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -13673,7 +13449,7 @@ export class ViewDependencyApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewDependencyApi
      */
-    public create(viewId: string, createDependency: CreateDependency, options?: AxiosRequestConfig) {
+    public create(viewId: string, createDependency: CreateDependency, options?: RawAxiosRequestConfig) {
         return ViewDependencyApiFp(this.configuration).create(viewId, createDependency, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -13686,7 +13462,7 @@ export class ViewDependencyApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewDependencyApi
      */
-    public deleteById(viewId: string, dependencyId: string, options?: AxiosRequestConfig) {
+    public deleteById(viewId: string, dependencyId: string, options?: RawAxiosRequestConfig) {
         return ViewDependencyApiFp(this.configuration).deleteById(viewId, dependencyId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -13699,7 +13475,7 @@ export class ViewDependencyApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewDependencyApi
      */
-    public get(dependencyId: string, viewId: string, options?: AxiosRequestConfig) {
+    public get(dependencyId: string, viewId: string, options?: RawAxiosRequestConfig) {
         return ViewDependencyApiFp(this.configuration).get(dependencyId, viewId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -13711,7 +13487,7 @@ export class ViewDependencyApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewDependencyApi
      */
-    public list(viewId: string, options?: AxiosRequestConfig) {
+    public list(viewId: string, options?: RawAxiosRequestConfig) {
         return ViewDependencyApiFp(this.configuration).list(viewId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -13725,10 +13501,11 @@ export class ViewDependencyApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewDependencyApi
      */
-    public update(dependencyId: string, viewId: string, updateDependency: UpdateDependency, options?: AxiosRequestConfig) {
+    public update(dependencyId: string, viewId: string, updateDependency: UpdateDependency, options?: RawAxiosRequestConfig) {
         return ViewDependencyApiFp(this.configuration).update(dependencyId, viewId, updateDependency, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
 /**
@@ -13747,7 +13524,7 @@ export const ViewFileApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete: async (columnId: string, recordId: string, viewId: string, deleteFile: DeleteFile, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        _delete: async (columnId: string, recordId: string, viewId: string, deleteFile: DeleteFile, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'columnId' is not null or undefined
             assertParamExists('_delete', 'columnId', columnId)
             // verify required parameter 'recordId' is not null or undefined
@@ -13802,7 +13579,7 @@ export const ViewFileApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        download: async (fileId: string, viewId: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        download: async (fileId: string, viewId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'fileId' is not null or undefined
             assertParamExists('download', 'fileId', fileId)
             // verify required parameter 'viewId' is not null or undefined
@@ -13845,7 +13622,7 @@ export const ViewFileApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        upload: async (viewId: string, columnId: string, recordId: string, file: File, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        upload: async (viewId: string, columnId: string, recordId: string, file: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('upload', 'viewId', viewId)
             // verify required parameter 'columnId' is not null or undefined
@@ -13907,7 +13684,7 @@ export const ViewFileApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        uploadZip: async (viewId: string, columnId: string, fileMappings: string, file: File, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        uploadZip: async (viewId: string, columnId: string, fileMappings: string, file: File, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('uploadZip', 'viewId', viewId)
             // verify required parameter 'columnId' is not null or undefined
@@ -13979,9 +13756,11 @@ export const ViewFileApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async _delete(columnId: string, recordId: string, viewId: string, deleteFile: DeleteFile, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async _delete(columnId: string, recordId: string, viewId: string, deleteFile: DeleteFile, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator._delete(columnId, recordId, viewId, deleteFile, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewFileApi._delete']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * download
@@ -13991,9 +13770,11 @@ export const ViewFileApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async download(fileId: string, viewId: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
+        async download(fileId: string, viewId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<File>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.download(fileId, viewId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewFileApi.download']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * upload
@@ -14005,9 +13786,11 @@ export const ViewFileApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async upload(viewId: string, columnId: string, recordId: string, file: File, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UploadedFile>> {
+        async upload(viewId: string, columnId: string, recordId: string, file: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UploadedFile>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.upload(viewId, columnId, recordId, file, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewFileApi.upload']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
          * uploadZip
@@ -14019,9 +13802,11 @@ export const ViewFileApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async uploadZip(viewId: string, columnId: string, fileMappings: string, file: File, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Record>>> {
+        async uploadZip(viewId: string, columnId: string, fileMappings: string, file: File, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Record>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.uploadZip(viewId, columnId, fileMappings, file, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ViewFileApi.uploadZip']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
@@ -14043,7 +13828,7 @@ export const ViewFileApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        _delete(columnId: string, recordId: string, viewId: string, deleteFile: DeleteFile, options?: any): AxiosPromise<void> {
+        _delete(columnId: string, recordId: string, viewId: string, deleteFile: DeleteFile, options?: RawAxiosRequestConfig): AxiosPromise<void> {
             return localVarFp._delete(columnId, recordId, viewId, deleteFile, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14054,7 +13839,7 @@ export const ViewFileApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        download(fileId: string, viewId: string, options?: any): AxiosPromise<File> {
+        download(fileId: string, viewId: string, options?: RawAxiosRequestConfig): AxiosPromise<File> {
             return localVarFp.download(fileId, viewId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14067,7 +13852,7 @@ export const ViewFileApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        upload(viewId: string, columnId: string, recordId: string, file: File, options?: any): AxiosPromise<UploadedFile> {
+        upload(viewId: string, columnId: string, recordId: string, file: File, options?: RawAxiosRequestConfig): AxiosPromise<UploadedFile> {
             return localVarFp.upload(viewId, columnId, recordId, file, options).then((request) => request(axios, basePath));
         },
         /**
@@ -14080,7 +13865,7 @@ export const ViewFileApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        uploadZip(viewId: string, columnId: string, fileMappings: string, file: File, options?: any): AxiosPromise<Array<Record>> {
+        uploadZip(viewId: string, columnId: string, fileMappings: string, file: File, options?: RawAxiosRequestConfig): AxiosPromise<Array<Record>> {
             return localVarFp.uploadZip(viewId, columnId, fileMappings, file, options).then((request) => request(axios, basePath));
         },
     };
@@ -14104,7 +13889,7 @@ export class ViewFileApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewFileApi
      */
-    public _delete(columnId: string, recordId: string, viewId: string, deleteFile: DeleteFile, options?: AxiosRequestConfig) {
+    public _delete(columnId: string, recordId: string, viewId: string, deleteFile: DeleteFile, options?: RawAxiosRequestConfig) {
         return ViewFileApiFp(this.configuration)._delete(columnId, recordId, viewId, deleteFile, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -14117,7 +13902,7 @@ export class ViewFileApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewFileApi
      */
-    public download(fileId: string, viewId: string, options?: AxiosRequestConfig) {
+    public download(fileId: string, viewId: string, options?: RawAxiosRequestConfig) {
         return ViewFileApiFp(this.configuration).download(fileId, viewId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -14132,7 +13917,7 @@ export class ViewFileApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewFileApi
      */
-    public upload(viewId: string, columnId: string, recordId: string, file: File, options?: AxiosRequestConfig) {
+    public upload(viewId: string, columnId: string, recordId: string, file: File, options?: RawAxiosRequestConfig) {
         return ViewFileApiFp(this.configuration).upload(viewId, columnId, recordId, file, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -14147,9 +13932,10 @@ export class ViewFileApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewFileApi
      */
-    public uploadZip(viewId: string, columnId: string, fileMappings: string, file: File, options?: AxiosRequestConfig) {
+    public uploadZip(viewId: string, columnId: string, fileMappings: string, file: File, options?: RawAxiosRequestConfig) {
         return ViewFileApiFp(this.configuration).uploadZip(viewId, columnId, fileMappings, file, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
 
 
