@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { Project } from './api';
+import { Project } from '@gridly/client';
 
 const instance: Project = {
     id,

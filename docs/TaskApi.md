@@ -17,7 +17,7 @@ get
 import {
     TaskApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new TaskApi(configuration);

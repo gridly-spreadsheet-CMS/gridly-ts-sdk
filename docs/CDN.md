@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CDN } from './api';
+import { CDN } from '@gridly/client';
 
 const instance: CDN = {
     id,

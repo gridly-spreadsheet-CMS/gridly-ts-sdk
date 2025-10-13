@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AddViewColumn } from './api';
+import { AddViewColumn } from '@gridly/client';
 
 const instance: AddViewColumn = {
     id,

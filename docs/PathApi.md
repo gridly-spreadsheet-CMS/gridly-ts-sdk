@@ -23,7 +23,7 @@ import {
     PathApi,
     Configuration,
     DeletePath
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new PathApi(configuration);
@@ -78,7 +78,7 @@ import {
     PathApi,
     Configuration,
     CreatePath
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new PathApi(configuration);
@@ -132,7 +132,7 @@ list
 import {
     PathApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new PathApi(configuration);
@@ -187,7 +187,7 @@ import {
     PathApi,
     Configuration,
     MovePath
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new PathApi(configuration);
@@ -242,7 +242,7 @@ import {
     PathApi,
     Configuration,
     UpdatePath
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new PathApi(configuration);
@@ -300,7 +300,7 @@ import {
     PathApi,
     Configuration,
     UpdatePath
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new PathApi(configuration);

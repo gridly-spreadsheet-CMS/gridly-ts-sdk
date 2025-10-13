@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FilterField } from './api';
+import { FilterField } from '@gridly/client';
 
 const instance: FilterField = {
     accentSensitive,

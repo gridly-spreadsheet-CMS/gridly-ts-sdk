@@ -24,7 +24,7 @@ delete
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -75,7 +75,7 @@ export
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -142,7 +142,7 @@ import {
     ViewApi,
     Configuration,
     CreateView
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -193,7 +193,7 @@ get
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -259,7 +259,7 @@ getStatistic
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -313,7 +313,7 @@ importView
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -373,7 +373,7 @@ list
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -431,7 +431,7 @@ import {
     ViewApi,
     Configuration,
     MergeBranchRequest
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -439,7 +439,7 @@ const apiInstance = new ViewApi(configuration);
 let destinationViewId: string; //destinationViewId (default to undefined)
 let viewId: string; //viewId (default to undefined)
 let mergeBranchRequest: MergeBranchRequest; //
-let mergeRecordOptions: Array<'add' | 'update' | 'delete' | 'override'>; //mergeRecordOptions (optional) (default to undefined)
+let mergeRecordOptions: Array<MergeRecordOption>; //mergeRecordOptions (optional) (default to undefined)
 
 const { status, data } = await apiInstance.merge(
     destinationViewId,
@@ -456,7 +456,7 @@ const { status, data } = await apiInstance.merge(
 | **mergeBranchRequest** | **MergeBranchRequest**|  | |
 | **destinationViewId** | [**string**] | destinationViewId | defaults to undefined|
 | **viewId** | [**string**] | viewId | defaults to undefined|
-| **mergeRecordOptions** | **Array<&#39;add&#39; &#124; &#39;update&#39; &#124; &#39;delete&#39; &#124; &#39;override&#39;>** | mergeRecordOptions | (optional) defaults to undefined|
+| **mergeRecordOptions** | **Array&lt;MergeRecordOption&gt;** | mergeRecordOptions | (optional) defaults to undefined|
 
 
 ### Return type

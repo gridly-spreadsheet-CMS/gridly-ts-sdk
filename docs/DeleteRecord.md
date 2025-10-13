@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DeleteRecord } from './api';
+import { DeleteRecord } from '@gridly/client';
 
 const instance: DeleteRecord = {
     ids,

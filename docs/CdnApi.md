@@ -19,7 +19,7 @@ list
 import {
     CdnApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new CdnApi(configuration);
@@ -82,7 +82,7 @@ publish
 import {
     CdnApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new CdnApi(configuration);
@@ -133,7 +133,7 @@ unPublish
 import {
     CdnApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new CdnApi(configuration);

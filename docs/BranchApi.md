@@ -23,7 +23,7 @@ delete
 import {
     BranchApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -75,7 +75,7 @@ import {
     BranchApi,
     Configuration,
     CreateBranch
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -132,7 +132,7 @@ createDiffCheck
 import {
     BranchApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -186,7 +186,7 @@ get
 import {
     BranchApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -237,13 +237,13 @@ getDiffCheck
 import {
     BranchApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
 
 let taskId: string; //taskId (default to undefined)
-let mergeRecordOptions: Array<'add' | 'update' | 'delete' | 'override'>; //mergeRecordOptions (optional) (default to undefined)
+let mergeRecordOptions: Array<MergeRecordOption>; //mergeRecordOptions (optional) (default to undefined)
 let query: string; //query (optional) (default to '{}')
 let page: string; //page (optional) (default to '{}')
 
@@ -260,7 +260,7 @@ const { status, data } = await apiInstance.getDiffCheck(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **taskId** | [**string**] | taskId | defaults to undefined|
-| **mergeRecordOptions** | **Array<&#39;add&#39; &#124; &#39;update&#39; &#124; &#39;delete&#39; &#124; &#39;override&#39;>** | mergeRecordOptions | (optional) defaults to undefined|
+| **mergeRecordOptions** | **Array&lt;MergeRecordOption&gt;** | mergeRecordOptions | (optional) defaults to undefined|
 | **query** | [**string**] | query | (optional) defaults to '{}'|
 | **page** | [**string**] | page | (optional) defaults to '{}'|
 
@@ -297,7 +297,7 @@ list
 import {
     BranchApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -349,7 +349,7 @@ import {
     BranchApi,
     Configuration,
     MergeBranchRequest
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -357,7 +357,7 @@ const apiInstance = new BranchApi(configuration);
 let branchId: string; //branchId (default to undefined)
 let destinationBranchId: string; //destinationBranchId (default to undefined)
 let mergeBranchRequest: MergeBranchRequest; //
-let mergeRecordOptions: Array<'add' | 'update' | 'delete' | 'override'>; //mergeRecordOptions (optional) (default to undefined)
+let mergeRecordOptions: Array<MergeRecordOption>; //mergeRecordOptions (optional) (default to undefined)
 
 const { status, data } = await apiInstance.merge(
     branchId,
@@ -374,7 +374,7 @@ const { status, data } = await apiInstance.merge(
 | **mergeBranchRequest** | **MergeBranchRequest**|  | |
 | **branchId** | [**string**] | branchId | defaults to undefined|
 | **destinationBranchId** | [**string**] | destinationBranchId | defaults to undefined|
-| **mergeRecordOptions** | **Array<&#39;add&#39; &#124; &#39;update&#39; &#124; &#39;delete&#39; &#124; &#39;override&#39;>** | mergeRecordOptions | (optional) defaults to undefined|
+| **mergeRecordOptions** | **Array&lt;MergeRecordOption&gt;** | mergeRecordOptions | (optional) defaults to undefined|
 
 
 ### Return type

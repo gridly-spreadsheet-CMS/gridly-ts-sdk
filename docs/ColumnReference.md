@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ColumnReference } from './api';
+import { ColumnReference } from '@gridly/client';
 
 const instance: ColumnReference = {
     grid,

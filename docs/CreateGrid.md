@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreateGrid } from './api';
+import { CreateGrid } from '@gridly/client';
 
 const instance: CreateGrid = {
     id,

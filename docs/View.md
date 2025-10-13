@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { View } from './api';
+import { View } from '@gridly/client';
 
 const instance: View = {
     id,

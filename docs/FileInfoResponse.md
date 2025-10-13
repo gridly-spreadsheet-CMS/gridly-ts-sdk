@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FileInfoResponse } from './api';
+import { FileInfoResponse } from '@gridly/client';
 
 const instance: FileInfoResponse = {
     id,

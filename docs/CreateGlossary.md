@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreateGlossary } from './api';
+import { CreateGlossary } from '@gridly/client';
 
 const instance: CreateGlossary = {
     name,

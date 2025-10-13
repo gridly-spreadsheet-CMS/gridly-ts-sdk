@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { Selection } from './api';
+import { Selection } from '@gridly/client';
 
 const instance: Selection = {
     _options,

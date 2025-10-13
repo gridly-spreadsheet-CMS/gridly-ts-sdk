@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { UpdateDatabase } from './api';
+import { UpdateDatabase } from '@gridly/client';
 
 const instance: UpdateDatabase = {
     name,

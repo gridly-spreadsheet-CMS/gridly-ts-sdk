@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreateFileCategory } from './api';
+import { CreateFileCategory } from '@gridly/client';
 
 const instance: CreateFileCategory = {
     name,

@@ -30,7 +30,7 @@ Delete a Grid
 import {
     GridApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -82,7 +82,7 @@ import {
     GridApi,
     Configuration,
     CreateGrid
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -137,7 +137,7 @@ import {
     GridApi,
     Configuration,
     CreateFileCategory
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -191,7 +191,7 @@ deleteCategory
 import {
     GridApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -245,7 +245,7 @@ deleteFile
 import {
     GridApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -302,7 +302,7 @@ Get a Grid
 import {
     GridApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -353,7 +353,7 @@ getSetting
 import {
     GridApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -404,7 +404,7 @@ Get a Grid
 import {
     GridApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -458,7 +458,7 @@ listFiles
 import {
     GridApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -512,7 +512,7 @@ listTemplateGrids
 import {
     GridApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -557,7 +557,7 @@ import {
     GridApi,
     Configuration,
     UpdateGrid
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -612,7 +612,7 @@ import {
     GridApi,
     Configuration,
     UpdateCategory
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -670,7 +670,7 @@ import {
     GridApi,
     Configuration,
     UpdateGridSetting
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);
@@ -725,7 +725,7 @@ import {
     GridApi,
     Configuration,
     UploadSettingFileRequest
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GridApi(configuration);

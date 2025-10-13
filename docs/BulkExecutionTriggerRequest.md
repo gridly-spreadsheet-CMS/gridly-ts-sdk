@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { BulkExecutionTriggerRequest } from './api';
+import { BulkExecutionTriggerRequest } from '@gridly/client';
 
 const instance: BulkExecutionTriggerRequest = {
     automationIds,

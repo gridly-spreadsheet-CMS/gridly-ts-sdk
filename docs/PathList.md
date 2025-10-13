@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PathList } from './api';
+import { PathList } from '@gridly/client';
 
 const instance: PathList = {
     paths,

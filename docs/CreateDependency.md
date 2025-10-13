@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreateDependency } from './api';
+import { CreateDependency } from '@gridly/client';
 
 const instance: CreateDependency = {
     id,

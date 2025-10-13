@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**mergeRecordOptions** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
+**mergeRecordOptions** | [**Array&lt;MergeRecordOption&gt;**](MergeRecordOption.md) |  | [optional] [default to undefined]
 **mergeRecordConflicts** | [**Array&lt;MergeRecordConflict&gt;**](MergeRecordConflict.md) |  | [optional] [default to undefined]
 **useLastMergeResolve** | **boolean** |  | [optional] [default to undefined]
 **checkMismatchedColumnType** | **boolean** |  | [optional] [default to undefined]
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MergeBranchRequest } from './api';
+import { MergeBranchRequest } from '@gridly/client';
 
 const instance: MergeBranchRequest = {
     mergeRecordOptions,

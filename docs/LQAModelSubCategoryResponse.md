@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { LQAModelSubCategoryResponse } from './api';
+import { LQAModelSubCategoryResponse } from '@gridly/client';
 
 const instance: LQAModelSubCategoryResponse = {
     id,

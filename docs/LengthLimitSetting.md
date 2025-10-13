@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { LengthLimitSetting } from './api';
+import { LengthLimitSetting } from '@gridly/client';
 
 const instance: LengthLimitSetting = {
     value,

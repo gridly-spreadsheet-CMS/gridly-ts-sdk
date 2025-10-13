@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { AutomationTrigger } from './api';
+import { AutomationTrigger } from '@gridly/client';
 
 const instance: AutomationTrigger = {
     id,

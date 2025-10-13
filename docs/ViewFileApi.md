@@ -21,7 +21,7 @@ import {
     ViewFileApi,
     Configuration,
     DeleteFile
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewFileApi(configuration);
@@ -81,7 +81,7 @@ download
 import {
     ViewFileApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewFileApi(configuration);
@@ -135,7 +135,7 @@ upload
 import {
     ViewFileApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewFileApi(configuration);
@@ -195,7 +195,7 @@ uploadZip
 import {
     ViewFileApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewFileApi(configuration);

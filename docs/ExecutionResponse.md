@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExecutionResponse } from './api';
+import { ExecutionResponse } from '@gridly/client';
 
 const instance: ExecutionResponse = {
     id,

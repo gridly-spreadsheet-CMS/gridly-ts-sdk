@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DateTimeFormat } from './api';
+import { DateTimeFormat } from '@gridly/client';
 
 const instance: DateTimeFormat = {
     dateFormat,

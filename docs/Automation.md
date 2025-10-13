@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { Automation } from './api';
+import { Automation } from '@gridly/client';
 
 const instance: Automation = {
     id,

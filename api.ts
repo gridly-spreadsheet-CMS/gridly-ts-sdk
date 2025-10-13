@@ -3034,10 +3034,10 @@ export type LengthLimitSettingUnit = typeof LengthLimitSettingUnit[keyof typeof 
 export interface MergeBranchRequest {
     /**
      * 
-     * @type {Array<string>}
+     * @type {Array<MergeRecordOption>}
      * @memberof MergeBranchRequest
      */
-    'mergeRecordOptions'?: Array<MergeBranchRequestMergeRecordOptions>;
+    'mergeRecordOptions'?: Array<MergeRecordOption>;
     /**
      * 
      * @type {Array<MergeRecordConflict>}
@@ -3063,16 +3063,6 @@ export interface MergeBranchRequest {
      */
     'query'?: Array<FilterField>;
 }
-
-export const MergeBranchRequestMergeRecordOptions = {
-    Add: 'add',
-    Update: 'update',
-    Delete: 'delete',
-    Override: 'override'
-} as const;
-
-export type MergeBranchRequestMergeRecordOptions = typeof MergeBranchRequestMergeRecordOptions[keyof typeof MergeBranchRequestMergeRecordOptions];
-
 /**
  * 
  * @export
@@ -5511,13 +5501,13 @@ export const BranchApiAxiosParamCreator = function (configuration?: Configuratio
          * getDiffCheck
          * @summary getDiffCheck
          * @param {string} taskId taskId
-         * @param {Array<GetDiffCheckMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
          * @param {string | null} [query] query
          * @param {string | null} [page] page
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getDiffCheck: async (taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptions>, query?: string | null, page?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getDiffCheck: async (taskId: string, mergeRecordOptions?: Array<MergeRecordOption> | null, query?: string | null, page?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'taskId' is not null or undefined
             assertParamExists('getDiffCheck', 'taskId', taskId)
             const localVarPath = `/v1/branches/diffcheck/{taskId}`
@@ -5605,11 +5595,11 @@ export const BranchApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} branchId branchId
          * @param {string} destinationBranchId destinationBranchId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge: async (branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        merge: async (branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeRecordOption> | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'branchId' is not null or undefined
             assertParamExists('merge', 'branchId', branchId)
             // verify required parameter 'destinationBranchId' is not null or undefined
@@ -5723,13 +5713,13 @@ export const BranchApiFp = function(configuration?: Configuration) {
          * getDiffCheck
          * @summary getDiffCheck
          * @param {string} taskId taskId
-         * @param {Array<GetDiffCheckMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
          * @param {string | null} [query] query
          * @param {string | null} [page] page
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptions>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<BranchDiffRecord>>> {
+        async getDiffCheck(taskId: string, mergeRecordOptions?: Array<MergeRecordOption> | null, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<BranchDiffRecord>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getDiffCheck(taskId, mergeRecordOptions, query, page, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BranchApi.getDiffCheck']?.[localVarOperationServerIndex]?.url;
@@ -5754,11 +5744,11 @@ export const BranchApiFp = function(configuration?: Configuration) {
          * @param {string} branchId branchId
          * @param {string} destinationBranchId destinationBranchId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
+        async merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeRecordOption> | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.merge(branchId, destinationBranchId, mergeBranchRequest, mergeRecordOptions, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BranchApi.merge']?.[localVarOperationServerIndex]?.url;
@@ -5821,13 +5811,13 @@ export const BranchApiFactory = function (configuration?: Configuration, basePat
          * getDiffCheck
          * @summary getDiffCheck
          * @param {string} taskId taskId
-         * @param {Array<GetDiffCheckMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
          * @param {string | null} [query] query
          * @param {string | null} [page] page
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptions>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<Array<BranchDiffRecord>> {
+        getDiffCheck(taskId: string, mergeRecordOptions?: Array<MergeRecordOption> | null, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<Array<BranchDiffRecord>> {
             return localVarFp.getDiffCheck(taskId, mergeRecordOptions, query, page, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5846,11 +5836,11 @@ export const BranchApiFactory = function (configuration?: Configuration, basePat
          * @param {string} branchId branchId
          * @param {string} destinationBranchId destinationBranchId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
+        merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeRecordOption> | null, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
             return localVarFp.merge(branchId, destinationBranchId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(axios, basePath));
         },
     };
@@ -5918,14 +5908,14 @@ export class BranchApi extends BaseAPI {
      * getDiffCheck
      * @summary getDiffCheck
      * @param {string} taskId taskId
-     * @param {Array<GetDiffCheckMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+     * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
      * @param {string | null} [query] query
      * @param {string | null} [page] page
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof BranchApi
      */
-    public getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptions>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig) {
+    public getDiffCheck(taskId: string, mergeRecordOptions?: Array<MergeRecordOption> | null, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig) {
         return BranchApiFp(this.configuration).getDiffCheck(taskId, mergeRecordOptions, query, page, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -5947,36 +5937,16 @@ export class BranchApi extends BaseAPI {
      * @param {string} branchId branchId
      * @param {string} destinationBranchId destinationBranchId
      * @param {MergeBranchRequest} mergeBranchRequest 
-     * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+     * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof BranchApi
      */
-    public merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig) {
+    public merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeRecordOption> | null, options?: RawAxiosRequestConfig) {
         return BranchApiFp(this.configuration).merge(branchId, destinationBranchId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
-/**
- * @export
- */
-export const GetDiffCheckMergeRecordOptions = {
-    Add: 'add',
-    Update: 'update',
-    Delete: 'delete',
-    Override: 'override'
-} as const;
-export type GetDiffCheckMergeRecordOptions = typeof GetDiffCheckMergeRecordOptions[keyof typeof GetDiffCheckMergeRecordOptions];
-/**
- * @export
- */
-export const MergeMergeRecordOptions = {
-    Add: 'add',
-    Update: 'update',
-    Delete: 'delete',
-    Override: 'override'
-} as const;
-export type MergeMergeRecordOptions = typeof MergeMergeRecordOptions[keyof typeof MergeMergeRecordOptions];
 
 
 /**
@@ -11953,11 +11923,11 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {string} destinationViewId destinationViewId
          * @param {string} viewId viewId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge: async (destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        merge: async (destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeRecordOption> | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'destinationViewId' is not null or undefined
             assertParamExists('merge', 'destinationViewId', destinationViewId)
             // verify required parameter 'viewId' is not null or undefined
@@ -12125,11 +12095,11 @@ export const ViewApiFp = function(configuration?: Configuration) {
          * @param {string} destinationViewId destinationViewId
          * @param {string} viewId viewId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
+        async merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeRecordOption> | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.merge(destinationViewId, viewId, mergeBranchRequest, mergeRecordOptions, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ViewApi.merge']?.[localVarOperationServerIndex]?.url;
@@ -12237,11 +12207,11 @@ export const ViewApiFactory = function (configuration?: Configuration, basePath?
          * @param {string} destinationViewId destinationViewId
          * @param {string} viewId viewId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
+        merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeRecordOption> | null, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
             return localVarFp.merge(destinationViewId, viewId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(axios, basePath));
         },
     };
@@ -12360,12 +12330,12 @@ export class ViewApi extends BaseAPI {
      * @param {string} destinationViewId destinationViewId
      * @param {string} viewId viewId
      * @param {MergeBranchRequest} mergeBranchRequest 
-     * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
+     * @param {Array<MergeRecordOption> | null} [mergeRecordOptions] mergeRecordOptions
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig) {
+    public merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeRecordOption> | null, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration).merge(destinationViewId, viewId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(this.axios, this.basePath));
     }
 }
@@ -12388,9 +12358,6 @@ export const ListType = {
     WidgetView: 'widgetView'
 } as const;
 export type ListType = typeof ListType[keyof typeof ListType];
-/**
- * @export
- */
 
 
 /**
@@ -13945,3 +13912,6 @@ export class ViewFileApi extends BaseAPI {
         return ViewFileApiFp(this.configuration).uploadZip(viewId, columnId, fileMappings, file, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
+
+

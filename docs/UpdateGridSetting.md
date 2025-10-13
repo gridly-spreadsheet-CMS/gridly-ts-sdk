@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { UpdateGridSetting } from './api';
+import { UpdateGridSetting } from '@gridly/client';
 
 const instance: UpdateGridSetting = {
     defaultDateTimeFormat,

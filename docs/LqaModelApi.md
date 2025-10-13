@@ -16,7 +16,7 @@ All URIs are relative to *https://api.gridly.com*
 import {
     LqaModelApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new LqaModelApi(configuration);

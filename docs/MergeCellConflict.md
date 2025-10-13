@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MergeCellConflict } from './api';
+import { MergeCellConflict } from '@gridly/client';
 
 const instance: MergeCellConflict = {
     columnId,

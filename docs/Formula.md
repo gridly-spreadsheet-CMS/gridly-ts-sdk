@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { Formula } from './api';
+import { Formula } from '@gridly/client';
 
 const instance: Formula = {
     formulaText,

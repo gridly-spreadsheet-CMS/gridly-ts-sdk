@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { GridSetting } from './api';
+import { GridSetting } from '@gridly/client';
 
 const instance: GridSetting = {
     defaultSourceLanguageStatus,

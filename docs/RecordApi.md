@@ -25,7 +25,7 @@ import {
     RecordApi,
     Configuration,
     DeleteRecord
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new RecordApi(configuration);
@@ -79,7 +79,7 @@ create
 import {
     RecordApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new RecordApi(configuration);
@@ -133,7 +133,7 @@ downloadRecordHistories
 import {
     RecordApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new RecordApi(configuration);
@@ -188,7 +188,7 @@ import {
     RecordApi,
     Configuration,
     ExportRecordHistory
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new RecordApi(configuration);
@@ -242,7 +242,7 @@ fetch
 import {
     RecordApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new RecordApi(configuration);
@@ -315,7 +315,7 @@ import {
     RecordApi,
     Configuration,
     FetchRecordHistoryRequest
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new RecordApi(configuration);
@@ -372,7 +372,7 @@ update
 import {
     RecordApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new RecordApi(configuration);
@@ -427,7 +427,7 @@ import {
     RecordApi,
     Configuration,
     SetRecord
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new RecordApi(configuration);

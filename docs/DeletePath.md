@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DeletePath } from './api';
+import { DeletePath } from '@gridly/client';
 
 const instance: DeletePath = {
     paths,
