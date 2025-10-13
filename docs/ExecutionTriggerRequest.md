@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExecutionTriggerRequest } from './api';
+import { ExecutionTriggerRequest } from '@gridly/client';
 
 const instance: ExecutionTriggerRequest = {
     _await,

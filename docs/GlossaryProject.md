@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { GlossaryProject } from './api';
+import { GlossaryProject } from '@gridly/client';
 
 const instance: GlossaryProject = {
     projectId,

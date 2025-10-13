@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreateView } from './api';
+import { CreateView } from '@gridly/client';
 
 const instance: CreateView = {
     name,

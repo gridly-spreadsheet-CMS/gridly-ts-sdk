@@ -22,7 +22,7 @@ All URIs are relative to *https://api.gridly.com*
 import {
     GlossaryApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GlossaryApi(configuration);
@@ -73,7 +73,7 @@ import {
     GlossaryApi,
     Configuration,
     CreateGlossary
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GlossaryApi(configuration);
@@ -124,7 +124,7 @@ const { status, data } = await apiInstance.create(
 import {
     GlossaryApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GlossaryApi(configuration);
@@ -183,7 +183,7 @@ const { status, data } = await apiInstance.exportFile(
 import {
     GlossaryApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GlossaryApi(configuration);
@@ -233,7 +233,7 @@ const { status, data } = await apiInstance.get(
 import {
     GlossaryApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GlossaryApi(configuration);
@@ -276,7 +276,7 @@ This endpoint does not have any parameters.
 import {
     GlossaryApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GlossaryApi(configuration);
@@ -333,7 +333,7 @@ import {
     GlossaryApi,
     Configuration,
     UpdateGlossary
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new GlossaryApi(configuration);

@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { LQAModelResponse } from './api';
+import { LQAModelResponse } from '@gridly/client';
 
 const instance: LQAModelResponse = {
     id,

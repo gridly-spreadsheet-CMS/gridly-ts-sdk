@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PathNode } from './api';
+import { PathNode } from '@gridly/client';
 
 const instance: PathNode = {
     name,

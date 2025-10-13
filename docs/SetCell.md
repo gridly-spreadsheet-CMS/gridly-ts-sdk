@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SetCell } from './api';
+import { SetCell } from '@gridly/client';
 
 const instance: SetCell = {
     columnId,

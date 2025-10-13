@@ -21,7 +21,7 @@ All URIs are relative to *https://api.gridly.com*
 import {
     DatabaseApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new DatabaseApi(configuration);
@@ -72,7 +72,7 @@ import {
     DatabaseApi,
     Configuration,
     CreateDatabase
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new DatabaseApi(configuration);
@@ -126,7 +126,7 @@ import {
     DatabaseApi,
     Configuration,
     CreateDatabase
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new DatabaseApi(configuration);
@@ -182,7 +182,7 @@ const { status, data } = await apiInstance.duplicate(
 import {
     DatabaseApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new DatabaseApi(configuration);
@@ -232,7 +232,7 @@ const { status, data } = await apiInstance.get(
 import {
     DatabaseApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new DatabaseApi(configuration);
@@ -295,7 +295,7 @@ import {
     DatabaseApi,
     Configuration,
     UpdateDatabase
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new DatabaseApi(configuration);

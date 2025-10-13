@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { BranchDiffCell } from './api';
+import { BranchDiffCell } from '@gridly/client';
 
 const instance: BranchDiffCell = {
     sourceDependencyStatus,

@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { Cell } from './api';
+import { Cell } from '@gridly/client';
 
 const instance: Cell = {
     columnId,

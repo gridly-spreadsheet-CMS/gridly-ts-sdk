@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { PathSingle } from './api';
+import { PathSingle } from '@gridly/client';
 
 const instance: PathSingle = {
     path,

@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CellHistory } from './api';
+import { CellHistory } from '@gridly/client';
 
 const instance: CellHistory = {
     dependencyStatus,

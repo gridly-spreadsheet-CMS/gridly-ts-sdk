@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { UploadSettingFileRequest } from './api';
+import { UploadSettingFileRequest } from '@gridly/client';
 
 const instance: UploadSettingFileRequest = {
     file,

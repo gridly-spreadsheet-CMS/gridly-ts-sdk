@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SubCategorySeverityResponse } from './api';
+import { SubCategorySeverityResponse } from '@gridly/client';
 
 const instance: SubCategorySeverityResponse = {
     severityId,

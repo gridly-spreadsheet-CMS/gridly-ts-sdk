@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { RecordIdentifierWrapper } from './api';
+import { RecordIdentifierWrapper } from '@gridly/client';
 
 const instance: RecordIdentifierWrapper = {
     id,

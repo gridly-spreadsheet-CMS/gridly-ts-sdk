@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ShareView } from './api';
+import { ShareView } from '@gridly/client';
 
 const instance: ShareView = {
     companyId,

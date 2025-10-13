@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { DeleteDependency } from './api';
+import { DeleteDependency } from '@gridly/client';
 
 const instance: DeleteDependency = {
     ids,

@@ -23,7 +23,7 @@ import {
     ViewDependencyApi,
     Configuration,
     DeleteDependency
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewDependencyApi(configuration);
@@ -78,7 +78,7 @@ import {
     ViewDependencyApi,
     Configuration,
     CreateDependency
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewDependencyApi(configuration);
@@ -132,7 +132,7 @@ deleteById
 import {
     ViewDependencyApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewDependencyApi(configuration);
@@ -186,7 +186,7 @@ get
 import {
     ViewDependencyApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewDependencyApi(configuration);
@@ -240,7 +240,7 @@ list
 import {
     ViewDependencyApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewDependencyApi(configuration);
@@ -292,7 +292,7 @@ import {
     ViewDependencyApi,
     Configuration,
     UpdateDependency
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewDependencyApi(configuration);

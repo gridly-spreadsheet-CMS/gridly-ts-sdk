@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MergeBranchRequest } from './api';
+import { MergeBranchRequest } from '@gridly/client';
 
 const instance: MergeBranchRequest = {
     mergeRecordOptions,

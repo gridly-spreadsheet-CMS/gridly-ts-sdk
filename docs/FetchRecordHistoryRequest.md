@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { FetchRecordHistoryRequest } from './api';
+import { FetchRecordHistoryRequest } from '@gridly/client';
 
 const instance: FetchRecordHistoryRequest = {
     columnIds,

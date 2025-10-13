@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ColumnStatistic } from './api';
+import { ColumnStatistic } from '@gridly/client';
 
 const instance: ColumnStatistic = {
     recordCount,

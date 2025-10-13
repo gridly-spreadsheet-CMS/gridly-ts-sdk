@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ReferencedColumn } from './api';
+import { ReferencedColumn } from '@gridly/client';
 
 const instance: ReferencedColumn = {
     id,

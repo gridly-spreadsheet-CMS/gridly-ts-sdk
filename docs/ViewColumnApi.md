@@ -23,7 +23,7 @@ delete
 import {
     ViewColumnApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewColumnApi(configuration);
@@ -77,7 +77,7 @@ add
 import {
     ViewColumnApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewColumnApi(configuration);
@@ -131,7 +131,7 @@ bulkCreate
 import {
     ViewColumnApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewColumnApi(configuration);
@@ -186,7 +186,7 @@ import {
     ViewColumnApi,
     Configuration,
     CreateColumn
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewColumnApi(configuration);
@@ -240,7 +240,7 @@ get
 import {
     ViewColumnApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewColumnApi(configuration);
@@ -294,7 +294,7 @@ remove
 import {
     ViewColumnApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewColumnApi(configuration);
@@ -349,7 +349,7 @@ import {
     ViewColumnApi,
     Configuration,
     UpdateColumn
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewColumnApi(configuration);

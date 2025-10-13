@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { Group } from './api';
+import { Group } from '@gridly/client';
 
 const instance: Group = {
     id,

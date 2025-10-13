@@ -23,7 +23,7 @@ delete
 import {
     BranchApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -75,7 +75,7 @@ import {
     BranchApi,
     Configuration,
     CreateBranch
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -132,7 +132,7 @@ createDiffCheck
 import {
     BranchApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -186,7 +186,7 @@ get
 import {
     BranchApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -237,7 +237,7 @@ getDiffCheck
 import {
     BranchApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -297,7 +297,7 @@ list
 import {
     BranchApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);
@@ -349,7 +349,7 @@ import {
     BranchApi,
     Configuration,
     MergeBranchRequest
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new BranchApi(configuration);

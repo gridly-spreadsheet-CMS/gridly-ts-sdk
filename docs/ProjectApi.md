@@ -20,7 +20,7 @@ All URIs are relative to *https://api.gridly.com*
 import {
     ProjectApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ProjectApi(configuration);
@@ -71,7 +71,7 @@ import {
     ProjectApi,
     Configuration,
     CreateProject
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ProjectApi(configuration);
@@ -121,7 +121,7 @@ const { status, data } = await apiInstance.create(
 import {
     ProjectApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ProjectApi(configuration);
@@ -171,7 +171,7 @@ const { status, data } = await apiInstance.findOne(
 import {
     ProjectApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ProjectApi(configuration);
@@ -215,7 +215,7 @@ import {
     ProjectApi,
     Configuration,
     UpdateProject
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ProjectApi(configuration);

@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreateTransMem } from './api';
+import { CreateTransMem } from '@gridly/client';
 
 const instance: CreateTransMem = {
     name,

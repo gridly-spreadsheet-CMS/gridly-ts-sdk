@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreateBranch } from './api';
+import { CreateBranch } from '@gridly/client';
 
 const instance: CreateBranch = {
     name,

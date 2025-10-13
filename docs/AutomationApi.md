@@ -22,7 +22,7 @@ import {
     AutomationApi,
     Configuration,
     BulkExecutionTriggerRequest
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new AutomationApi(configuration);
@@ -72,7 +72,7 @@ const { status, data } = await apiInstance.bulkTrigger(
 import {
     AutomationApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new AutomationApi(configuration);
@@ -122,7 +122,7 @@ const { status, data } = await apiInstance.get(
 import {
     AutomationApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new AutomationApi(configuration);
@@ -175,7 +175,7 @@ const { status, data } = await apiInstance.getExecution(
 import {
     AutomationApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new AutomationApi(configuration);
@@ -231,7 +231,7 @@ const { status, data } = await apiInstance.getExecutions(
 import {
     AutomationApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new AutomationApi(configuration);
@@ -282,7 +282,7 @@ import {
     AutomationApi,
     Configuration,
     ExecutionTriggerRequest
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new AutomationApi(configuration);

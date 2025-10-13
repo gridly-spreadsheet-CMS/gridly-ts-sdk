@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreatePath } from './api';
+import { CreatePath } from '@gridly/client';
 
 const instance: CreatePath = {
     parentPath,

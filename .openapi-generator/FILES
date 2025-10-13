@@ -1,5 +1,6 @@
 .gitignore
 .npmignore
+README.md
 api.ts
 base.ts
 common.ts
@@ -125,3 +126,6 @@ docs/ViewFileApi.md
 docs/ViewStatistic.md
 git_push.sh
 index.ts
+package.json
+tsconfig.esm.json
+tsconfig.json

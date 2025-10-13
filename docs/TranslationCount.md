@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { TranslationCount } from './api';
+import { TranslationCount } from '@gridly/client';
 
 const instance: TranslationCount = {
     all,

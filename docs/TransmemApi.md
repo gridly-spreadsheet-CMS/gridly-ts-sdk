@@ -24,7 +24,7 @@ All URIs are relative to *https://api.gridly.com*
 import {
     TransmemApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new TransmemApi(configuration);
@@ -74,7 +74,7 @@ const { status, data } = await apiInstance._delete(
 import {
     TransmemApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new TransmemApi(configuration);
@@ -133,7 +133,7 @@ const { status, data } = await apiInstance._export(
 import {
     TransmemApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new TransmemApi(configuration);
@@ -184,7 +184,7 @@ import {
     TransmemApi,
     Configuration,
     CreateTransMem
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new TransmemApi(configuration);
@@ -235,7 +235,7 @@ const { status, data } = await apiInstance.create(
 import {
     TransmemApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new TransmemApi(configuration);
@@ -285,7 +285,7 @@ const { status, data } = await apiInstance.createWithFile(
 import {
     TransmemApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new TransmemApi(configuration);
@@ -335,7 +335,7 @@ const { status, data } = await apiInstance.get(
 import {
     TransmemApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new TransmemApi(configuration);
@@ -388,7 +388,7 @@ void (empty response body)
 import {
     TransmemApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new TransmemApi(configuration);
@@ -439,7 +439,7 @@ import {
     TransmemApi,
     Configuration,
     UpdateTransMem
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new TransmemApi(configuration);

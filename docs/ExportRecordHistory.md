@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { ExportRecordHistory } from './api';
+import { ExportRecordHistory } from '@gridly/client';
 
 const instance: ExportRecordHistory = {
     columnIds,

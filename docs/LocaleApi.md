@@ -17,7 +17,7 @@ create
 import {
     LocaleApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new LocaleApi(configuration);

@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { BranchDiffRecord } from './api';
+import { BranchDiffRecord } from '@gridly/client';
 
 const instance: BranchDiffRecord = {
     id,

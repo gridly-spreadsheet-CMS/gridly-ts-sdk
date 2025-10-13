@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { NumberFormat } from './api';
+import { NumberFormat } from '@gridly/client';
 
 const instance: NumberFormat = {
     type,

@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { UpdateTransMem } from './api';
+import { UpdateTransMem } from '@gridly/client';
 
 const instance: UpdateTransMem = {
     name,

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { MergeRecordConflict } from './api';
+import { MergeRecordConflict } from '@gridly/client';
 
 const instance: MergeRecordConflict = {
     cells,

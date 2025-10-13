@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SetRecord } from './api';
+import { SetRecord } from '@gridly/client';
 
 const instance: SetRecord = {
     id,

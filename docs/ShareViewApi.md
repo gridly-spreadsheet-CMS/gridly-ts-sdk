@@ -19,7 +19,7 @@ delete
 import {
     ShareViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ShareViewApi(configuration);
@@ -71,7 +71,7 @@ import {
     ShareViewApi,
     Configuration,
     CreateShareView
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ShareViewApi(configuration);
@@ -125,7 +125,7 @@ get
 import {
     ShareViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ShareViewApi(configuration);

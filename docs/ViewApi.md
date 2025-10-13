@@ -24,7 +24,7 @@ delete
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -75,7 +75,7 @@ export
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -142,7 +142,7 @@ import {
     ViewApi,
     Configuration,
     CreateView
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -193,7 +193,7 @@ get
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -259,7 +259,7 @@ getStatistic
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -313,7 +313,7 @@ importView
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -373,7 +373,7 @@ list
 import {
     ViewApi,
     Configuration
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);
@@ -431,7 +431,7 @@ import {
     ViewApi,
     Configuration,
     MergeBranchRequest
-} from './api';
+} from '@gridly/client';
 
 const configuration = new Configuration();
 const apiInstance = new ViewApi(configuration);

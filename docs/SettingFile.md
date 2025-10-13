@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { SettingFile } from './api';
+import { SettingFile } from '@gridly/client';
 
 const instance: SettingFile = {
     category,

@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { Reference } from './api';
+import { Reference } from '@gridly/client';
 
 const instance: Reference = {
     gridId,
