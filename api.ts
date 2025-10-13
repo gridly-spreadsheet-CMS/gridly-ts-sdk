@@ -12391,6 +12391,13 @@ export type ListType = typeof ListType[keyof typeof ListType];
 /**
  * @export
  */
+export const MergeMergeRecordOptions = {
+    Add: 'add',
+    Update: 'update',
+    Delete: 'delete',
+    Override: 'override'
+} as const;
+export type MergeMergeRecordOptions = typeof MergeMergeRecordOptions[keyof typeof MergeMergeRecordOptions];
 
 
 /**
@@ -13945,3 +13952,6 @@ export class ViewFileApi extends BaseAPI {
         return ViewFileApiFp(this.configuration).uploadZip(viewId, columnId, fileMappings, file, options).then((request) => request(this.axios, this.basePath));
     }
 }
+
+
+
