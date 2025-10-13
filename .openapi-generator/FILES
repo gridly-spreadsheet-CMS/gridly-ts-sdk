@@ -73,6 +73,7 @@ docs/LqaModelApi.md
 docs/MergeBranchRequest.md
 docs/MergeCellConflict.md
 docs/MergeRecordConflict.md
+docs/MergeRecordOption.md
 docs/MovePath.md
 docs/NumberFormat.md
 docs/PathApi.md

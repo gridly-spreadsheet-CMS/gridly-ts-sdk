@@ -58,19 +58,19 @@ export interface AddViewColumn {
      * @type {string}
      * @memberof AddViewColumn
      */
-    'type'?: AddViewColumnTypeEnum;
+    'type'?: AddViewColumnType;
     /**
      * 
      * @type {string}
      * @memberof AddViewColumn
      */
-    'languageCode'?: AddViewColumnLanguageCodeEnum;
+    'languageCode'?: AddViewColumnLanguageCode;
     /**
      * 
      * @type {string}
      * @memberof AddViewColumn
      */
-    'localizationType'?: AddViewColumnLocalizationTypeEnum;
+    'localizationType'?: AddViewColumnLocalizationType;
     /**
      * 
      * @type {NumberFormat}
@@ -110,7 +110,7 @@ export interface AddViewColumn {
     'dateTimeFormat'?: DateTimeFormat;
 }
 
-export const AddViewColumnTypeEnum = {
+export const AddViewColumnType = {
     SingleLine: 'singleLine',
     MultipleLines: 'multipleLines',
     RichText: 'richText',
@@ -131,8 +131,8 @@ export const AddViewColumnTypeEnum = {
     User: 'user'
 } as const;
 
-export type AddViewColumnTypeEnum = typeof AddViewColumnTypeEnum[keyof typeof AddViewColumnTypeEnum];
-export const AddViewColumnLanguageCodeEnum = {
+export type AddViewColumnType = typeof AddViewColumnType[keyof typeof AddViewColumnType];
+export const AddViewColumnLanguageCode = {
     EnUs: 'enUS',
     ArSa: 'arSA',
     CaEs: 'caES',
@@ -385,13 +385,13 @@ export const AddViewColumnLanguageCodeEnum = {
     My: 'my'
 } as const;
 
-export type AddViewColumnLanguageCodeEnum = typeof AddViewColumnLanguageCodeEnum[keyof typeof AddViewColumnLanguageCodeEnum];
-export const AddViewColumnLocalizationTypeEnum = {
+export type AddViewColumnLanguageCode = typeof AddViewColumnLanguageCode[keyof typeof AddViewColumnLanguageCode];
+export const AddViewColumnLocalizationType = {
     SourceLanguage: 'sourceLanguage',
     TargetLanguage: 'targetLanguage'
 } as const;
 
-export type AddViewColumnLocalizationTypeEnum = typeof AddViewColumnLocalizationTypeEnum[keyof typeof AddViewColumnLocalizationTypeEnum];
+export type AddViewColumnLocalizationType = typeof AddViewColumnLocalizationType[keyof typeof AddViewColumnLocalizationType];
 
 /**
  * 
@@ -599,22 +599,22 @@ export interface Branch {
      * @type {string}
      * @memberof Branch
      */
-    'recordIdentifierType'?: BranchRecordIdentifierTypeEnum;
+    'recordIdentifierType'?: BranchRecordIdentifierType;
     /**
      * 
      * @type {string}
      * @memberof Branch
      */
-    'status'?: BranchStatusEnum;
+    'status'?: BranchStatus;
 }
 
-export const BranchRecordIdentifierTypeEnum = {
+export const BranchRecordIdentifierType = {
     RecordId: 'recordId',
     PathTagRecordId: 'pathTagRecordId'
 } as const;
 
-export type BranchRecordIdentifierTypeEnum = typeof BranchRecordIdentifierTypeEnum[keyof typeof BranchRecordIdentifierTypeEnum];
-export const BranchStatusEnum = {
+export type BranchRecordIdentifierType = typeof BranchRecordIdentifierType[keyof typeof BranchRecordIdentifierType];
+export const BranchStatus = {
     Deleted: 'deleted',
     Active: 'active',
     Inactive: 'inactive',
@@ -631,7 +631,7 @@ export const BranchStatusEnum = {
     Archived: 'archived'
 } as const;
 
-export type BranchStatusEnum = typeof BranchStatusEnum[keyof typeof BranchStatusEnum];
+export type BranchStatus = typeof BranchStatus[keyof typeof BranchStatus];
 
 /**
  * 
@@ -644,25 +644,25 @@ export interface BranchDiffCell {
      * @type {string}
      * @memberof BranchDiffCell
      */
-    'sourceDependencyStatus'?: BranchDiffCellSourceDependencyStatusEnum;
+    'sourceDependencyStatus'?: BranchDiffCellSourceDependencyStatus;
     /**
      * 
      * @type {string}
      * @memberof BranchDiffCell
      */
-    'destinationDependencyStatus'?: BranchDiffCellDestinationDependencyStatusEnum;
+    'destinationDependencyStatus'?: BranchDiffCellDestinationDependencyStatus;
     /**
      * 
      * @type {string}
      * @memberof BranchDiffCell
      */
-    'sourceSourceStatus'?: BranchDiffCellSourceSourceStatusEnum;
+    'sourceSourceStatus'?: BranchDiffCellSourceSourceStatus;
     /**
      * 
      * @type {string}
      * @memberof BranchDiffCell
      */
-    'destinationSourceStatus'?: BranchDiffCellDestinationSourceStatusEnum;
+    'destinationSourceStatus'?: BranchDiffCellDestinationSourceStatus;
     /**
      * 
      * @type {number}
@@ -680,7 +680,7 @@ export interface BranchDiffCell {
      * @type {string}
      * @memberof BranchDiffCell
      */
-    'status'?: BranchDiffCellStatusEnum;
+    'status'?: BranchDiffCellStatus;
     /**
      * 
      * @type {string}
@@ -701,21 +701,21 @@ export interface BranchDiffCell {
     'destinationValue'?: object;
 }
 
-export const BranchDiffCellSourceDependencyStatusEnum = {
+export const BranchDiffCellSourceDependencyStatus = {
     UpToDate: 'upToDate',
     OutOfDate: 'outOfDate',
     Unset: 'unset'
 } as const;
 
-export type BranchDiffCellSourceDependencyStatusEnum = typeof BranchDiffCellSourceDependencyStatusEnum[keyof typeof BranchDiffCellSourceDependencyStatusEnum];
-export const BranchDiffCellDestinationDependencyStatusEnum = {
+export type BranchDiffCellSourceDependencyStatus = typeof BranchDiffCellSourceDependencyStatus[keyof typeof BranchDiffCellSourceDependencyStatus];
+export const BranchDiffCellDestinationDependencyStatus = {
     UpToDate: 'upToDate',
     OutOfDate: 'outOfDate',
     Unset: 'unset'
 } as const;
 
-export type BranchDiffCellDestinationDependencyStatusEnum = typeof BranchDiffCellDestinationDependencyStatusEnum[keyof typeof BranchDiffCellDestinationDependencyStatusEnum];
-export const BranchDiffCellSourceSourceStatusEnum = {
+export type BranchDiffCellDestinationDependencyStatus = typeof BranchDiffCellDestinationDependencyStatus[keyof typeof BranchDiffCellDestinationDependencyStatus];
+export const BranchDiffCellSourceSourceStatus = {
     Unset: 'unset',
     DoNotTranslate: 'doNotTranslate',
     NotReadyForTranslation: 'notReadyForTranslation',
@@ -724,8 +724,8 @@ export const BranchDiffCellSourceSourceStatusEnum = {
     LockAllLanguages: 'lockAllLanguages'
 } as const;
 
-export type BranchDiffCellSourceSourceStatusEnum = typeof BranchDiffCellSourceSourceStatusEnum[keyof typeof BranchDiffCellSourceSourceStatusEnum];
-export const BranchDiffCellDestinationSourceStatusEnum = {
+export type BranchDiffCellSourceSourceStatus = typeof BranchDiffCellSourceSourceStatus[keyof typeof BranchDiffCellSourceSourceStatus];
+export const BranchDiffCellDestinationSourceStatus = {
     Unset: 'unset',
     DoNotTranslate: 'doNotTranslate',
     NotReadyForTranslation: 'notReadyForTranslation',
@@ -734,8 +734,8 @@ export const BranchDiffCellDestinationSourceStatusEnum = {
     LockAllLanguages: 'lockAllLanguages'
 } as const;
 
-export type BranchDiffCellDestinationSourceStatusEnum = typeof BranchDiffCellDestinationSourceStatusEnum[keyof typeof BranchDiffCellDestinationSourceStatusEnum];
-export const BranchDiffCellStatusEnum = {
+export type BranchDiffCellDestinationSourceStatus = typeof BranchDiffCellDestinationSourceStatus[keyof typeof BranchDiffCellDestinationSourceStatus];
+export const BranchDiffCellStatus = {
     Behind: 'behind',
     Ahead: 'ahead',
     Conflicted: 'conflicted',
@@ -758,7 +758,7 @@ export const BranchDiffCellStatusEnum = {
     TargetChangedSinceExport: 'targetChangedSinceExport'
 } as const;
 
-export type BranchDiffCellStatusEnum = typeof BranchDiffCellStatusEnum[keyof typeof BranchDiffCellStatusEnum];
+export type BranchDiffCellStatus = typeof BranchDiffCellStatus[keyof typeof BranchDiffCellStatus];
 
 /**
  * 
@@ -783,7 +783,7 @@ export interface BranchDiffRecord {
      * @type {string}
      * @memberof BranchDiffRecord
      */
-    'status'?: BranchDiffRecordStatusEnum;
+    'status'?: BranchDiffRecordStatus;
     /**
      * 
      * @type {Array<BranchDiffCell>}
@@ -804,7 +804,7 @@ export interface BranchDiffRecord {
     'lastModifiedTime'?: string;
 }
 
-export const BranchDiffRecordStatusEnum = {
+export const BranchDiffRecordStatus = {
     Added: 'added',
     Updated: 'updated',
     Deleted: 'deleted',
@@ -814,7 +814,7 @@ export const BranchDiffRecordStatusEnum = {
     IdentifierUpdated: 'identifierUpdated'
 } as const;
 
-export type BranchDiffRecordStatusEnum = typeof BranchDiffRecordStatusEnum[keyof typeof BranchDiffRecordStatusEnum];
+export type BranchDiffRecordStatus = typeof BranchDiffRecordStatus[keyof typeof BranchDiffRecordStatus];
 
 /**
  * 
@@ -876,7 +876,7 @@ export interface CDN {
      * @type {string}
      * @memberof CDN
      */
-    'status'?: CDNStatusEnum;
+    'status'?: CDNStatus;
     /**
      * 
      * @type {string}
@@ -894,7 +894,7 @@ export interface CDN {
      * @type {string}
      * @memberof CDN
      */
-    'permission'?: CDNPermissionEnum;
+    'permission'?: CDNPermission;
     /**
      * 
      * @type {string}
@@ -945,19 +945,19 @@ export interface CDN {
     'whiteListIP'?: string;
 }
 
-export const CDNStatusEnum = {
+export const CDNStatus = {
     ReadyToPublish: 'readyToPublish',
     Processing: 'processing',
     Published: 'published'
 } as const;
 
-export type CDNStatusEnum = typeof CDNStatusEnum[keyof typeof CDNStatusEnum];
-export const CDNPermissionEnum = {
+export type CDNStatus = typeof CDNStatus[keyof typeof CDNStatus];
+export const CDNPermission = {
     Public: 'public',
     Private: 'private'
 } as const;
 
-export type CDNPermissionEnum = typeof CDNPermissionEnum[keyof typeof CDNPermissionEnum];
+export type CDNPermission = typeof CDNPermission[keyof typeof CDNPermission];
 
 /**
  * 
@@ -976,7 +976,7 @@ export interface Cell {
      * @type {string}
      * @memberof Cell
      */
-    'dependencyStatus'?: CellDependencyStatusEnum;
+    'dependencyStatus'?: CellDependencyStatus;
     /**
      * 
      * @type {number}
@@ -1012,7 +1012,7 @@ export interface Cell {
      * @type {string}
      * @memberof Cell
      */
-    'sourceStatus'?: CellSourceStatusEnum;
+    'sourceStatus'?: CellSourceStatus;
     /**
      * 
      * @type {boolean}
@@ -1021,20 +1021,20 @@ export interface Cell {
     'tm'?: boolean;
     /**
      * 
-     * @type {any}
+     * @type {object}
      * @memberof Cell
      */
-    'value'?: any;
+    'value'?: object;
 }
 
-export const CellDependencyStatusEnum = {
+export const CellDependencyStatus = {
     UpToDate: 'upToDate',
     OutOfDate: 'outOfDate',
     Unset: 'unset'
 } as const;
 
-export type CellDependencyStatusEnum = typeof CellDependencyStatusEnum[keyof typeof CellDependencyStatusEnum];
-export const CellSourceStatusEnum = {
+export type CellDependencyStatus = typeof CellDependencyStatus[keyof typeof CellDependencyStatus];
+export const CellSourceStatus = {
     Unset: 'unset',
     DoNotTranslate: 'doNotTranslate',
     NotReadyForTranslation: 'notReadyForTranslation',
@@ -1043,7 +1043,7 @@ export const CellSourceStatusEnum = {
     LockAllLanguages: 'lockAllLanguages'
 } as const;
 
-export type CellSourceStatusEnum = typeof CellSourceStatusEnum[keyof typeof CellSourceStatusEnum];
+export type CellSourceStatus = typeof CellSourceStatus[keyof typeof CellSourceStatus];
 
 /**
  * 
@@ -1056,13 +1056,13 @@ export interface CellHistory {
      * @type {string}
      * @memberof CellHistory
      */
-    'dependencyStatus'?: CellHistoryDependencyStatusEnum;
+    'dependencyStatus'?: CellHistoryDependencyStatus;
     /**
      * 
      * @type {string}
      * @memberof CellHistory
      */
-    'sourceStatus'?: CellHistorySourceStatusEnum;
+    'sourceStatus'?: CellHistorySourceStatus;
     /**
      * 
      * @type {string}
@@ -1077,14 +1077,14 @@ export interface CellHistory {
     'value'?: object;
 }
 
-export const CellHistoryDependencyStatusEnum = {
+export const CellHistoryDependencyStatus = {
     UpToDate: 'upToDate',
     OutOfDate: 'outOfDate',
     Unset: 'unset'
 } as const;
 
-export type CellHistoryDependencyStatusEnum = typeof CellHistoryDependencyStatusEnum[keyof typeof CellHistoryDependencyStatusEnum];
-export const CellHistorySourceStatusEnum = {
+export type CellHistoryDependencyStatus = typeof CellHistoryDependencyStatus[keyof typeof CellHistoryDependencyStatus];
+export const CellHistorySourceStatus = {
     Unset: 'unset',
     DoNotTranslate: 'doNotTranslate',
     NotReadyForTranslation: 'notReadyForTranslation',
@@ -1093,7 +1093,7 @@ export const CellHistorySourceStatusEnum = {
     LockAllLanguages: 'lockAllLanguages'
 } as const;
 
-export type CellHistorySourceStatusEnum = typeof CellHistorySourceStatusEnum[keyof typeof CellHistorySourceStatusEnum];
+export type CellHistorySourceStatus = typeof CellHistorySourceStatus[keyof typeof CellHistorySourceStatus];
 
 /**
  * 
@@ -1124,27 +1124,27 @@ export interface ColumnReference {
      * @type {string}
      * @memberof ColumnReference
      */
-    'type'?: ColumnReferenceTypeEnum;
+    'type'?: ColumnReferenceType;
     /**
      * 
      * @type {string}
      * @memberof ColumnReference
      */
-    'selectionType'?: ColumnReferenceSelectionTypeEnum;
+    'selectionType'?: ColumnReferenceSelectionType;
 }
 
-export const ColumnReferenceTypeEnum = {
+export const ColumnReferenceType = {
     Row: 'row',
     Cell: 'cell'
 } as const;
 
-export type ColumnReferenceTypeEnum = typeof ColumnReferenceTypeEnum[keyof typeof ColumnReferenceTypeEnum];
-export const ColumnReferenceSelectionTypeEnum = {
+export type ColumnReferenceType = typeof ColumnReferenceType[keyof typeof ColumnReferenceType];
+export const ColumnReferenceSelectionType = {
     Single: 'single',
     Multiple: 'multiple'
 } as const;
 
-export type ColumnReferenceSelectionTypeEnum = typeof ColumnReferenceSelectionTypeEnum[keyof typeof ColumnReferenceSelectionTypeEnum];
+export type ColumnReferenceSelectionType = typeof ColumnReferenceSelectionType[keyof typeof ColumnReferenceSelectionType];
 
 /**
  * 
@@ -1237,7 +1237,7 @@ export interface CreateColumn {
      * @type {string}
      * @memberof CreateColumn
      */
-    'type': CreateColumnTypeEnum;
+    'type': CreateColumnType;
     /**
      * 
      * @type {boolean}
@@ -1249,13 +1249,13 @@ export interface CreateColumn {
      * @type {string}
      * @memberof CreateColumn
      */
-    'languageCode'?: CreateColumnLanguageCodeEnum;
+    'languageCode'?: CreateColumnLanguageCode;
     /**
      * 
      * @type {string}
      * @memberof CreateColumn
      */
-    'localizationType'?: CreateColumnLocalizationTypeEnum;
+    'localizationType'?: CreateColumnLocalizationType;
     /**
      * 
      * @type {NumberFormat}
@@ -1301,7 +1301,7 @@ export interface CreateColumn {
     'lengthLimitSetting'?: LengthLimitSetting;
 }
 
-export const CreateColumnTypeEnum = {
+export const CreateColumnType = {
     SingleLine: 'singleLine',
     MultipleLines: 'multipleLines',
     RichText: 'richText',
@@ -1322,8 +1322,8 @@ export const CreateColumnTypeEnum = {
     User: 'user'
 } as const;
 
-export type CreateColumnTypeEnum = typeof CreateColumnTypeEnum[keyof typeof CreateColumnTypeEnum];
-export const CreateColumnLanguageCodeEnum = {
+export type CreateColumnType = typeof CreateColumnType[keyof typeof CreateColumnType];
+export const CreateColumnLanguageCode = {
     EnUs: 'enUS',
     ArSa: 'arSA',
     CaEs: 'caES',
@@ -1576,13 +1576,13 @@ export const CreateColumnLanguageCodeEnum = {
     My: 'my'
 } as const;
 
-export type CreateColumnLanguageCodeEnum = typeof CreateColumnLanguageCodeEnum[keyof typeof CreateColumnLanguageCodeEnum];
-export const CreateColumnLocalizationTypeEnum = {
+export type CreateColumnLanguageCode = typeof CreateColumnLanguageCode[keyof typeof CreateColumnLanguageCode];
+export const CreateColumnLocalizationType = {
     SourceLanguage: 'sourceLanguage',
     TargetLanguage: 'targetLanguage'
 } as const;
 
-export type CreateColumnLocalizationTypeEnum = typeof CreateColumnLocalizationTypeEnum[keyof typeof CreateColumnLocalizationTypeEnum];
+export type CreateColumnLocalizationType = typeof CreateColumnLocalizationType[keyof typeof CreateColumnLocalizationType];
 
 /**
  * body
@@ -1719,7 +1719,7 @@ export interface CreateGrid {
      * @type {string}
      * @memberof CreateGrid
      */
-    'recordIdentifierType': CreateGridRecordIdentifierTypeEnum;
+    'recordIdentifierType': CreateGridRecordIdentifierType;
     /**
      * 
      * @type {Array<CreateColumn>}
@@ -1728,12 +1728,12 @@ export interface CreateGrid {
     'columns'?: Array<CreateColumn>;
 }
 
-export const CreateGridRecordIdentifierTypeEnum = {
+export const CreateGridRecordIdentifierType = {
     RecordId: 'recordId',
     PathTagRecordId: 'pathTagRecordId'
 } as const;
 
-export type CreateGridRecordIdentifierTypeEnum = typeof CreateGridRecordIdentifierTypeEnum[keyof typeof CreateGridRecordIdentifierTypeEnum];
+export type CreateGridRecordIdentifierType = typeof CreateGridRecordIdentifierType[keyof typeof CreateGridRecordIdentifierType];
 
 /**
  * 
@@ -1777,16 +1777,16 @@ export interface CreateProject {
      * @type {string}
      * @memberof CreateProject
      */
-    'type'?: CreateProjectTypeEnum;
+    'type'?: CreateProjectType;
 }
 
-export const CreateProjectTypeEnum = {
+export const CreateProjectType = {
     Default: 'DEFAULT',
     Internal: 'INTERNAL',
     Tms: 'TMS'
 } as const;
 
-export type CreateProjectTypeEnum = typeof CreateProjectTypeEnum[keyof typeof CreateProjectTypeEnum];
+export type CreateProjectType = typeof CreateProjectType[keyof typeof CreateProjectType];
 
 /**
  * 
@@ -2087,7 +2087,7 @@ export interface ExecutionResponse {
      * @type {string}
      * @memberof ExecutionResponse
      */
-    'status'?: ExecutionResponseStatusEnum;
+    'status'?: ExecutionResponseStatus;
     /**
      * 
      * @type {string}
@@ -2096,14 +2096,14 @@ export interface ExecutionResponse {
     'startedTime'?: string;
 }
 
-export const ExecutionResponseStatusEnum = {
+export const ExecutionResponseStatus = {
     Started: 'STARTED',
     Running: 'RUNNING',
     Failed: 'FAILED',
     Success: 'SUCCESS'
 } as const;
 
-export type ExecutionResponseStatusEnum = typeof ExecutionResponseStatusEnum[keyof typeof ExecutionResponseStatusEnum];
+export type ExecutionResponseStatus = typeof ExecutionResponseStatus[keyof typeof ExecutionResponseStatus];
 
 /**
  * 
@@ -2178,13 +2178,13 @@ export interface ExportRecordHistory {
      * @type {string}
      * @memberof ExportRecordHistory
      */
-    'format'?: ExportRecordHistoryFormatEnum;
+    'format'?: ExportRecordHistoryFormat;
     /**
      * 
      * @type {string}
      * @memberof ExportRecordHistory
      */
-    'mode'?: ExportRecordHistoryModeEnum;
+    'mode'?: ExportRecordHistoryMode;
     /**
      * 
      * @type {Array<string>}
@@ -2193,18 +2193,18 @@ export interface ExportRecordHistory {
     'lastModifiedByUsers'?: Array<string>;
 }
 
-export const ExportRecordHistoryFormatEnum = {
+export const ExportRecordHistoryFormat = {
     Csv: 'csv',
     Xlsx: 'xlsx'
 } as const;
 
-export type ExportRecordHistoryFormatEnum = typeof ExportRecordHistoryFormatEnum[keyof typeof ExportRecordHistoryFormatEnum];
-export const ExportRecordHistoryModeEnum = {
+export type ExportRecordHistoryFormat = typeof ExportRecordHistoryFormat[keyof typeof ExportRecordHistoryFormat];
+export const ExportRecordHistoryMode = {
     Standard: 'standard',
     Enhanced: 'enhanced'
 } as const;
 
-export type ExportRecordHistoryModeEnum = typeof ExportRecordHistoryModeEnum[keyof typeof ExportRecordHistoryModeEnum];
+export type ExportRecordHistoryMode = typeof ExportRecordHistoryMode[keyof typeof ExportRecordHistoryMode];
 
 /**
  * 
@@ -2395,7 +2395,7 @@ export interface FilterField {
      * @type {string}
      * @memberof FilterField
      */
-    'operator': FilterFieldOperatorEnum;
+    'operator': FilterFieldOperator;
     /**
      * 
      * @type {boolean}
@@ -2407,7 +2407,7 @@ export interface FilterField {
      * @type {string}
      * @memberof FilterField
      */
-    'subField'?: FilterFieldSubFieldEnum;
+    'subField'?: FilterFieldSubField;
     /**
      * 
      * @type {Array<object>}
@@ -2416,7 +2416,7 @@ export interface FilterField {
     'values'?: Array<object>;
 }
 
-export const FilterFieldOperatorEnum = {
+export const FilterFieldOperator = {
     IsNull: 'isNull',
     IsNotNull: 'isNotNull',
     IsEmpty: 'isEmpty',
@@ -2450,8 +2450,8 @@ export const FilterFieldOperatorEnum = {
     IsAi: 'isAI'
 } as const;
 
-export type FilterFieldOperatorEnum = typeof FilterFieldOperatorEnum[keyof typeof FilterFieldOperatorEnum];
-export const FilterFieldSubFieldEnum = {
+export type FilterFieldOperator = typeof FilterFieldOperator[keyof typeof FilterFieldOperator];
+export const FilterFieldSubField = {
     DependencyStatus: '_dependencyStatus',
     SourceStatus: '_sourceStatus',
     TargetStatus: '_targetStatus',
@@ -2484,7 +2484,7 @@ export const FilterFieldSubFieldEnum = {
     HasTag: '_hasTag'
 } as const;
 
-export type FilterFieldSubFieldEnum = typeof FilterFieldSubFieldEnum[keyof typeof FilterFieldSubFieldEnum];
+export type FilterFieldSubField = typeof FilterFieldSubField[keyof typeof FilterFieldSubField];
 
 /**
  * 
@@ -2509,10 +2509,10 @@ export interface Formula {
      * @type {string}
      * @memberof Formula
      */
-    'detectResultValueType'?: FormulaDetectResultValueTypeEnum;
+    'detectResultValueType'?: FormulaDetectResultValueType;
 }
 
-export const FormulaDetectResultValueTypeEnum = {
+export const FormulaDetectResultValueType = {
     List: 'list',
     String: 'string',
     Decimal: 'decimal',
@@ -2521,7 +2521,7 @@ export const FormulaDetectResultValueTypeEnum = {
     Na: 'na'
 } as const;
 
-export type FormulaDetectResultValueTypeEnum = typeof FormulaDetectResultValueTypeEnum[keyof typeof FormulaDetectResultValueTypeEnum];
+export type FormulaDetectResultValueType = typeof FormulaDetectResultValueType[keyof typeof FormulaDetectResultValueType];
 
 /**
  * 
@@ -2627,22 +2627,22 @@ export interface Grid {
      * @type {string}
      * @memberof Grid
      */
-    'recordIdentifierType'?: GridRecordIdentifierTypeEnum;
+    'recordIdentifierType'?: GridRecordIdentifierType;
     /**
      * 
      * @type {string}
      * @memberof Grid
      */
-    'status'?: GridStatusEnum;
+    'status'?: GridStatus;
 }
 
-export const GridRecordIdentifierTypeEnum = {
+export const GridRecordIdentifierType = {
     RecordId: 'recordId',
     PathTagRecordId: 'pathTagRecordId'
 } as const;
 
-export type GridRecordIdentifierTypeEnum = typeof GridRecordIdentifierTypeEnum[keyof typeof GridRecordIdentifierTypeEnum];
-export const GridStatusEnum = {
+export type GridRecordIdentifierType = typeof GridRecordIdentifierType[keyof typeof GridRecordIdentifierType];
+export const GridStatus = {
     Deleted: 'deleted',
     Active: 'active',
     Inactive: 'inactive',
@@ -2659,7 +2659,7 @@ export const GridStatusEnum = {
     Archived: 'archived'
 } as const;
 
-export type GridStatusEnum = typeof GridStatusEnum[keyof typeof GridStatusEnum];
+export type GridStatus = typeof GridStatus[keyof typeof GridStatus];
 
 /**
  * 
@@ -2672,7 +2672,7 @@ export interface GridSetting {
      * @type {string}
      * @memberof GridSetting
      */
-    'defaultSourceLanguageStatus'?: GridSettingDefaultSourceLanguageStatusEnum;
+    'defaultSourceLanguageStatus'?: GridSettingDefaultSourceLanguageStatus;
     /**
      * 
      * @type {boolean}
@@ -2717,7 +2717,7 @@ export interface GridSetting {
     'lastModifiedBy'?: string;
 }
 
-export const GridSettingDefaultSourceLanguageStatusEnum = {
+export const GridSettingDefaultSourceLanguageStatus = {
     Unset: 'unset',
     DoNotTranslate: 'doNotTranslate',
     NotReadyForTranslation: 'notReadyForTranslation',
@@ -2726,7 +2726,7 @@ export const GridSettingDefaultSourceLanguageStatusEnum = {
     LockAllLanguages: 'lockAllLanguages'
 } as const;
 
-export type GridSettingDefaultSourceLanguageStatusEnum = typeof GridSettingDefaultSourceLanguageStatusEnum[keyof typeof GridSettingDefaultSourceLanguageStatusEnum];
+export type GridSettingDefaultSourceLanguageStatus = typeof GridSettingDefaultSourceLanguageStatus[keyof typeof GridSettingDefaultSourceLanguageStatus];
 
 /**
  * 
@@ -2769,13 +2769,13 @@ export interface Group {
      * @type {string}
      * @memberof Group
      */
-    'type'?: GroupTypeEnum;
+    'type'?: GroupType;
     /**
      * 
      * @type {string}
      * @memberof Group
      */
-    'shareType'?: GroupShareTypeEnum;
+    'shareType'?: GroupShareType;
     /**
      * 
      * @type {string}
@@ -2802,13 +2802,13 @@ export interface Group {
     'isSystemGroup'?: boolean;
 }
 
-export const GroupTypeEnum = {
+export const GroupType = {
     Normal: 'NORMAL',
     Admin: 'ADMIN'
 } as const;
 
-export type GroupTypeEnum = typeof GroupTypeEnum[keyof typeof GroupTypeEnum];
-export const GroupShareTypeEnum = {
+export type GroupType = typeof GroupType[keyof typeof GroupType];
+export const GroupShareType = {
     None: 'none',
     Full: 'full',
     Project: 'project',
@@ -2817,7 +2817,7 @@ export const GroupShareTypeEnum = {
     View: 'view'
 } as const;
 
-export type GroupShareTypeEnum = typeof GroupShareTypeEnum[keyof typeof GroupShareTypeEnum];
+export type GroupShareType = typeof GroupShareType[keyof typeof GroupShareType];
 
 /**
  * 
@@ -3010,7 +3010,7 @@ export interface LengthLimitSetting {
      * @type {string}
      * @memberof LengthLimitSetting
      */
-    'unit': LengthLimitSettingUnitEnum;
+    'unit': LengthLimitSettingUnit;
     /**
      * 
      * @type {boolean}
@@ -3019,12 +3019,12 @@ export interface LengthLimitSetting {
     'useSourceTextLength'?: boolean;
 }
 
-export const LengthLimitSettingUnitEnum = {
+export const LengthLimitSettingUnit = {
     Percent: 'percent',
     Number: 'number'
 } as const;
 
-export type LengthLimitSettingUnitEnum = typeof LengthLimitSettingUnitEnum[keyof typeof LengthLimitSettingUnitEnum];
+export type LengthLimitSettingUnit = typeof LengthLimitSettingUnit[keyof typeof LengthLimitSettingUnit];
 
 /**
  * 
@@ -3037,7 +3037,7 @@ export interface MergeBranchRequest {
      * @type {Array<string>}
      * @memberof MergeBranchRequest
      */
-    'mergeRecordOptions'?: Array<MergeBranchRequestMergeRecordOptionsEnum>;
+    'mergeRecordOptions'?: Array<MergeBranchRequestMergeRecordOptions>;
     /**
      * 
      * @type {Array<MergeRecordConflict>}
@@ -3064,14 +3064,14 @@ export interface MergeBranchRequest {
     'query'?: Array<FilterField>;
 }
 
-export const MergeBranchRequestMergeRecordOptionsEnum = {
+export const MergeBranchRequestMergeRecordOptions = {
     Add: 'add',
     Update: 'update',
     Delete: 'delete',
     Override: 'override'
 } as const;
 
-export type MergeBranchRequestMergeRecordOptionsEnum = typeof MergeBranchRequestMergeRecordOptionsEnum[keyof typeof MergeBranchRequestMergeRecordOptionsEnum];
+export type MergeBranchRequestMergeRecordOptions = typeof MergeBranchRequestMergeRecordOptions[keyof typeof MergeBranchRequestMergeRecordOptions];
 
 /**
  * 
@@ -3090,10 +3090,10 @@ export interface MergeCellConflict {
      * @type {string}
      * @memberof MergeCellConflict
      */
-    'option': MergeCellConflictOptionEnum;
+    'option': MergeCellConflictOption;
 }
 
-export const MergeCellConflictOptionEnum = {
+export const MergeCellConflictOption = {
     Child: 'child',
     Parent: 'parent',
     Override: 'override',
@@ -3105,7 +3105,7 @@ export const MergeCellConflictOptionEnum = {
     Destination: 'destination'
 } as const;
 
-export type MergeCellConflictOptionEnum = typeof MergeCellConflictOptionEnum[keyof typeof MergeCellConflictOptionEnum];
+export type MergeCellConflictOption = typeof MergeCellConflictOption[keyof typeof MergeCellConflictOption];
 
 /**
  * 
@@ -3132,6 +3132,22 @@ export interface MergeRecordConflict {
      */
     'recordId'?: string;
 }
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const MergeRecordOption = {
+    add: 'add',
+    update: 'update',
+    delete: 'delete',
+    override: 'override'
+} as const;
+
+export type MergeRecordOption = typeof MergeRecordOption[keyof typeof MergeRecordOption];
+
+
 /**
  * 
  * @export
@@ -3180,7 +3196,7 @@ export interface NumberFormat {
      * @type {string}
      * @memberof NumberFormat
      */
-    'type'?: NumberFormatTypeEnum;
+    'type'?: NumberFormatType;
     /**
      * 
      * @type {number}
@@ -3201,12 +3217,12 @@ export interface NumberFormat {
     'use1000Separator'?: boolean;
 }
 
-export const NumberFormatTypeEnum = {
+export const NumberFormatType = {
     Decimal: 'decimal',
     Integer: 'integer'
 } as const;
 
-export type NumberFormatTypeEnum = typeof NumberFormatTypeEnum[keyof typeof NumberFormatTypeEnum];
+export type NumberFormatType = typeof NumberFormatType[keyof typeof NumberFormatType];
 
 /**
  * 
@@ -3288,16 +3304,16 @@ export interface Project {
      * @type {string}
      * @memberof Project
      */
-    'type'?: ProjectTypeEnum;
+    'type'?: ProjectType;
 }
 
-export const ProjectTypeEnum = {
+export const ProjectType = {
     Default: 'DEFAULT',
     Internal: 'INTERNAL',
     Tms: 'TMS'
 } as const;
 
-export type ProjectTypeEnum = typeof ProjectTypeEnum[keyof typeof ProjectTypeEnum];
+export type ProjectType = typeof ProjectType[keyof typeof ProjectType];
 
 /**
  * 
@@ -3334,7 +3350,7 @@ export interface ProjectDetail {
      * @type {string}
      * @memberof ProjectDetail
      */
-    'type'?: ProjectDetailTypeEnum;
+    'type'?: ProjectDetailType;
     /**
      * 
      * @type {Array<Database>}
@@ -3349,13 +3365,13 @@ export interface ProjectDetail {
     'groups'?: Array<Group>;
 }
 
-export const ProjectDetailTypeEnum = {
+export const ProjectDetailType = {
     Default: 'DEFAULT',
     Internal: 'INTERNAL',
     Tms: 'TMS'
 } as const;
 
-export type ProjectDetailTypeEnum = typeof ProjectDetailTypeEnum[keyof typeof ProjectDetailTypeEnum];
+export type ProjectDetailType = typeof ProjectDetailType[keyof typeof ProjectDetailType];
 
 /**
  * 
@@ -3473,27 +3489,27 @@ export interface Reference {
      * @type {string}
      * @memberof Reference
      */
-    'type'?: ReferenceTypeEnum;
+    'type'?: ReferenceType;
     /**
      * 
      * @type {string}
      * @memberof Reference
      */
-    'selectionType'?: ReferenceSelectionTypeEnum;
+    'selectionType'?: ReferenceSelectionType;
 }
 
-export const ReferenceTypeEnum = {
+export const ReferenceType = {
     Row: 'row',
     Cell: 'cell'
 } as const;
 
-export type ReferenceTypeEnum = typeof ReferenceTypeEnum[keyof typeof ReferenceTypeEnum];
-export const ReferenceSelectionTypeEnum = {
+export type ReferenceType = typeof ReferenceType[keyof typeof ReferenceType];
+export const ReferenceSelectionType = {
     Single: 'single',
     Multiple: 'multiple'
 } as const;
 
-export type ReferenceSelectionTypeEnum = typeof ReferenceSelectionTypeEnum[keyof typeof ReferenceSelectionTypeEnum];
+export type ReferenceSelectionType = typeof ReferenceSelectionType[keyof typeof ReferenceSelectionType];
 
 /**
  * 
@@ -3588,7 +3604,7 @@ export interface SetCell {
      * @type {string}
      * @memberof SetCell
      */
-    'dependencyStatus'?: SetCellDependencyStatusEnum;
+    'dependencyStatus'?: SetCellDependencyStatus;
     /**
      * 
      * @type {number}
@@ -3606,23 +3622,23 @@ export interface SetCell {
      * @type {string}
      * @memberof SetCell
      */
-    'sourceStatus'?: SetCellSourceStatusEnum;
+    'sourceStatus'?: SetCellSourceStatus;
     /**
      * 
-     * @type {any}
+     * @type {object}
      * @memberof SetCell
      */
-    'value'?: any;
+    'value'?: object;
 }
 
-export const SetCellDependencyStatusEnum = {
+export const SetCellDependencyStatus = {
     UpToDate: 'upToDate',
     OutOfDate: 'outOfDate',
     Unset: 'unset'
 } as const;
 
-export type SetCellDependencyStatusEnum = typeof SetCellDependencyStatusEnum[keyof typeof SetCellDependencyStatusEnum];
-export const SetCellSourceStatusEnum = {
+export type SetCellDependencyStatus = typeof SetCellDependencyStatus[keyof typeof SetCellDependencyStatus];
+export const SetCellSourceStatus = {
     Unset: 'unset',
     DoNotTranslate: 'doNotTranslate',
     NotReadyForTranslation: 'notReadyForTranslation',
@@ -3631,7 +3647,7 @@ export const SetCellSourceStatusEnum = {
     LockAllLanguages: 'lockAllLanguages'
 } as const;
 
-export type SetCellSourceStatusEnum = typeof SetCellSourceStatusEnum[keyof typeof SetCellSourceStatusEnum];
+export type SetCellSourceStatus = typeof SetCellSourceStatus[keyof typeof SetCellSourceStatus];
 
 /**
  * 
@@ -3774,10 +3790,10 @@ export interface Task {
      * @type {string}
      * @memberof Task
      */
-    'status'?: TaskStatusEnum;
+    'status'?: TaskStatus;
 }
 
-export const TaskStatusEnum = {
+export const TaskStatus = {
     Failed: 'failed',
     Successful: 'successful',
     Running: 'running',
@@ -3785,7 +3801,7 @@ export const TaskStatusEnum = {
     Cancel: 'cancel'
 } as const;
 
-export type TaskStatusEnum = typeof TaskStatusEnum[keyof typeof TaskStatusEnum];
+export type TaskStatus = typeof TaskStatus[keyof typeof TaskStatus];
 
 /**
  * 
@@ -3944,19 +3960,19 @@ export interface UpdateColumn {
      * @type {string}
      * @memberof UpdateColumn
      */
-    'type'?: UpdateColumnTypeEnum;
+    'type'?: UpdateColumnType;
     /**
      * 
      * @type {string}
      * @memberof UpdateColumn
      */
-    'languageCode'?: UpdateColumnLanguageCodeEnum;
+    'languageCode'?: UpdateColumnLanguageCode;
     /**
      * 
      * @type {string}
      * @memberof UpdateColumn
      */
-    'localizationType'?: UpdateColumnLocalizationTypeEnum;
+    'localizationType'?: UpdateColumnLocalizationType;
     /**
      * Please use selection
      * @type {Array<string>}
@@ -4020,7 +4036,7 @@ export interface UpdateColumn {
     'newId'?: string;
 }
 
-export const UpdateColumnTypeEnum = {
+export const UpdateColumnType = {
     SingleLine: 'singleLine',
     MultipleLines: 'multipleLines',
     RichText: 'richText',
@@ -4041,8 +4057,8 @@ export const UpdateColumnTypeEnum = {
     User: 'user'
 } as const;
 
-export type UpdateColumnTypeEnum = typeof UpdateColumnTypeEnum[keyof typeof UpdateColumnTypeEnum];
-export const UpdateColumnLanguageCodeEnum = {
+export type UpdateColumnType = typeof UpdateColumnType[keyof typeof UpdateColumnType];
+export const UpdateColumnLanguageCode = {
     EnUs: 'enUS',
     ArSa: 'arSA',
     CaEs: 'caES',
@@ -4295,13 +4311,13 @@ export const UpdateColumnLanguageCodeEnum = {
     My: 'my'
 } as const;
 
-export type UpdateColumnLanguageCodeEnum = typeof UpdateColumnLanguageCodeEnum[keyof typeof UpdateColumnLanguageCodeEnum];
-export const UpdateColumnLocalizationTypeEnum = {
+export type UpdateColumnLanguageCode = typeof UpdateColumnLanguageCode[keyof typeof UpdateColumnLanguageCode];
+export const UpdateColumnLocalizationType = {
     SourceLanguage: 'sourceLanguage',
     TargetLanguage: 'targetLanguage'
 } as const;
 
-export type UpdateColumnLocalizationTypeEnum = typeof UpdateColumnLocalizationTypeEnum[keyof typeof UpdateColumnLocalizationTypeEnum];
+export type UpdateColumnLocalizationType = typeof UpdateColumnLocalizationType[keyof typeof UpdateColumnLocalizationType];
 
 /**
  * 
@@ -4420,7 +4436,7 @@ export interface UpdateGridSetting {
      * @type {string}
      * @memberof UpdateGridSetting
      */
-    'defaultSourceLanguageStatus'?: UpdateGridSettingDefaultSourceLanguageStatusEnum;
+    'defaultSourceLanguageStatus'?: UpdateGridSettingDefaultSourceLanguageStatus;
     /**
      * 
      * @type {boolean}
@@ -4435,7 +4451,7 @@ export interface UpdateGridSetting {
     'metadata'?: { [key: string]: string; };
 }
 
-export const UpdateGridSettingDefaultSourceLanguageStatusEnum = {
+export const UpdateGridSettingDefaultSourceLanguageStatus = {
     Unset: 'unset',
     DoNotTranslate: 'doNotTranslate',
     NotReadyForTranslation: 'notReadyForTranslation',
@@ -4444,7 +4460,7 @@ export const UpdateGridSettingDefaultSourceLanguageStatusEnum = {
     LockAllLanguages: 'lockAllLanguages'
 } as const;
 
-export type UpdateGridSettingDefaultSourceLanguageStatusEnum = typeof UpdateGridSettingDefaultSourceLanguageStatusEnum[keyof typeof UpdateGridSettingDefaultSourceLanguageStatusEnum];
+export type UpdateGridSettingDefaultSourceLanguageStatus = typeof UpdateGridSettingDefaultSourceLanguageStatus[keyof typeof UpdateGridSettingDefaultSourceLanguageStatus];
 
 /**
  * 
@@ -4632,7 +4648,7 @@ export interface View {
      * @type {string}
      * @memberof View
      */
-    'gridStatus'?: ViewGridStatusEnum;
+    'gridStatus'?: ViewGridStatus;
     /**
      * 
      * @type {string}
@@ -4647,7 +4663,7 @@ export interface View {
     'records'?: Array<Record>;
 }
 
-export const ViewGridStatusEnum = {
+export const ViewGridStatus = {
     Deleted: 'deleted',
     Active: 'active',
     Inactive: 'inactive',
@@ -4664,7 +4680,7 @@ export const ViewGridStatusEnum = {
     Archived: 'archived'
 } as const;
 
-export type ViewGridStatusEnum = typeof ViewGridStatusEnum[keyof typeof ViewGridStatusEnum];
+export type ViewGridStatus = typeof ViewGridStatus[keyof typeof ViewGridStatus];
 
 /**
  * 
@@ -4743,7 +4759,7 @@ export interface ViewColumn {
      * @type {string}
      * @memberof ViewColumn
      */
-    'localizationType'?: ViewColumnLocalizationTypeEnum;
+    'localizationType'?: ViewColumnLocalizationType;
     /**
      * 
      * @type {string}
@@ -4779,16 +4795,16 @@ export interface ViewColumn {
      * @type {string}
      * @memberof ViewColumn
      */
-    'type'?: ViewColumnTypeEnum;
+    'type'?: ViewColumnType;
 }
 
-export const ViewColumnLocalizationTypeEnum = {
+export const ViewColumnLocalizationType = {
     SourceLanguage: 'sourceLanguage',
     TargetLanguage: 'targetLanguage'
 } as const;
 
-export type ViewColumnLocalizationTypeEnum = typeof ViewColumnLocalizationTypeEnum[keyof typeof ViewColumnLocalizationTypeEnum];
-export const ViewColumnTypeEnum = {
+export type ViewColumnLocalizationType = typeof ViewColumnLocalizationType[keyof typeof ViewColumnLocalizationType];
+export const ViewColumnType = {
     SingleLine: 'singleLine',
     MultipleLines: 'multipleLines',
     RichText: 'richText',
@@ -4809,7 +4825,7 @@ export const ViewColumnTypeEnum = {
     User: 'user'
 } as const;
 
-export type ViewColumnTypeEnum = typeof ViewColumnTypeEnum[keyof typeof ViewColumnTypeEnum];
+export type ViewColumnType = typeof ViewColumnType[keyof typeof ViewColumnType];
 
 /**
  * 
@@ -5495,13 +5511,13 @@ export const BranchApiAxiosParamCreator = function (configuration?: Configuratio
          * getDiffCheck
          * @summary getDiffCheck
          * @param {string} taskId taskId
-         * @param {Array<GetDiffCheckMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<GetDiffCheckMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
          * @param {string | null} [query] query
          * @param {string | null} [page] page
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getDiffCheck: async (taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptionsEnum>, query?: string | null, page?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        getDiffCheck: async (taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptions>, query?: string | null, page?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'taskId' is not null or undefined
             assertParamExists('getDiffCheck', 'taskId', taskId)
             const localVarPath = `/v1/branches/diffcheck/{taskId}`
@@ -5589,11 +5605,11 @@ export const BranchApiAxiosParamCreator = function (configuration?: Configuratio
          * @param {string} branchId branchId
          * @param {string} destinationBranchId destinationBranchId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge: async (branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        merge: async (branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'branchId' is not null or undefined
             assertParamExists('merge', 'branchId', branchId)
             // verify required parameter 'destinationBranchId' is not null or undefined
@@ -5707,13 +5723,13 @@ export const BranchApiFp = function(configuration?: Configuration) {
          * getDiffCheck
          * @summary getDiffCheck
          * @param {string} taskId taskId
-         * @param {Array<GetDiffCheckMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<GetDiffCheckMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
          * @param {string | null} [query] query
          * @param {string | null} [page] page
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptionsEnum>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<BranchDiffRecord>>> {
+        async getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptions>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<BranchDiffRecord>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getDiffCheck(taskId, mergeRecordOptions, query, page, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BranchApi.getDiffCheck']?.[localVarOperationServerIndex]?.url;
@@ -5738,11 +5754,11 @@ export const BranchApiFp = function(configuration?: Configuration) {
          * @param {string} branchId branchId
          * @param {string} destinationBranchId destinationBranchId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
+        async merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.merge(branchId, destinationBranchId, mergeBranchRequest, mergeRecordOptions, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['BranchApi.merge']?.[localVarOperationServerIndex]?.url;
@@ -5805,13 +5821,13 @@ export const BranchApiFactory = function (configuration?: Configuration, basePat
          * getDiffCheck
          * @summary getDiffCheck
          * @param {string} taskId taskId
-         * @param {Array<GetDiffCheckMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<GetDiffCheckMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
          * @param {string | null} [query] query
          * @param {string | null} [page] page
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptionsEnum>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<Array<BranchDiffRecord>> {
+        getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptions>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<Array<BranchDiffRecord>> {
             return localVarFp.getDiffCheck(taskId, mergeRecordOptions, query, page, options).then((request) => request(axios, basePath));
         },
         /**
@@ -5830,11 +5846,11 @@ export const BranchApiFactory = function (configuration?: Configuration, basePat
          * @param {string} branchId branchId
          * @param {string} destinationBranchId destinationBranchId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
+        merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
             return localVarFp.merge(branchId, destinationBranchId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(axios, basePath));
         },
     };
@@ -5902,14 +5918,14 @@ export class BranchApi extends BaseAPI {
      * getDiffCheck
      * @summary getDiffCheck
      * @param {string} taskId taskId
-     * @param {Array<GetDiffCheckMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+     * @param {Array<GetDiffCheckMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
      * @param {string | null} [query] query
      * @param {string | null} [page] page
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof BranchApi
      */
-    public getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptionsEnum>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig) {
+    public getDiffCheck(taskId: string, mergeRecordOptions?: Array<GetDiffCheckMergeRecordOptions>, query?: string | null, page?: string | null, options?: RawAxiosRequestConfig) {
         return BranchApiFp(this.configuration).getDiffCheck(taskId, mergeRecordOptions, query, page, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -5931,12 +5947,12 @@ export class BranchApi extends BaseAPI {
      * @param {string} branchId branchId
      * @param {string} destinationBranchId destinationBranchId
      * @param {MergeBranchRequest} mergeBranchRequest 
-     * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+     * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof BranchApi
      */
-    public merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig) {
+    public merge(branchId: string, destinationBranchId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig) {
         return BranchApiFp(this.configuration).merge(branchId, destinationBranchId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(this.axios, this.basePath));
     }
 }
@@ -5944,23 +5960,23 @@ export class BranchApi extends BaseAPI {
 /**
  * @export
  */
-export const GetDiffCheckMergeRecordOptionsEnum = {
+export const GetDiffCheckMergeRecordOptions = {
     Add: 'add',
     Update: 'update',
     Delete: 'delete',
     Override: 'override'
 } as const;
-export type GetDiffCheckMergeRecordOptionsEnum = typeof GetDiffCheckMergeRecordOptionsEnum[keyof typeof GetDiffCheckMergeRecordOptionsEnum];
+export type GetDiffCheckMergeRecordOptions = typeof GetDiffCheckMergeRecordOptions[keyof typeof GetDiffCheckMergeRecordOptions];
 /**
  * @export
  */
-export const MergeMergeRecordOptionsEnum = {
+export const MergeMergeRecordOptions = {
     Add: 'add',
     Update: 'update',
     Delete: 'delete',
     Override: 'override'
 } as const;
-export type MergeMergeRecordOptionsEnum = typeof MergeMergeRecordOptionsEnum[keyof typeof MergeMergeRecordOptionsEnum];
+export type MergeMergeRecordOptions = typeof MergeMergeRecordOptions[keyof typeof MergeMergeRecordOptions];
 
 
 /**
@@ -6432,7 +6448,7 @@ export const DatabaseApiAxiosParamCreator = function (configuration?: Configurat
         /**
          * 
          * @summary list
-         * @param {Array<ListExpandEnum>} [expand] expand
+         * @param {Array<ListExpand>} [expand] expand
          * @param {string} [page] page
          * @param {number} [projectId] projectId
          * @param {string} [search] search
@@ -6440,7 +6456,7 @@ export const DatabaseApiAxiosParamCreator = function (configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list: async (expand?: Array<ListExpandEnum>, page?: string, projectId?: number, search?: string, sort?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        list: async (expand?: Array<ListExpand>, page?: string, projectId?: number, search?: string, sort?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/databases`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -6598,7 +6614,7 @@ export const DatabaseApiFp = function(configuration?: Configuration) {
         /**
          * 
          * @summary list
-         * @param {Array<ListExpandEnum>} [expand] expand
+         * @param {Array<ListExpand>} [expand] expand
          * @param {string} [page] page
          * @param {number} [projectId] projectId
          * @param {string} [search] search
@@ -6606,7 +6622,7 @@ export const DatabaseApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async list(expand?: Array<ListExpandEnum>, page?: string, projectId?: number, search?: string, sort?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Database>>> {
+        async list(expand?: Array<ListExpand>, page?: string, projectId?: number, search?: string, sort?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Database>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.list(expand, page, projectId, search, sort, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['DatabaseApi.list']?.[localVarOperationServerIndex]?.url;
@@ -6682,7 +6698,7 @@ export const DatabaseApiFactory = function (configuration?: Configuration, baseP
         /**
          * 
          * @summary list
-         * @param {Array<ListExpandEnum>} [expand] expand
+         * @param {Array<ListExpand>} [expand] expand
          * @param {string} [page] page
          * @param {number} [projectId] projectId
          * @param {string} [search] search
@@ -6690,7 +6706,7 @@ export const DatabaseApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list(expand?: Array<ListExpandEnum>, page?: string, projectId?: number, search?: string, sort?: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<Database>> {
+        list(expand?: Array<ListExpand>, page?: string, projectId?: number, search?: string, sort?: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<Database>> {
             return localVarFp.list(expand, page, projectId, search, sort, options).then((request) => request(axios, basePath));
         },
         /**
@@ -6768,7 +6784,7 @@ export class DatabaseApi extends BaseAPI {
     /**
      * 
      * @summary list
-     * @param {Array<ListExpandEnum>} [expand] expand
+     * @param {Array<ListExpand>} [expand] expand
      * @param {string} [page] page
      * @param {number} [projectId] projectId
      * @param {string} [search] search
@@ -6777,7 +6793,7 @@ export class DatabaseApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof DatabaseApi
      */
-    public list(expand?: Array<ListExpandEnum>, page?: string, projectId?: number, search?: string, sort?: string, options?: RawAxiosRequestConfig) {
+    public list(expand?: Array<ListExpand>, page?: string, projectId?: number, search?: string, sort?: string, options?: RawAxiosRequestConfig) {
         return DatabaseApiFp(this.configuration).list(expand, page, projectId, search, sort, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -6798,11 +6814,11 @@ export class DatabaseApi extends BaseAPI {
 /**
  * @export
  */
-export const ListExpandEnum = {
+export const ListExpand = {
     Grid: 'grid',
     View: 'view'
 } as const;
-export type ListExpandEnum = typeof ListExpandEnum[keyof typeof ListExpandEnum];
+export type ListExpand = typeof ListExpand[keyof typeof ListExpand];
 
 
 /**
@@ -11726,14 +11742,14 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * @summary get
          * @param {string} viewId viewId
          * @param {Array<string> | null} [columnIds] columnIds
-         * @param {Array<GetIncludeEnum>} [include] include
+         * @param {Array<GetInclude>} [include] include
          * @param {string | null} [page] page
          * @param {string | null} [query] query
          * @param {string | null} [sort] sort
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get: async (viewId: string, columnIds?: Array<string> | null, include?: Array<GetIncludeEnum>, page?: string | null, query?: string | null, sort?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        get: async (viewId: string, columnIds?: Array<string> | null, include?: Array<GetInclude>, page?: string | null, query?: string | null, sort?: string | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'viewId' is not null or undefined
             assertParamExists('get', 'viewId', viewId)
             const localVarPath = `/v1/views/{viewId}`
@@ -11888,11 +11904,11 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * @summary list
          * @param {string} [branchId] branchId
          * @param {string} [gridId] gridId
-         * @param {ListTypeEnum} [type] type
+         * @param {ListType} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list: async (branchId?: string, gridId?: string, type?: ListTypeEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        list: async (branchId?: string, gridId?: string, type?: ListType, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/v1/views`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -11937,11 +11953,11 @@ export const ViewApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {string} destinationViewId destinationViewId
          * @param {string} viewId viewId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge: async (destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        merge: async (destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'destinationViewId' is not null or undefined
             assertParamExists('merge', 'destinationViewId', destinationViewId)
             // verify required parameter 'viewId' is not null or undefined
@@ -12045,14 +12061,14 @@ export const ViewApiFp = function(configuration?: Configuration) {
          * @summary get
          * @param {string} viewId viewId
          * @param {Array<string> | null} [columnIds] columnIds
-         * @param {Array<GetIncludeEnum>} [include] include
+         * @param {Array<GetInclude>} [include] include
          * @param {string | null} [page] page
          * @param {string | null} [query] query
          * @param {string | null} [sort] sort
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async get(viewId: string, columnIds?: Array<string> | null, include?: Array<GetIncludeEnum>, page?: string | null, query?: string | null, sort?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<View>> {
+        async get(viewId: string, columnIds?: Array<string> | null, include?: Array<GetInclude>, page?: string | null, query?: string | null, sort?: string | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<View>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.get(viewId, columnIds, include, page, query, sort, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ViewApi.get']?.[localVarOperationServerIndex]?.url;
@@ -12093,11 +12109,11 @@ export const ViewApiFp = function(configuration?: Configuration) {
          * @summary list
          * @param {string} [branchId] branchId
          * @param {string} [gridId] gridId
-         * @param {ListTypeEnum} [type] type
+         * @param {ListType} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async list(branchId?: string, gridId?: string, type?: ListTypeEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<View>>> {
+        async list(branchId?: string, gridId?: string, type?: ListType, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<View>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.list(branchId, gridId, type, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ViewApi.list']?.[localVarOperationServerIndex]?.url;
@@ -12109,11 +12125,11 @@ export const ViewApiFp = function(configuration?: Configuration) {
          * @param {string} destinationViewId destinationViewId
          * @param {string} viewId viewId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
+        async merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Task>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.merge(destinationViewId, viewId, mergeBranchRequest, mergeRecordOptions, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ViewApi.merge']?.[localVarOperationServerIndex]?.url;
@@ -12169,14 +12185,14 @@ export const ViewApiFactory = function (configuration?: Configuration, basePath?
          * @summary get
          * @param {string} viewId viewId
          * @param {Array<string> | null} [columnIds] columnIds
-         * @param {Array<GetIncludeEnum>} [include] include
+         * @param {Array<GetInclude>} [include] include
          * @param {string | null} [page] page
          * @param {string | null} [query] query
          * @param {string | null} [sort] sort
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        get(viewId: string, columnIds?: Array<string> | null, include?: Array<GetIncludeEnum>, page?: string | null, query?: string | null, sort?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<View> {
+        get(viewId: string, columnIds?: Array<string> | null, include?: Array<GetInclude>, page?: string | null, query?: string | null, sort?: string | null, options?: RawAxiosRequestConfig): AxiosPromise<View> {
             return localVarFp.get(viewId, columnIds, include, page, query, sort, options).then((request) => request(axios, basePath));
         },
         /**
@@ -12208,11 +12224,11 @@ export const ViewApiFactory = function (configuration?: Configuration, basePath?
          * @summary list
          * @param {string} [branchId] branchId
          * @param {string} [gridId] gridId
-         * @param {ListTypeEnum} [type] type
+         * @param {ListType} [type] type
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        list(branchId?: string, gridId?: string, type?: ListTypeEnum, options?: RawAxiosRequestConfig): AxiosPromise<Array<View>> {
+        list(branchId?: string, gridId?: string, type?: ListType, options?: RawAxiosRequestConfig): AxiosPromise<Array<View>> {
             return localVarFp.list(branchId, gridId, type, options).then((request) => request(axios, basePath));
         },
         /**
@@ -12221,11 +12237,11 @@ export const ViewApiFactory = function (configuration?: Configuration, basePath?
          * @param {string} destinationViewId destinationViewId
          * @param {string} viewId viewId
          * @param {MergeBranchRequest} mergeBranchRequest 
-         * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+         * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
+        merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig): AxiosPromise<Task> {
             return localVarFp.merge(destinationViewId, viewId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(axios, basePath));
         },
     };
@@ -12284,7 +12300,7 @@ export class ViewApi extends BaseAPI {
      * @summary get
      * @param {string} viewId viewId
      * @param {Array<string> | null} [columnIds] columnIds
-     * @param {Array<GetIncludeEnum>} [include] include
+     * @param {Array<GetInclude>} [include] include
      * @param {string | null} [page] page
      * @param {string | null} [query] query
      * @param {string | null} [sort] sort
@@ -12292,7 +12308,7 @@ export class ViewApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public get(viewId: string, columnIds?: Array<string> | null, include?: Array<GetIncludeEnum>, page?: string | null, query?: string | null, sort?: string | null, options?: RawAxiosRequestConfig) {
+    public get(viewId: string, columnIds?: Array<string> | null, include?: Array<GetInclude>, page?: string | null, query?: string | null, sort?: string | null, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration).get(viewId, columnIds, include, page, query, sort, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -12329,12 +12345,12 @@ export class ViewApi extends BaseAPI {
      * @summary list
      * @param {string} [branchId] branchId
      * @param {string} [gridId] gridId
-     * @param {ListTypeEnum} [type] type
+     * @param {ListType} [type] type
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public list(branchId?: string, gridId?: string, type?: ListTypeEnum, options?: RawAxiosRequestConfig) {
+    public list(branchId?: string, gridId?: string, type?: ListType, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration).list(branchId, gridId, type, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -12344,12 +12360,12 @@ export class ViewApi extends BaseAPI {
      * @param {string} destinationViewId destinationViewId
      * @param {string} viewId viewId
      * @param {MergeBranchRequest} mergeBranchRequest 
-     * @param {Array<MergeMergeRecordOptionsEnum>} [mergeRecordOptions] mergeRecordOptions
+     * @param {Array<MergeMergeRecordOptions>} [mergeRecordOptions] mergeRecordOptions
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ViewApi
      */
-    public merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptionsEnum>, options?: RawAxiosRequestConfig) {
+    public merge(destinationViewId: string, viewId: string, mergeBranchRequest: MergeBranchRequest, mergeRecordOptions?: Array<MergeMergeRecordOptions>, options?: RawAxiosRequestConfig) {
         return ViewApiFp(this.configuration).merge(destinationViewId, viewId, mergeBranchRequest, mergeRecordOptions, options).then((request) => request(this.axios, this.basePath));
     }
 }
@@ -12357,31 +12373,24 @@ export class ViewApi extends BaseAPI {
 /**
  * @export
  */
-export const GetIncludeEnum = {
+export const GetInclude = {
     Records: 'records'
 } as const;
-export type GetIncludeEnum = typeof GetIncludeEnum[keyof typeof GetIncludeEnum];
+export type GetInclude = typeof GetInclude[keyof typeof GetInclude];
 /**
  * @export
  */
-export const ListTypeEnum = {
+export const ListType = {
     DefaultView: 'defaultView',
     AccessView: 'accessView',
     UserView: 'userView',
     WorkflowView: 'workflowView',
     WidgetView: 'widgetView'
 } as const;
-export type ListTypeEnum = typeof ListTypeEnum[keyof typeof ListTypeEnum];
+export type ListType = typeof ListType[keyof typeof ListType];
 /**
  * @export
  */
-export const MergeMergeRecordOptionsEnum = {
-    Add: 'add',
-    Update: 'update',
-    Delete: 'delete',
-    Override: 'override'
-} as const;
-export type MergeMergeRecordOptionsEnum = typeof MergeMergeRecordOptionsEnum[keyof typeof MergeMergeRecordOptionsEnum];
 
 
 /**
@@ -13936,6 +13945,3 @@ export class ViewFileApi extends BaseAPI {
         return ViewFileApiFp(this.configuration).uploadZip(viewId, columnId, fileMappings, file, options).then((request) => request(this.axios, this.basePath));
     }
 }
-
-
-

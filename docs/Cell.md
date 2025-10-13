@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **referencedIds** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **sourceStatus** | **string** |  | [optional] [default to undefined]
 **tm** | **boolean** |  | [optional] [default to undefined]
-**value** | **any** |  | [optional] [default to undefined]
+**value** | **object** |  | [optional] [default to undefined]
 
 ## Example
 

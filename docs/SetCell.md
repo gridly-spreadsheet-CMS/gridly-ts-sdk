@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **lengthLimit** | **number** |  | [optional] [default to undefined]
 **referencedIds** | **Array&lt;string&gt;** |  | [optional] [default to undefined]
 **sourceStatus** | **string** |  | [optional] [default to undefined]
-**value** | **any** |  | [optional] [default to undefined]
+**value** | **object** |  | [optional] [default to undefined]
 
 ## Example
 

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **name** | **string** |  | [default to undefined]
 **templateGridId** | **string** |  | [optional] [default to undefined]
 **metadata** | **{ [key: string]: string; }** |  | [optional] [default to undefined]
-**recordIdentifierType** | **string** |  | [default to RecordIdentifierTypeEnum_RecordId]
+**recordIdentifierType** | **string** |  | [default to RecordIdentifierType_RecordId]
 **columns** | [**Array&lt;CreateColumn&gt;**](CreateColumn.md) |  | [optional] [default to undefined]
 
 ## Example
