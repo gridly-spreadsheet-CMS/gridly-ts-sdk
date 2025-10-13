@@ -12388,17 +12388,6 @@ export const ListType = {
     WidgetView: 'widgetView'
 } as const;
 export type ListType = typeof ListType[keyof typeof ListType];
-/**
- * @export
- */
-export const MergeMergeRecordOptions = {
-    Add: 'add',
-    Update: 'update',
-    Delete: 'delete',
-    Override: 'override'
-} as const;
-export type MergeMergeRecordOptions = typeof MergeMergeRecordOptions[keyof typeof MergeMergeRecordOptions];
-
 
 /**
  * ViewColumnApi - axios parameter creator
