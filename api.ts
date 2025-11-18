@@ -976,6 +976,12 @@ export interface Cell {
      * @type {string}
      * @memberof Cell
      */
+    'color'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Cell
+     */
     'dependencyStatus'?: CellDependencyStatus;
     /**
      * 
@@ -3583,6 +3589,12 @@ export interface SelectionOption {
  * @interface SetCell
  */
 export interface SetCell {
+    /**
+     * 
+     * @type {string}
+     * @memberof SetCell
+     */
+    'color'?: string;
     /**
      * 
      * @type {string}

@@ -92,7 +92,7 @@ export class Configuration {
         this.baseOptions = {
             ...param.baseOptions,
             headers: {
-                'User-Agent': "Gridly TypeScript SDK 1.5.0",
+                'User-Agent': "Gridly TypeScript SDK 1.5.1",
                 ...param.baseOptions?.headers,
             },
         };

@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **columnId** | **string** |  | [optional] [default to undefined]
+**color** | **string** |  | [optional] [default to undefined]
 **dependencyStatus** | **string** |  | [optional] [default to undefined]
 **lengthLimit** | **number** |  | [optional] [default to undefined]
 **lineLimit** | **number** |  | [optional] [default to undefined]
@@ -23,6 +24,7 @@ import { Cell } from '@gridly/client';
 
 const instance: Cell = {
     columnId,
+    color,
     dependencyStatus,
     lengthLimit,
     lineLimit,

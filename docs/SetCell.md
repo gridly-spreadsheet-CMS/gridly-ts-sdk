@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**color** | **string** |  | [optional] [default to undefined]
 **columnId** | **string** |  | [optional] [default to undefined]
 **dependencyStatus** | **string** |  | [optional] [default to undefined]
 **lengthLimit** | **number** |  | [optional] [default to undefined]
@@ -18,6 +19,7 @@ Name | Type | Description | Notes
 import { SetCell } from '@gridly/client';
 
 const instance: SetCell = {
+    color,
     columnId,
     dependencyStatus,
     lengthLimit,
